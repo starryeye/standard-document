@@ -1,0 +1,13 @@
+{
+  "kind": "defensive-selection-and-commentary",
+  "full_translation": false,
+  "source_url": "https://datatracker.ietf.org/doc/html/rfc10017",
+  "source_capture_sha256": "0625795f0857a2223ee679be3e55fde2a428ac48dfff2f85476695e84cc14182",
+  "previous_guide_sha256": "fb10290989e7195efb09cb1e5dd8acd91719e2808e26d3bb308bbe7fae3c188f",
+  "published_archive_html_sha256": "58e102694e60173202c82c6c33c488592acd107f714f88d76457052b15aeddea",
+  "published_article_sha256": "3bf4d8915eb6b837ce98364a6785290445a1cae827f9d3a60a243d09c1dd5e84",
+  "blog_style_sha256": "990f1581e714509814c60c639c4ee09112d5eaf572e4c9dd9dab75d3846096d6",
+  "archive_url": "https://starryeye.github.io/standard-document/rfc/rfc10017-defense/",
+  "blog_url": "https://starryeye.github.io/rfc/rfc10017-defense/",
+  "review": "review-report.md"
+}
