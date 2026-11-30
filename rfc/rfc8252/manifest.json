@@ -1,0 +1,433 @@
+{
+  "schema_version": "1.0",
+  "format": "reviewed-reading-edition",
+  "tool": {
+    "name": "supertranslator",
+    "version": "0.12.2"
+  },
+  "source_url": "https://datatracker.ietf.org/doc/rfc8252/",
+  "qa_status": "passed",
+  "input_html_sha256": "70c0a26bf2e4a48d0119362562ebc4d2a322d63e4e0f223ab655f2f71524182e",
+  "input_manifest_sha256": "f52292cb12d3fde161f5fd028c058dcb460efbe2274c1b1cba386d4e11616c7b",
+  "reader_review_sha256": "1c44b19b99fb7d11e0830a7abcb48f7d291a4736f8122123c9a38401a7b055ca",
+  "html_sha256": "687b7862a332a3e7348e5b85fad48cf47085d45a4fc03be8c979287ddd1ac57f",
+  "article_sha256": "efdc16cd3989da29526df3343655b62cc5085719a46058a98683a0270ad0e797",
+  "stylesheet_sha256": "617034487c1c64485c9721129d01f22452efa0d8508778eeeb20c5b8cd4923d3",
+  "asset_sha256": {
+    "assets/80921d3f0743cbb6.woff2": "2f5b3de320cce896f954466bbd3ac8151f79a432cb3dfebe00595bae00622cbb",
+    "assets/e550c737c7e6e795.css": "4c93461abe4e67bcd1f5b5bc853b3b797209b4fb8d59e168ec81a83ceb8c74f7",
+    "assets/a0e410c0f7e3dc19.woff2": "4223382c2fb8043edd3718a9268e93e90b9e38f6077807bfdc7c2c63eab8e559",
+    "assets/5d96a9c03326b74a.png": "3880a7cf5e17a47ba7fa23ccb77a8eb951b4b11a909847ff7a6b1d1fbb728d44",
+    "assets/27f6b4e2c219be75.woff2": "89b4a3fe5809bbc10f308a085ae2effc34bd214aa2faaafbb1c43d11fd14e89d",
+    "assets/16a945e4301b94df.woff2": "c6ba56e9453628cd6d558ac72c9e791bf3bab2c31f36e68d53196066071a68df",
+    "assets/d3a725cb4810d0e7.woff2": "262a1054100218e2efaa4b2e214e4fb8e920c5a30a53300b80145511df3de895",
+    "assets/b37e2da88d7283b5.woff2": "fe977ddb0912af31a42f3aa85acb9df12bcb5b0fba4b3ca6425a1b2d0eb680cc",
+    "assets/c13c0ab61b7c5447.css": "52e415a135c0e9ebf7a09752351e5497795b90fae72052a53d1113955b99f1a5",
+    "assets/7f6da73d531784d3.woff2": "450f3ba4e47ee174bd9692b396f264b907d37d2528f53911760f3d0edb785f7e",
+    "assets/f532925fb08da239.gif": "548f2d6f4d0d820c6c5ffbeffcbd7f0e73193e2932eefe542accc84762deec87",
+    "assets/d3dff33b5b11f2a5.css": "4ded0189392309849487d147f72b5a578b0f2cf298e425dd1046e8889e4401a5",
+    "assets/1b5fe443536a4c9b.woff2": "6c75710364a1ca5604267716f6d28997b26319fdb078cf11e0b42ab66ff2ea61",
+    "assets/reader.css": "617034487c1c64485c9721129d01f22452efa0d8508778eeeb20c5b8cd4923d3",
+    "assets/a2eee5530bf32ed5.woff2": "4feeabd3589fad94bda73d3e96376c4e2582be8f7363f5e64a4becc8259762f8",
+    "assets/e90aab51e029cdce.svg": "d4da1dab28cd845292c36ddf2fb909864747e080ef5510cf69860c2e11206f6b",
+    "assets/wt-preformatted-14edac915a1f0158.css": "14edac915a1f01585baf87d8c22fec54e261a42cf370c2e5afe244b1f9b07072",
+    "assets/1ae04022b54dd76d.png": "1e77dc831f90a849feff433f282a5253aaa7dc0474f5f188c0f99721c931f0bd",
+    "assets/291c297d6baad8bf.css": "98d1fd7298b09bc6567dba7fa92de06a8a89d7b4f544f23d3080d444953a9a79",
+    "assets/014af5d11684e452.woff2": "848492d3aa2f371a2a4bd3d0f300ed044f23e2985a0202d70c05f91083a5909c",
+    "assets/3234463980b658e3.png": "9b8ea08883a7ba9f91e7c137c89a4356d621ade48207f392fa9c77fd41d23c5f",
+    "assets/4aa9152858b73886.woff": "f55513b7b591cb84a3b87ff0e34ea24d4831d6fedc22e54b911ca64b5b544a15",
+    "assets/3792d8819be255d7.svg": "03efbd4fda703344e6fca6bc012d5074ce0be4b945d26b9c11b46ee82ec8b024",
+    "assets/5e3727118774e143.woff2": "498c02a17f83014fcce8afa038a66e4b9510834b4ccc458a75b48dd95f848cf4",
+    "assets/3a24e04966bec07d.woff2": "a45feea1cf94ad188117b3cae8cc3f76ac51f6bfb5dc51830de9bdba855d1baa",
+    "assets/bdc7a9c237186021.woff2": "51451d6713e5be5afd677537d7638150032e1fce209d6b82e78c436ae1917878",
+    "assets/665f2d8dfa6923c0.svg": "1a27d85d11a1816fc6151c725574d2fc2c52d4290865970f34f22f2388cac39f",
+    "assets/93e8c6293d2f7670.woff2": "45606f837ab8530c01f3602592ed7a118450be4ef3f629ca644d0543099e5c6b",
+    "assets/b65651088b1c8cd1.woff2": "ac4e131ca9a592d8d092e617c759bc5ac35d411a11fdf1610ba834330ab94d91"
+  },
+  "transformations": {
+    "removals": [
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000023\"]",
+        "text_sha256": "4ef1e62325c2b408a7525c144de283fb24984d431b4ff9fadf661688a7b782a9",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000024\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000028\"]",
+        "text_sha256": "7608379694635e8707a8f41f522083241b8bd298bb6ab4bf98d88117afb59f33",
+        "reason": "Original dotted print table of contents with physical page numbers; preserve in source notes with its reviewed heading."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000030\"]",
+        "text_sha256": "e277b44053328dfc20f736ffcc3752248c6a7e96fc96a7140a6ee4de6581bf35",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000031\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000059\"]",
+        "text_sha256": "18d198b379798368b512013cdfcf097cacec090dcf2eba94138f70871f51ee6d",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000060\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000084\"]",
+        "text_sha256": "7d5bae4b25c354e06c1b2d3883e1896b6d96ce1159ca982e99773a554118cc30",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000085\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000099\"]",
+        "text_sha256": "20a9d7c884b0d13a8933ec1553ddf52d7239bcb0e5f56c9cf329157157ca3cf8",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000100\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000124\"]",
+        "text_sha256": "33d896a9ceb3704946d47e256828a55103066d7ee1cbc2e79bc6c381a0c7a4a9",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000125\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000141\"]",
+        "text_sha256": "e2528159053281bef8b20b24c89ab007096f3958e7285010611fd792b4913e7d",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000142\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000162\"]",
+        "text_sha256": "2ec24c8b12ec8b04abb405b6bbad47b5bd34a2fc6da4b1b26c09ae0359293d72",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000163\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000189\"]",
+        "text_sha256": "ca242cbe79f1cbbae390ba7141e627b42e25c00b8a401539f8dcf408f1cadef5",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000190\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000216\"]",
+        "text_sha256": "4334d2692632d9c3af279a536cdfdd044dc890bd8def51d6f180fe3d7b20d6bc",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000217\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000239\"]",
+        "text_sha256": "99f15d08d4b7c12878cabc12f017c15881a9066d3b722ab528ff8650de1389f2",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000240\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000260\"]",
+        "text_sha256": "396f4ceb4eddc9e48b79a4df62d188b2db6a9bd11c47a80303cf170cc064d0c3",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000261\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000281\"]",
+        "text_sha256": "a38ece6efcd26d093130797101567cc0d345df6f30815b6ce37c1eb050308cba",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000282\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000304\"]",
+        "text_sha256": "ba178a5a5a6a5d11e0de039ad6220fe5d7fe6babba849c60244feabf7d057020",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000305\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000325\"]",
+        "text_sha256": "64acbd45a75e1947a59e54ed36df5c02cf30154e2b198945924f48aae5653553",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000326\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000352\"]",
+        "text_sha256": "49452997ecac0c3ae74525de4e1475985b71238e8513b700c523744d1239eb55",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000353\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000371\"]",
+        "text_sha256": "722a1206997c615c03ec26a25b7e96d0a4cca3e1bce56262ac2570c29302d175",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000372\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000400\"]",
+        "text_sha256": "aea2cad624808105089a2516689a8062fb93bca47509b2f848a4b7a0334c682b",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000401\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000425\"]",
+        "text_sha256": "a4f58dd235aecf0fcc4b038b67eb55af3414482d8667bb4fa4331e56ed6237c9",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000426\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000444\"]",
+        "text_sha256": "eb7ec8bb7b43a1ba027b2d53d9c244dd3aea44d0a7b868ec167056c597bb43fd",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000445\"]",
+        "text_sha256": "43fa8ce60695fe4518a70721a7085ef8719aa3db896bcccf1c35d80b77b8c99e",
+        "reason": "Recurring running header, including original RFC title and date."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000467\"]",
+        "text_sha256": "ec7b80cff4e1717e79733970139673522556e45e821c0dd6aefd90b5189b771a",
+        "reason": "Recurring print footer, including unchanged author names and original page number."
+      }
+    ],
+    "joins": [
+      {
+        "selectors": [
+          "[data-wt-preformatted-block=\"block-000082\"]",
+          "[data-wt-preformatted-block=\"block-000087\"]"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-wt-preformatted-block=\"block-000237\"]",
+          "[data-wt-preformatted-block=\"block-000242\"]"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-wt-preformatted-block=\"block-000258\"]",
+          "[data-wt-preformatted-block=\"block-000263\"]"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-wt-preformatted-block=\"block-000398\"]",
+          "[data-wt-preformatted-block=\"block-000403\"]"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-wt-preformatted-block=\"block-000423\"]",
+          "[data-wt-preformatted-block=\"block-000428\"]"
+        ]
+      }
+    ],
+    "heading_levels": {},
+    "list_items": []
+  },
+  "text_edits": [],
+  "presentation": {
+    "toc_selectors": [
+      "[data-wt-preformatted-block=\"block-000026\"]"
+    ],
+    "metadata_selectors": [],
+    "title_selectors": [
+      "[data-wt-preformatted-block=\"block-000003\"]"
+    ],
+    "navigation": true
+  },
+  "structure": {
+    "definitions": [
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000049\"]",
+        "term_end": 12,
+        "evidence": "The source quotes this individual term and follows it with its distinct definition. The boundary is after the closing source quote and any approved first-use gloss."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000051\"]",
+        "term_end": 5,
+        "evidence": "The source quotes this individual term and follows it with its distinct definition. The boundary is after the closing source quote and any approved first-use gloss."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000053\"]",
+        "term_end": 11,
+        "evidence": "The source quotes this individual term and follows it with its distinct definition. The boundary is after the closing source quote and any approved first-use gloss."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000055\"]",
+        "term_end": 7,
+        "evidence": "The source quotes this individual term and follows it with its distinct definition. The boundary is after the closing source quote and any approved first-use gloss."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000057\"]",
+        "term_end": 21,
+        "evidence": "The source quotes this individual term and follows it with its distinct definition. The boundary is after the closing source quote and any approved first-use gloss."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000062\"]",
+        "term_end": 21,
+        "evidence": "The source quotes this individual term and follows it with its distinct definition. The boundary is after the closing source quote and any approved first-use gloss."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000064\"]",
+        "term_end": 9,
+        "evidence": "The source quotes this individual term and follows it with its distinct definition. The boundary is after the closing source quote and any approved first-use gloss."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000066\"]",
+        "term_end": 32,
+        "evidence": "The source quotes this individual term and follows it with its distinct definition. The boundary is after the closing source quote and any approved first-use gloss."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000068\"]",
+        "term_end": 14,
+        "evidence": "The source quotes this individual term and follows it with its distinct definition. The boundary is after the closing source quote and any approved first-use gloss."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000070\"]",
+        "term_end": 33,
+        "evidence": "The source quotes this individual term and follows it with its distinct definition. The boundary is after the closing source quote and any approved first-use gloss."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000072\"]",
+        "term_end": 28,
+        "evidence": "The source quotes this individual term and follows it with its distinct definition. The boundary is after the closing source quote and any approved first-use gloss."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000074\"]",
+        "term_end": 35,
+        "evidence": "The source quotes this individual term and follows it with its distinct definition. The boundary is after the closing source quote and any approved first-use gloss."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000076\"]",
+        "term_end": 45,
+        "evidence": "The source quotes this individual term and follows it with its distinct definition. The boundary is after the closing source quote and any approved first-use gloss."
+      }
+    ],
+    "lists": [
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000104\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000106\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000108\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000110\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000112\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000114\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "The six source-numbered browser authorization steps in section 4.1; all have depth zero."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000378\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000380\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000382\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000384\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000386\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "The five original numbered server support checklist items in Appendix A; all have depth zero."
+      }
+    ]
+  },
+  "render_input_sha256": "4c00c7f8e4849dd314df0b6493f9e3d196ce4092fa3cfcf7f9c3e5206361cc97",
+  "browser_qa_sha256": "01afa5c1bbe750206ac82997b04be84ce7538c427ec7c1aa761075941a279e99"
+}

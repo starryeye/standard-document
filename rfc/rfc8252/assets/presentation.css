@@ -1,0 +1,13 @@
+/* RFC 8252 public presentation; the checked reader.css stays unchanged. */
+.rfc8252-publication-note { box-sizing: border-box; max-width: 728px; margin: 0 auto 1rem;
+  padding: .75rem 1rem; border: 1px solid rgba(127,127,127,.52); border-radius: .35rem;
+  font: 1rem/1.6 system-ui,sans-serif; overflow-wrap: anywhere; }
+.st-reader-page .rfc8252-publication-note { width: calc(100% - 2rem); }
+.st-reader .rfc8252-flow { margin: 1.25em 0; }
+.st-reader .rfc8252-flow pre { margin: .5em 0; }
+.st-reader .rfc8252-flow pre:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.st-reader .rfc8252-scroll-hint { display: none; font-size: .95em; }
+.st-reader pre.rfc8252-reference { white-space: pre-line; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .st-reader .rfc8252-scroll-hint { display: block; }
+}

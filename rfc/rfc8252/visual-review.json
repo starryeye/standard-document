@@ -1,0 +1,5 @@
+{
+  "render_input_sha256": "4c00c7f8e4849dd314df0b6493f9e3d196ce4092fa3cfcf7f9c3e5206361cc97",
+  "verdict": "pass",
+  "evidence": "Directly inspected all 26 current full-document Chromium tiles (8 at 1440px, 8 at 768px, 10 at 390px), opened TOC and source notes, and compared changed sections 8.9 and 8.11 to the frozen RFC text. Prose reflows without page overflow; heading hierarchy, definition/list continuations, figure, examples, references and author information remain readable. All 40 TOC targets resolve. The preserved fixed-width literals keep their local scrolling. This approval is for the plugin reader bytes only; the public presentation is checked separately."
+}

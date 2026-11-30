@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-01",
+  "source_url": "https://datatracker.ietf.org/doc/rfc8252/",
+  "source_sha256": "1c12b443c50f9fbf88e64b99cda20ffa21f33a0f75a6a5ef3559bd6de2838595",
+  "public_html": {
+    "path": "index.html",
+    "sha256": "8768b9d7e2b582215b3c65b55304247780341d206ee0e0fef29a8352b27390f1"
+  },
+  "reviewed_html": {
+    "path": "reviewed.html",
+    "sha256": "687b7862a332a3e7348e5b85fad48cf47085d45a4fc03be8c979287ddd1ac57f"
+  },
+  "article": {
+    "path": "article.html",
+    "sha256": "efdc16cd3989da29526df3343655b62cc5085719a46058a98683a0270ad0e797"
+  },
+  "render_input_sha256": "4c00c7f8e4849dd314df0b6493f9e3d196ce4092fa3cfcf7f9c3e5206361cc97",
+  "editorial_article_sha256": {
+    "archive": "a574022ad41c640a23dd8e842304f7e371731bea99ccf1ef827912ed8bf9297a",
+    "blog": "a574022ad41c640a23dd8e842304f7e371731bea99ccf1ef827912ed8bf9297a"
+  },
+  "presentation_css": {
+    "path": "assets/presentation.css",
+    "sha256": "b408a83ef1a1a8bd8c6f4611ed1153db596537496c0da162523ecd0230fb1cf3"
+  },
+  "corrected_locations": [
+    "§8.9 / seg-000244",
+    "§8.11 / seg-000250"
+  ],
+  "presentation_changes": [
+    "overflow guidance",
+    "semantic figure",
+    "13 reflowing citations",
+    "print TOC grouping"
+  ],
+  "review": "controller-review.md"
+}
