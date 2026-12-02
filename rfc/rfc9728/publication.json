@@ -1,0 +1,90 @@
+{
+  "source_url": "https://datatracker.ietf.org/doc/html/rfc9728",
+  "source_sha256": "5466a0a525140239b4a98bf2f6c3d7c3bb9317730512770202e4aceebdf53508",
+  "source_bundle": {
+    "approval_sha256": "4e875db699f00bfa51d0768e78a9db975b65fcb20e571723ae18704604efed85",
+    "html_sha256": "a9028f43365e5de3a761d7782a7865a0794c133c83c5e5413cbcf64579deeb49",
+    "schema_version": "1.0",
+    "semantic_input_sha256": "48b36f89c0f39c5fec91cc46b1d2aa7faef8d72b675c22926cbe5f9373743d64"
+  },
+  "reviewed_files": {
+    "article.html": "0bea2bfc7d494ca03174e469752ab4d76f95cdf4b3437123b4c004ad8b574311",
+    "assets/figure-1.svg": "0ebafef8dbffebd9ab03d278132195245ba7114ffe9afec1089c5b57c7c5ad08",
+    "assets/presentation.css": "5aa40a3c943270926ab84f4f0934071a3cdeb7e02d577f7ddc2b5533e8a4075a",
+    "assets/reader.css": "617034487c1c64485c9721129d01f22452efa0d8508778eeeb20c5b8cd4923d3",
+    "index.html": "b7d86af0e35de23e4ca17a5fc7d71fd90121c113ee8960fddd0c67ea92798e0f"
+  },
+  "blog_post_sha256": "062c03565a9e640883ba5afed37ec0858ce370b4186c83c7985383a0f6fd17b5",
+  "original_svg_html_sha256": "851d40f5d50287c1bef12a79361d3ec3b391ff4202e378907a053aa0e96c8b2c",
+  "document_links": 538,
+  "original_anchors": 586,
+  "source_text_nodes": 2089,
+  "layouts_tested": [
+    {
+      "site": "archive",
+      "viewport": 1440,
+      "body_px": 18,
+      "line_height_px": 31.5,
+      "paragraph_gap_px": 18,
+      "closed_tiles": 15,
+      "document_height": 29963
+    },
+    {
+      "site": "archive",
+      "viewport": 768,
+      "body_px": 18,
+      "line_height_px": 31.5,
+      "paragraph_gap_px": 18,
+      "closed_tiles": 15,
+      "document_height": 29963
+    },
+    {
+      "site": "archive",
+      "viewport": 390,
+      "body_px": 16,
+      "line_height_px": 28,
+      "paragraph_gap_px": 16,
+      "closed_tiles": 20,
+      "document_height": 39193
+    },
+    {
+      "site": "blog",
+      "viewport": 1440,
+      "body_px": 18,
+      "line_height_px": 31.5,
+      "paragraph_gap_px": 18,
+      "closed_tiles": 16,
+      "document_height": 32275
+    },
+    {
+      "site": "blog",
+      "viewport": 768,
+      "body_px": 18,
+      "line_height_px": 31.5,
+      "paragraph_gap_px": 18,
+      "closed_tiles": 17,
+      "document_height": 32822
+    },
+    {
+      "site": "blog",
+      "viewport": 390,
+      "body_px": 16,
+      "line_height_px": 28,
+      "paragraph_gap_px": 16,
+      "closed_tiles": 22,
+      "document_height": 42777
+    }
+  ],
+  "schema_version": "1.0",
+  "date": "2026-12-03",
+  "edition": "publication-only responsive edition",
+  "corrected_locations": [
+    "§5",
+    "§7.4",
+    "§8.1.1"
+  ],
+  "blog_local_build_sha256": "ef688758e99bcfb2c4058e2018d7799ddcbfeba20eca190bdc03177ba067295b",
+  "korean_rule_review": "three corrections recalibrated against exact IETF capture",
+  "review": "controller-review.md",
+  "review_sha256": "39b2abefb2c5ffefb53fafd35afb2290dd1ecf7e6c68c75c616c9c86bc18c3f8"
+}

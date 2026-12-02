@@ -1,0 +1,12 @@
+.st-reader .rfc9728-publication-note { font-size: .9em; border-inline-start: .25rem solid currentColor; padding-inline-start: .8em; margin: 0 0 1.2em; }
+.st-reader .rfc9728-publication-note p { margin: 0; }
+.st-reader .rfc9728-figure img { display: block; max-width: 100%; height: auto; background: white; }
+.st-reader .rfc9728-figure figcaption a.rfc9728-enlarge { display: inline-block; margin-inline-start: .65em; }
+.st-reader .rfc9728-registry-entry { margin: 0 0 1.1em; padding: .7em .85em; border: 1px solid rgba(127,127,127,.35); border-radius: .35rem; }
+.st-reader .rfc9728-registry-entry dt { font-size: .93em; }
+.st-reader .rfc9728-registry-entry dd { margin-block-end: .2em; }
+.st-reader .rfc9728-references dt { font-size: .9em; margin-block-start: .3em; }
+.st-reader pre[tabindex]:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .st-reader .rfc9728-registry-entry dt:first-child { margin-top: 0; }
+}

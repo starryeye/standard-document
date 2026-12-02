@@ -1,0 +1,1115 @@
+<article class="st-reader" lang="ko"><header class="st-title-block"><h1 class="st-document-title" id="rfcnum">RFC 9728</h1><h1 class="st-document-title" id="title">OAuth 2.0 protected resource metadata</h1></header><aside aria-label="번역 안내" class="rfc9728-publication-note"><p>RFC 9728 · 2025년 4월 발행본 · 비공식 AI 한국어 번역<br/><a href="https://datatracker.ietf.org/doc/html/rfc9728">공식 영문</a> · <a href="https://www.rfc-editor.org/rfc/rfc9728.html#copyright">저작권 고지</a> · <a href="https://www.rfc-editor.org/errata/rfc9728">RFC Editor 정오표</a></p></aside><details class="st-document-info"><summary>문서 정보</summary><div id="internal-metadata">
+<dl id="identifiers">
+<dt>스트림:</dt>
+<dd>인터넷 엔지니어링 태스크포스(IETF)</dd>
+<dt>RFC:</dt>
+<dd><a href="https://www.rfc-editor.org/rfc/rfc9728">9728</a></dd>
+<dt>분류:</dt>
+<dd>표준화 트랙</dd>
+<dt>발행일:</dt>
+<dd>
+<time>2025년 4월</time>
+</dd>
+<dt>ISSN:</dt>
+<dd>2070-1721</dd>
+<dt>저자:</dt>
+<dd>
+<div>
+<div>M.B. Jones</div>
+<div>Self-Issued Consulting</div>
+</div>
+<div>
+<div>P. Hunt</div>
+<div>Independent Identity, Inc.</div>
+</div>
+<div>
+<div>A. Parecki</div>
+<div>Okta</div>
+</div>
+</dd>
+</dl>
+</div></details><details class="st-toc"><summary>목차</summary><nav aria-label="문서 목차"><ol><li><a href="#abstract">초록</a></li><li><a href="#name-status-of-this-memo">이 문서의 상태</a></li><li><a href="#name-copyright-notice">저작권 고지</a></li><li><a href="#name-introduction">1. 서론</a><ol><li><a href="#name-requirements-notation-and-c">1.1. 요구 사항 표기와 관례</a></li><li><a href="#name-terminology">1.2. 용어</a></li></ol></li><li><a href="#name-protected-resource-metadata">2. protected resource metadata</a><ol><li><a href="#name-human-readable-resource-met">2.1. 사람이 읽을 수 있는 resource metadata</a></li><li><a href="#name-signed-protected-resource-m">2.2. 서명된 protected resource metadata</a></li></ol></li><li><a href="#name-obtaining-protected-resourc">3. protected resource metadata 가져오기</a><ol><li><a href="#name-protected-resource-metadata-">3.1. protected resource metadata 요청</a></li><li><a href="#name-protected-resource-metadata-r">3.2. protected resource metadata 응답</a></li><li><a href="#name-protected-resource-metadata-v">3.3. protected resource metadata 검증</a></li></ol></li><li><a href="#name-authorization-server-metada">4. authorization server metadata</a></li><li><a href="#name-use-of-www-authenticate-for">5. protected resource metadata에 WWW-Authenticate 사용</a><ol><li><a href="#name-www-authenticate-response">5.1. WWW-Authenticate 응답</a></li><li><a href="#name-changes-to-resource-metadat">5.2. resource metadata 변경</a></li><li><a href="#name-client-identifier-and-clien">5.3. client 식별자와 client 인증</a></li><li><a href="#name-compatibility-with-other-au">5.4. 다른 인증 방식과의 호환성</a></li></ol></li><li><a href="#name-string-operations">6. 문자열 연산</a></li><li><a href="#name-security-considerations">7. 보안 고려 사항</a><ol><li><a href="#name-tls-requirements">7.1. TLS 요구 사항</a></li><li><a href="#name-scopes">7.2. scope</a></li><li><a href="#name-impersonation-attacks">7.3. 사칭 공격</a></li><li><a href="#name-audience-restricted-access-">7.4. 사용 대상이 제한된 access token</a></li><li><a href="#name-publishing-metadata-in-a-st">7.5. 표준 형식으로 metadata 게시</a></li><li><a href="#name-authorization-servers">7.6. authorization server</a></li><li><a href="#name-server-side-request-forgery">7.7. 서버 측 요청 위조(SSRF)</a></li><li><a href="#name-phishing">7.8. 피싱</a></li><li><a href="#name-differences-between-unsigne">7.9. 서명되지 않은 metadata와 signed metadata의 차이</a></li><li><a href="#name-metadata-caching">7.10. metadata 캐싱</a></li></ol></li><li><a href="#name-iana-considerations">8. IANA 고려 사항</a><ol><li><a href="#name-oauth-protected-resource-me">8.1. OAuth Protected Resource Metadata 레지스트리</a><ol><li><a href="#name-registration-template">8.1.1. 등록 양식</a></li><li><a href="#name-initial-registry-contents">8.1.2. 레지스트리 초기 항목</a></li></ol></li><li><a href="#name-oauth-authorization-server-">8.2. OAuth Authorization Server Metadata 레지스트리</a><ol><li><a href="#name-registry-contents">8.2.1. 레지스트리 내용</a></li></ol></li><li><a href="#name-well-known-uris-registry">8.3. Well-Known URIs 레지스트리</a><ol><li><a href="#name-registry-contents-2">8.3.1. 레지스트리 내용</a></li></ol></li></ol></li><li><a href="#name-references">9. 참고 문헌</a><ol><li><a href="#name-normative-references">9.1. 규범적 참고 문헌</a></li><li><a href="#name-informative-references">9.2. 참고용 문헌</a></li></ol></li><li><a href="#name-acknowledgements">감사의 말</a></li><li><a href="#name-authors-addresses">저자 연락처</a></li></ol></nav></details><div>
+<br/>
+<div>
+
+<div id="external-metadata"></div>
+
+
+
+<section id="section-abstract">
+<h2 id="abstract"><a href="#abstract">초록</a></h2>
+<p id="section-abstract-1">이 명세는 OAuth 2.0 client(클라이언트) 또는 authorization server(인가 서버)가 OAuth 2.0 protected resource와 상호 작용하는 데 필요한 정보를 얻는 데 사용할 수 있는 metadata 형식을 정의합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-abstract-1">¶</a></p>
+</section>
+<div id="status-of-memo">
+<section id="section-boilerplate.1">
+<h2 id="name-status-of-this-memo">
+<a href="#name-status-of-this-memo">이 문서의 상태</a>
+</h2>
+<p id="section-boilerplate.1-1">이 문서는 인터넷 표준화 트랙 문서입니다.<a aria-label="문단 링크" class="st-permalink" href="#section-boilerplate.1-1">¶</a></p>
+<p id="section-boilerplate.1-2">이 문서는 인터넷 엔지니어링 태스크포스(IETF)의 산출물입니다. 이 문서는 IETF 커뮤니티의 합의를 반영합니다. 공개 검토를 거쳤으며 인터넷 엔지니어링 운영 그룹(IESG)의 발행 승인을 받았습니다. 인터넷 표준에 관한 자세한 내용은 RFC 7841의 2절에서 확인할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-boilerplate.1-2">¶</a></p>
+<p id="section-boilerplate.1-3">이 문서의 현재 상태, 정오표 및 의견을 제출하는 방법에 관한 정보는 <span><a href="https://www.rfc-editor.org/info/rfc9728">https://www.rfc-editor.org/info/rfc9728</a></span>에서 확인할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-boilerplate.1-3">¶</a></p>
+</section>
+</div>
+<div id="copyright">
+<section id="section-boilerplate.2">
+<h2 id="name-copyright-notice">
+<a href="#name-copyright-notice">저작권 고지</a>
+</h2>
+<p id="section-boilerplate.2-1">Copyright (c) 2025. 저작권은 IETF Trust와 이 문서의 저자로 명시된 사람들에게 있습니다. 모든 권리를 보유합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-boilerplate.2-1">¶</a></p>
+<p id="section-boilerplate.2-2">이 문서에는 BCP 78과 이 문서의 발행일에 유효한 IETF Trust의 IETF 문서 관련 법률 조항(<span><a href="https://trustee.ietf.org/license-info">https://trustee.ietf.org/license-info</a></span>)이 적용됩니다. 이 문서에 관한 권리와 제한 사항이 해당 문서들에 명시되어 있으므로 주의 깊게 검토하시기 바랍니다. 이 문서에서 추출한 코드 구성 요소에는 Trust 법률 조항의 4.e절에 명시된 대로 Revised BSD License 본문을 포함해야 하며, Revised BSD License에 명시된 대로 보증 없이 제공됩니다.<a aria-label="문단 링크" class="st-permalink" href="#section-boilerplate.2-2">¶</a></p>
+</section>
+</div>
+
+<div id="Introduction">
+<section id="section-1">
+<h2 id="name-introduction">
+<a href="#section-1">1. </a><a href="#name-introduction">서론</a>
+</h2>
+<p id="section-1-1">이 규격은 OAuth 2.0 client와 authorization server가 OAuth 2.0 protected resource와 상호작용하는 데 필요한 정보를 얻을 수 있도록 metadata 형식을 정의합니다. 이 규격의 구조와 내용은 다음 두 규격과 최대한 유사하도록 의도적으로 구성했습니다. (1) <span><a href="#RFC7591">"OAuth 2.0 Dynamic Client Registration Protocol"</a> [<a href="#RFC7591">RFC7591</a>]</span>은 client가 자신에 관한 metadata를 OAuth 2.0 authorization server에 제공할 수 있게 합니다. (2) "<a href="#RFC8414">OAuth 2.0 Authorization Server Metadata</a>" <span>[<a href="#RFC8414">RFC8414</a>]</span>는 client가 OAuth 2.0 authorization server에 관한 metadata를 얻을 수 있게 합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-1-1">¶</a></p>
+<p id="section-1-2">client가 protected resource의 위치를 알아내는 방법은 이 문서의 범위에 포함되지 않습니다. 경우에 따라 이 위치를 client에 수동으로 설정할 수 있습니다. 예를 들어 이메일 client는 사용자가 자신의 <span><a href="#RFC8620">JSON Meta Application Protocol(JMAP) 서버</a> [<a href="#RFC8620">RFC8620</a>]</span> URL을 입력할 수 있는 인터페이스를 제공할 수 있습니다. 다른 경우에는 이 위치를 동적으로 찾을 수 있습니다. 예를 들어 사용자가 이메일 client에 자신의 이메일 주소를 입력하면, client는 <span><a href="#RFC7033">WebFinger 검색</a> [<a href="#RFC7033">RFC7033</a>]</span>을 수행해(<span><a href="https://openid.net/specs/openid-connect-discovery-1_0.html#IssuerDiscovery">2절</a>([<a href="#OpenID.Discovery">OpenID.Discovery</a>])</span>에 설명된 내용과 관련된 방식으로) resource server(리소스 서버)를 찾을 수 있습니다. 그런 다음 resource server의 metadata를 가져와 사용자의 이메일에 접근할 권한을 얻는 데 사용할 authorization server를 찾을 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-1-2">¶</a></p>
+<p id="section-1-3">protected resource의 metadata는 well-known location에서 JSON <span>[<a href="#RFC8259">RFC8259</a>]</span> 문서로 가져옵니다. 이 문서는 해당 protected resource의 기능을 명시하며, 선택적으로 다른 서비스와의 관계도 명시합니다. 이 과정은 <a href="#PRConfig">3절</a>에서 설명합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-1-3">¶</a></p>
+<p id="section-1-4">이 metadata는 자체적으로 진술하는 방식이나 JSON Web Token(JWT) <span>[<a href="#RFC7519">JWT</a>]</span>의 클레임으로 표현한 일련의 signed metadata 값으로 전달할 수 있습니다. JWT를 사용하는 경우 issuer(발급자)가 protected resource에 관한 데이터의 유효성을 보증합니다. 이는 OAuth Dynamic Client Registration <span>[<a href="#RFC7591">RFC7591</a>]</span>에서 소프트웨어 진술문(software statement)이 하는 역할과 유사합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-1-4">¶</a></p>
+<p id="section-1-5">자신에 관한 metadata를 게시하는 각 protected resource는 해당 protected resource의 URL에서 결정적으로 도출되는 well-known location에 자체 metadata 문서를 제공합니다. resource server가 여러 protected resource를 구현하는 경우에도 마찬가지입니다. 이렇게 하면 <a href="#Impersonation">7.3절</a>에서 설명하는 것처럼, 공격자가 해당 protected resource를 설명한다고 주장하면서도 실제로는 그 protected resource의 공식 정보가 아닌 metadata를 게시하는 일을 막을 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-1-5">¶</a></p>
+<p id="section-1-6"><a href="#PRMetadata">2절</a>은 protected resource가 게시할 수 있는 metadata 매개변수를 정의합니다. 여기에는 어떤 scope가 지원되는지, client가 어떤 방식으로 access token을 제시할 수 있는지 등이 포함됩니다. <code>jwks_uri</code>(<a href="#PRMetadata">2절</a> 참조) 같은 값은 다른 규격과 함께 사용할 수도 있습니다. 예를 들어 <code>jwks_uri</code>에 게시된 공개 키는 <span>[<a href="#FAPI.MessageSigning">FAPI.MessageSigning</a>]</span>에서 설명하듯 서명된 리소스 응답을 검증하는 데 사용할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-1-6">¶</a></p>
+<p id="section-1-7"><a href="#WWW-Authenticate">5절</a>은 protected resource가 <code>WWW-Authenticate</code>를 사용해 client에 자신의 protected resource metadata URL을 동적으로 알리는 방법을 설명합니다. 이와 같은 <code>WWW-Authenticate</code>의 사용은 protected resource metadata가 변경되었을 가능성을 나타낼 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-1-7">¶</a></p>
+<div id="rnc">
+<section id="section-1.1">
+<h3 id="name-requirements-notation-and-c">
+<a href="#section-1.1">1.1. </a><a href="#name-requirements-notation-and-c">요구 사항 표기와 관례</a>
+</h3>
+<p id="section-1.1-1">이 문서에서 키워드 "<span>MUST</span>", "<span>MUST NOT</span>", "<span>REQUIRED</span>", "<span>SHALL</span>", "<span>SHALL NOT</span>", "<span>SHOULD</span>", "<span>SHOULD NOT</span>", "<span>RECOMMENDED</span>", "<span>NOT RECOMMENDED</span>", "<span>MAY</span>", "<span>OPTIONAL</span>"는 BCP 14 <span>[<a href="#RFC2119">RFC2119</a>]</span> <span>[<a href="#RFC8174">RFC8174</a>]</span>의 설명에 따라 해석해야 합니다. 이는 여기에 제시한 것처럼 키워드가 모두 대문자로 표기된 경우에만 해당합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-1.1-1">¶</a></p>
+<p id="section-1.1-2">이 규격에서 다루는 <span><a href="#RFC7515">JSON Web Signature(JWS) 자료 구조</a> [<a href="#RFC7515">JWS</a>]</span> 및 <span><a href="#RFC7516">JSON Web Encryption(JWE) 자료 구조</a> [<a href="#RFC7516">JWE</a>]</span>의 모든 적용 사례에서는 JWS Compact Serialization 또는 JWE Compact Serialization을 사용합니다. JWS JSON Serialization과 JWE JSON Serialization은 사용하지 않습니다. 직렬화 형식을 하나로 정한 것은 상호운용성을 높이기 위해서입니다.<a aria-label="문단 링크" class="st-permalink" href="#section-1.1-2">¶</a></p>
+</section>
+</div>
+<div id="Terminology">
+<section id="section-1.2">
+<h3 id="name-terminology">
+<a href="#section-1.2">1.2. </a><a href="#name-terminology">용어</a>
+</h3>
+<p id="section-1.2-1">이 규격에서는 "access token", "authorization code", "authorization server", "client", "client authentication", "client identifier", "protected resource", "resource server"라는 용어를 <span><a href="#RFC6749">OAuth 2.0</a> [<a href="#RFC6749">RFC6749</a>]</span>에서 정의한 의미로, "Claim Name"과 "JSON Web Token (JWT)"라는 용어를 "<a href="#RFC7519">JSON Web Token (JWT)</a>" <span>[<a href="#RFC7519">JWT</a>]</span>에서 정의한 의미로 사용합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-1.2-1">¶</a></p>
+<p id="section-1.2-2">이 규격은 다음 용어를 정의합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-1.2-2">¶</a></p>
+<span></span><dl id="section-1.2-3">
+<dt id="section-1.2-3.1">Resource Identifier:</dt>
+<dd id="section-1.2-3.2">protected resource의 resource identifier(리소스 식별자)로, <code>https</code> 스킴을 사용하며 프래그먼트 구성 요소가 없는 URL입니다. <span><a href="https://rfc-editor.org/rfc/rfc8707#section-2">2절</a>([<a href="#RFC8707">RFC8707</a>])</span>의 규정대로 쿼리 구성 요소도 포함하지 않는 것이 원칙입니다(<span>SHOULD NOT</span>). 다만 쿼리 구성 요소가 resource identifier의 유용한 부분이면서 꼭 필요한 경우도 있음을 인정합니다. protected resource의 metadata는 이 resource identifier에서 도출한 <code>.well-known</code> 위치 <span>[<a href="#RFC8615">RFC8615</a>]</span>에 게시하며, 그 방법은 <a href="#PRConfig">3절</a>에서 설명합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-1.2-3.2">¶</a></dd>
+<dd></dd>
+</dl>
+</section>
+</div>
+</section>
+</div>
+<div id="PRMetadata">
+<section id="section-2">
+<h2 id="name-protected-resource-metadata">
+<a href="#section-2">2. </a><a href="#name-protected-resource-metadata">protected resource metadata</a>
+</h2>
+<p id="section-2-1">protected resource에는 자신의 구성을 설명하는 metadata가 있을 수 있습니다. 이 규격은 다음 protected resource metadata 매개변수를 사용하며, 이 매개변수들은 <a href="#PRMetadataReg">8.1절</a>에서 신설한 "OAuth Protected Resource Metadata" 레지스트리에 등록됩니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-1">¶</a></p>
+<span></span><dl id="section-2-2">
+<dt id="section-2-2.1">resource</dt>
+<dd id="section-2-2.2"><span>REQUIRED</span>. <a href="#Terminology">1.2절</a>에서 정의한 protected resource의 resource identifier입니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-2.2">¶</a></dd>
+<dd></dd>
+<dt id="section-2-2.3">authorization_servers</dt>
+<dd id="section-2-2.4"><span>OPTIONAL</span>. <span>[<a href="#RFC8414">RFC8414</a>]</span>에서 정의한 OAuth authorization server의 issuer 식별자 목록을 담는 JSON 배열로, 이 protected resource와 함께 사용할 수 있는 authorization server가 대상입니다. protected resource는 이 매개변수를 사용하더라도 지원하는 authorization server 중 일부를 공개하지 않기로 할 수 있습니다(<span>MAY</span>). 일부 사용 사례에서는 authorization server 집합을 열거할 수 없으며, 그 경우에는 이 metadata 매개변수를 사용하지 않습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-2.4">¶</a></dd>
+<dd></dd>
+<dt id="section-2-2.5">jwks_uri</dt>
+<dd id="section-2-2.6"><span>OPTIONAL</span>. protected resource의 JSON Web Key(JWK) Set <span>[<a href="#RFC7517">JWK</a>]</span> 문서 URL입니다. 이 문서에는 resource server가 리소스 응답에 서명할 때 사용하는 서명 키 등, 이 protected resource에 속하는 공개 키가 담깁니다. 이 URL은 반드시(<span>MUST</span>) <code>https</code> 스킴을 사용해야 합니다. 서명 키와 암호화 키를 모두 제공하는 경우, 참조된 JWK Set의 모든 키에는 각 키의 용도를 나타내는 <code>use</code>(공개 키 용도) 매개변수 값이 반드시 있어야 합니다(<span>REQUIRED</span>).<a aria-label="문단 링크" class="st-permalink" href="#section-2-2.6">¶</a></dd>
+<dd></dd>
+<dt id="section-2-2.7">scopes_supported</dt>
+<dd id="section-2-2.8"><span>RECOMMENDED</span>. <span><a href="#RFC6749">OAuth 2.0</a> [<a href="#RFC6749">RFC6749</a>]</span>에서 정의한 scope 값의 목록을 담는 JSON 배열입니다. 이 값들은 해당 protected resource에 접근할 권한을 요청하는 인가 요청에 사용됩니다. protected resource는 이 매개변수를 사용하더라도 지원하는 scope 값 중 일부를 공개하지 않기로 할 수 있습니다(<span>MAY</span>).<a aria-label="문단 링크" class="st-permalink" href="#section-2-2.8">¶</a></dd>
+<dd></dd>
+<dt id="section-2-2.9">bearer_methods_supported</dt>
+<dd id="section-2-2.10"><span>OPTIONAL</span>. protected resource에 OAuth 2.0 bearer token(소지자 토큰) <span>[<a href="#RFC6750">RFC6750</a>]</span>을 보내는 데 지원되는 방식의 목록을 담는 JSON 배열입니다. 정의된 값은 <code>["header", "body", "query"]</code>이며, 각각 <a href="https://rfc-editor.org/rfc/rfc6750#section-2.1">2.1절</a>, <a href="https://rfc-editor.org/rfc/rfc6750#section-2.2">2.2절</a>, <a href="https://rfc-editor.org/rfc/rfc6750#section-2.3">2.3절</a>(<span>[<a href="#RFC6750">RFC6750</a>]</span>)에 해당합니다. 빈 배열 <code>[]</code>은 지원되는 bearer 방식이 없음을 나타내는 데 사용할 수 있습니다. 이 항목을 생략하더라도 기본으로 지원되는 bearer 방식이 있다는 뜻은 아니며, bearer 방식을 지원하지 않는다는 뜻도 아닙니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-2.10">¶</a></dd>
+<dd></dd>
+<dt id="section-2-2.11">resource_signing_alg_values_supported</dt>
+<dd id="section-2-2.12"><span>OPTIONAL</span>. JWS <span>[<a href="#RFC7515">JWS</a>]</span> 서명 알고리즘(<code>alg</code> 값) <span>[<a href="#RFC7518">JWA</a>]</span> 목록을 담은 JSON 배열입니다. 이 목록에는 protected resource가 리소스 응답에 서명하기 위해 지원하는 알고리즘을 넣습니다. 이러한 서명의 예는 <span>[<a href="#FAPI.MessageSigning">FAPI.MessageSigning</a>]</span>에 설명되어 있습니다. 이 항목을 생략하더라도 기본 알고리즘이 암묵적으로 정해지는 것은 아닙니다. <code>none</code> 값은 사용해서는 안 됩니다(<span>MUST NOT</span>).<a aria-label="문단 링크" class="st-permalink" href="#section-2-2.12">¶</a></dd>
+<dd></dd>
+<dt id="section-2-2.13">resource_name</dt>
+<dd id="section-2-2.14">최종 사용자에게 표시하기 위한, 사람이 읽을 수 있는 protected resource의 이름입니다. protected resource metadata에 이 필드를 포함하는 것이 권장됩니다(<span>RECOMMENDED</span>). 이 필드의 값은 국제화할 수 있습니다(<span>MAY</span>). 그 방법은 <a href="#HumanReadableMetadata">2.1절</a>에 설명되어 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-2.14">¶</a></dd>
+<dd></dd>
+<dt id="section-2-2.15">resource_documentation</dt>
+<dd id="section-2-2.16"><span>OPTIONAL</span>. 개발자가 protected resource를 사용할 때 알고 싶거나 알아야 할 정보를 사람이 읽을 수 있는 형태로 담은 페이지의 URL입니다. 이 필드의 값은 국제화할 수 있습니다(<span>MAY</span>). 그 방법은 <a href="#HumanReadableMetadata">2.1절</a>에 설명되어 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-2.16">¶</a></dd>
+<dd></dd>
+<dt id="section-2-2.17">resource_policy_uri</dt>
+<dd id="section-2-2.18"><span>OPTIONAL</span>. client가 protected resource에서 제공하는 데이터를 어떻게 사용할 수 있는지에 관해 protected resource가 정한 요구 사항을 사람이 읽을 수 있는 형태로 담은 페이지의 URL입니다. 이 필드의 값은 국제화할 수 있습니다(<span>MAY</span>). 그 방법은 <a href="#HumanReadableMetadata">2.1절</a>에 설명되어 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-2.18">¶</a></dd>
+<dd></dd>
+<dt id="section-2-2.19">resource_tos_uri</dt>
+<dd id="section-2-2.20"><span>OPTIONAL</span>. protected resource의 서비스 이용약관에 관한 정보를 사람이 읽을 수 있는 형태로 담은 페이지의 URL입니다. 이 필드의 값은 국제화할 수 있습니다(<span>MAY</span>). 그 방법은 <a href="#HumanReadableMetadata">2.1절</a>에 설명되어 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-2.20">¶</a></dd>
+<dd></dd>
+<dt id="section-2-2.21">tls_client_certificate_bound_access_tokens</dt>
+<dd id="section-2-2.22"><span>OPTIONAL</span>. protected resource가 상호 TLS의 client 인증서에 바인딩된 access token <span>[<a href="#RFC8705">RFC8705</a>]</span>을 지원하는지를 나타내는 불리언 값입니다. 생략하면 기본값은 false입니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-2.22">¶</a></dd>
+<dd></dd>
+<dt id="section-2-2.23">authorization_details_types_supported</dt>
+<dd id="section-2-2.24"><span>OPTIONAL</span>. resource server가 지원하는 인가 세부 정보의 <code>type</code> 값 목록을 담은 JSON 배열입니다. 이 목록은 <code>authorization_details</code> 요청 매개변수 <span>[<a href="#RFC9396">RFC9396</a>]</span>를 사용할 때 적용됩니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-2.24">¶</a></dd>
+<dd></dd>
+<dt id="section-2-2.25">dpop_signing_alg_values_supported</dt>
+<dd id="section-2-2.26"><span>OPTIONAL</span>. JWS의 <code>alg</code> 값 목록을 담은 JSON 배열입니다. 이 값들은 "JSON Web Signature and Encryption Algorithms" 레지스트리 <span>[<a href="#IANA.JOSE">IANA.JOSE</a>]</span>에 속하며, resource server가 Demonstrating Proof of Possession (DPoP) 증명 JWT를 검증하는 데 지원하는 값들입니다 <span>[<a href="#RFC9449">RFC9449</a>]</span>.<a aria-label="문단 링크" class="st-permalink" href="#section-2-2.26">¶</a></dd>
+<dd></dd>
+<dt id="section-2-2.27">dpop_bound_access_tokens_required</dt>
+<dd id="section-2-2.28"><span>OPTIONAL</span>. protected resource가 DPoP에 바인딩된 access token <span>[<a href="#RFC9449">RFC9449</a>]</span>의 사용을 항상 요구하는지를 나타내는 불리언 값입니다. 생략하면 기본값은 false입니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-2.28">¶</a></dd>
+<dd></dd>
+</dl>
+<p id="section-2-3">protected resource metadata에 매개변수를 추가로 사용할 수도 있습니다(<span>MAY</span>).<a aria-label="문단 링크" class="st-permalink" href="#section-2-3">¶</a></p>
+<div id="HumanReadableMetadata">
+<section id="section-2.1">
+<h3 id="name-human-readable-resource-met"><a href="#section-2.1">2.1. </a><a href="#name-human-readable-resource-met">사람이 읽을 수 있는 resource metadata</a></h3>
+<p id="section-2.1-1">사람이 읽을 수 있는 리소스 metadata 값과 사람이 읽을 수 있는 콘텐츠를 참조하는 리소스 metadata 값은 여러 언어와 문자 체계로 표현할 수 있습니다(<span>MAY</span>). 예를 들어 <code>resource_name</code>, <code>resource_documentation</code>, <code>resource_tos_uri</code>, <code>resource_policy_uri</code> 같은 필드는 여러 지역에서 쉽게 사용할 수 있도록 로캘별 metadata 값을 둘 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2.1-1">¶</a></p>
+<p id="section-2.1-2">언어와 문자 체계를 지정하려면 언어 태그 <span>[<a href="#BCP47">BCP47</a>]</span>를 리소스 metadata 매개변수 이름에 덧붙입니다. 이름과 태그를 구분하는 문자는 <code>#</code>입니다. <span><a href="#RFC8259">JSON</a> [<a href="#RFC8259">RFC8259</a>]</span>에서 설명하는 멤버 이름은 대소문자를 구분하므로, claim 이름에 쓰는 언어 태그 값의 대소문자 표기는 등록된 표기를 따르는 것이 권장됩니다(<span>RECOMMENDED</span>). 등록 표기는 <span><a href="#IANA.Language">"Language Subtag Registry"</a> [<a href="#IANA.Language">IANA.Language</a>]</span>에서 확인할 수 있습니다. 구체적으로, 보통 언어 이름은 소문자로, 지역 이름은 대문자로, 언어는 대소문자를 섞어 표기합니다. 다만 <span>[<a href="#BCP47">BCP47</a>]</span>에 따르면 언어 태그 값은 대소문자를 구분하지 않으므로, 구현에서는 전달받은 언어 태그 값을 대소문자 구분 없이 해석하는 것이 바람직합니다(<span>SHOULD</span>). <span>[<a href="#BCP47">BCP47</a>]</span>의 권고에 따라, metadata 매개변수 이름에 쓰는 언어 태그 값은 필요한 만큼만 구체적으로 지정하는 것이 좋습니다. 예를 들어 많은 상황에서 <code>fr</code>만으로 충분하며, <code>fr-CA</code>나 <code>fr-FR</code>까지 지정할 필요는 없을 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2.1-2">¶</a></p>
+<p id="section-2.1-3">예를 들어 리소스의 metadata에 영어 이름을 <code>"resource_name#en": "My Resource"</code>, 이탈리아어 이름을 <code>"resource_name#it": "La mia bella risorsa"</code>로 나타낼 수 있습니다. 이 이름들 중 일부 또는 전부를 최종 사용자에게 표시할 수 있으며(<span>MAY</span>), 어느 이름을 표시할지는 시스템 설정, 사용자 환경설정 또는 다른 요인에 따라 결정합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2.1-3">¶</a></p>
+<p id="section-2.1-4">사람이 읽을 수 있는 필드를 언어 태그 없이 보내는 경우, 이 필드를 사용하는 당사자는 문자열 값의 언어, 문자 집합 또는 문자 체계를 임의로 가정해서는 안 됩니다(<span>MUST NOT</span>). 이 문자열 값은 사용자 인터페이스에 표시할 때마다 그대로 사용해야 합니다(<span>MUST</span>). 상호 운용성을 높이기 위해, 사람이 읽을 수 있는 metadata를 제공할 때는 각 종류마다 언어별 매개변수에 더해 언어 태그를 붙이지 않은 해당 metadata 매개변수도 하나 포함하는 것이 권장됩니다(<span>RECOMMENDED</span>). 또한 언어 태그 없이 보내는 모든 사람이 읽을 수 있는 필드에는 다양한 시스템에서 표시하기에 적합한 값을 넣는 것이 권장됩니다(<span>RECOMMENDED</span>).<a aria-label="문단 링크" class="st-permalink" href="#section-2.1-4">¶</a></p>
+</section>
+</div>
+<div id="SignedMetadata">
+<section id="section-2.2">
+<h3 id="name-signed-protected-resource-m"><a href="#section-2.2">2.2. </a><a href="#name-signed-protected-resource-m">서명된 protected resource metadata</a></h3>
+<p id="section-2.2-1">metadata 값은 JSON 요소로 제공하는 것 외에 별도의 값으로도 제공할 수 있습니다(<span>MAY</span>). 이때 <code>signed_metadata</code> 값은 protected resource의 metadata 값들을 한데 묶어 주장하는 JSON Web Token (JWT) <span>[<a href="#RFC7519">JWT</a>]</span>입니다. signed metadata에 claim으로 사용할 수 있는 metadata 매개변수 집합은 <a href="#PRMetadata">2절</a>에 정의되어 있습니다. signed metadata에는 다음 두 가지가 반드시 필요합니다. 첫째(<span>MUST</span>), <span><a href="#RFC7515">JSON Web Signature (JWS)</a> [<a href="#RFC7515">JWS</a>]</span>를 사용하여 디지털 서명을 적용하거나 Message Authentication Code (MAC)로 보호해야 합니다. 둘째(<span>MUST</span>), signed metadata의 claim을 증명하는 당사자를 나타내는 <code>iss</code> (issuer) claim을 포함해야 합니다. metadata를 사용하는 쪽이 이 기능을 지원하지 않으면 signed metadata를 무시할 수 있습니다(<span>MAY</span>). signed metadata를 지원한다면 signed metadata로 전달된 metadata 값이 일반 JSON 요소로 전달된 대응 값보다 우선해야 합니다(<span>MUST</span>).<a aria-label="문단 링크" class="st-permalink" href="#section-2.2-1">¶</a></p>
+<p id="section-2.2-2">signed metadata는 선택 사항인(<span>OPTIONAL</span>) 다음 metadata 매개변수를 사용해 protected resource metadata JSON 객체에 포함합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2.2-2">¶</a></p>
+<span></span><dl id="section-2.2-3">
+<dt id="section-2.2-3.1">signed_metadata</dt>
+<dd id="section-2.2-3.2">protected resource에 관한 metadata 매개변수를 claim으로 담은 JWT입니다. 값은 서명된 JWT 전체로 이루어진 문자열입니다. <code>signed_metadata</code> 매개변수는 JWT의 claim으로 나타나지 않는 것이 바람직합니다(<span>SHOULD NOT</span>). 이러한 경우에는 해당 metadata를 거부하는 것이 권장됩니다(<span>RECOMMENDED</span>).<a aria-label="문단 링크" class="st-permalink" href="#section-2.2-3.2">¶</a></dd>
+<dd></dd>
+</dl>
+</section>
+</div>
+</section>
+</div>
+<div id="PRConfig">
+<section id="section-3">
+<h2 id="name-obtaining-protected-resourc"><a href="#section-3">3. </a><a href="#name-obtaining-protected-resourc">protected resource metadata 가져오기</a></h2>
+<p id="section-3-1">metadata를 지원하는 protected resource는 반드시(<span>MUST</span>) <a href="#PRMetadata">2절</a>에 명시된 metadata를 담은 JSON 문서를 정해진 URL에서 제공해야 합니다. 이 URL은 protected resource의 resource identifier에서 호스트 구성 요소 뒤에 well-known URI(잘 알려진 URI) 문자열을 삽입하여 만듭니다. 경로 또는 쿼리 구성 요소가 있으면 해당 구성 요소 앞에 삽입합니다. 기본 well-known URI 문자열은 <code>/.well-known/oauth-protected-resource</code>입니다. <code>.well-known</code>의 구문과 의미는 <span>[<a href="#RFC8615">RFC8615</a>]</span>에 정의되어 있습니다. 사용하는 well-known URI 경로 접미사는 반드시(<span>MUST</span>) "Well-Known URIs" 레지스트리 <span>[<a href="#IANA.well-known">IANA.well-known</a>]</span>에 등록되어 있어야 합니다. URL 구성 예는 <a href="#PRConfigurationRequest">3.1절</a>에서 확인할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3-1">¶</a></p>
+<p id="section-3-2">이하에서(그리고 <span>[<a href="#RFC8414">RFC8414</a>]</span>에서) 사용하는 ‘애플리케이션’이라는 용어는 해당 사용 사례의 과업을 수행하는 데 쓰이는 모든 구성 요소를 아우릅니다. 여기에는 OAuth client, authorization server, protected resource와 OAuth를 사용하지 않는 구성 요소가 포함될 수 있으며, 각각에서 실행되는 코드도 포함됩니다. 애플리케이션은 특정 문제를 해결하기 위해 만들어지며, 여러 구성 요소와 서비스를 활용할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3-2">¶</a></p>
+<p id="section-3-3">OAuth protected resource를 각자의 방식으로 활용하는 애플리케이션은 그 애플리케이션에서 쓰는 protected resource metadata를 게시하기 위해 서로 다른 well-known URI 경로 접미사를 정의하고 등록할 수 있습니다(<span>MAY</span>). 예를 들어 Example 애플리케이션이 자체 방식으로 OAuth protected resource를 사용하고 Example에만 해당하는 metadata 값을 게시해야 한다면, <code>example-protected-resource</code> URI 경로 접미사를 등록해 사용할 수 있습니다. 이 경우 해당 protected resource의 resource identifier에서 호스트 구성 요소와 경로 또는 쿼리 구성 요소 사이에 <code>/.well-known/example-protected-resource</code>를 삽입해 만든 URL에 metadata 문서를 게시할 수 있습니다. 한편 이러한 애플리케이션 중 상당수는 범용 OAuth protected resource에 적합한 기본 well-known URI 문자열 <code>/.well-known/oauth-protected-resource</code>를 사용하고, 애플리케이션 전용 접미사를 따로 등록하지 않을 것입니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3-3">¶</a></p>
+<p id="section-3-4">이 명세를 사용하는 OAuth 2.0 애플리케이션은 이 목적에 사용할 well-known URI 접미사를 명시해야 합니다(<span>MUST</span>). 동일한 protected resource는 자신의 resource identifier에서 도출한 여러 well-known 위치에 metadata를 게시할 수도 있습니다(<span>MAY</span>). 예를 들어 <code>/.well-known/example-protected-resource</code>와 <code>/.well-known/oauth-protected-resource</code> 양쪽에 게시할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3-4">¶</a></p>
+<div id="PRConfigurationRequest">
+<section id="section-3.1">
+<h3 id="name-protected-resource-metadata-"><a href="#section-3.1">3.1. </a><a href="#name-protected-resource-metadata-">protected resource metadata 요청</a></h3>
+<p id="section-3.1-1">protected resource metadata 문서를 조회할 때는 반드시(<span>MUST</span>) 앞서 명시한 URL에 HTTP <code>GET</code> 요청을 보내야 합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3.1-1">¶</a></p>
+<p id="section-3.1-2">resource identifier가 <code>https://resource.example.com</code>이고 well-known URI 경로 접미사가 <code>oauth-protected-resource</code>이면, resource identifier에 경로 구성 요소가 없으므로 metadata를 사용하려는 쪽은 metadata를 가져오기 위해 다음과 같이 요청합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3.1-2">¶</a></p>
+<div id="section-3.1-3">
+<div><pre aria-label="코드 예제 — 긴 줄은 좌우로 스크롤할 수 있습니다" tabindex="0">
+  GET /.well-known/oauth-protected-resource HTTP/1.1
+  Host: resource.example.com
+</pre></div><a aria-label="문단 링크" class="st-permalink" href="#section-3.1-3">¶</a>
+</div>
+<p id="section-3.1-4">resource identifier 값에 경로 또는 쿼리 구성 요소가 포함되어 있으면, 호스트 구성 요소 바로 뒤의 끝 슬래시(<code>/</code>)가 있을 경우 먼저 제거해야 합니다(<span>MUST</span>). 그 후 <code>/.well-known/</code>와 well-known URI 경로 접미사를 호스트 구성 요소와 경로 및/또는 쿼리 구성 요소 사이에 삽입합니다. 예를 들어 resource identifier가 <code>https://resource.example.com/resource1</code>이고 well-known URI 경로 접미사가 <code>oauth-protected-resource</code>이면, resource identifier에 경로 구성 요소가 있으므로 metadata를 이용하는 쪽은 이를 가져오기 위해 다음과 같이 요청합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3.1-4">¶</a></p>
+<div id="section-3.1-5">
+<div><pre aria-label="코드 예제 — 긴 줄은 좌우로 스크롤할 수 있습니다" tabindex="0">
+  GET /.well-known/oauth-protected-resource/resource1 HTTP/1.1
+  Host: resource.example.com
+</pre></div><a aria-label="문단 링크" class="st-permalink" href="#section-3.1-5">¶</a>
+</div>
+<p id="section-3.1-6">경로 구성 요소를 사용하면 호스트 하나에서 여러 리소스를 지원할 수 있습니다. 일부 멀티테넌트 호스팅 구성에서는 이러한 지원이 필요합니다. 여기서 <code>.well-known</code>을 사용하는 것은 호스트 하나에서 여러 리소스를 지원하기 위해서이며, <span>[<a href="#RFC8615">RFC8615</a>]</span>에서처럼 호스트에 관한 일반 정보를 제공하기 위해서가 아닙니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3.1-6">¶</a></p>
+</section>
+</div>
+<div id="PRConfigurationResponse">
+<section id="section-3.2">
+<h3 id="name-protected-resource-metadata-r"><a href="#section-3.2">3.2. </a><a href="#name-protected-resource-metadata-r">protected resource metadata 응답</a></h3>
+<p id="section-3.2-1">응답은 protected resource의 구성에 관한 metadata 매개변수의 집합입니다. 성공 응답은 다음 두 요건을 모두 충족해야 합니다(<span>MUST</span>). HTTP 상태 코드 200 OK를 사용하고, 콘텐츠 유형이 <code>application/json</code>인 JSON 객체를 반환합니다. 이 객체의 멤버를 이루는 metadata 매개변수의 집합은 <a href="#PRMetadata">2절</a>에서 정의한 매개변수 집합의 부분집합입니다. 추가 metadata 매개변수를 정의해 사용할 수 있습니다(<span>MAY</span>). 인식하지 못하는 metadata 매개변수는 모두 무시해야 합니다(<span>MUST</span>).<a aria-label="문단 링크" class="st-permalink" href="#section-3.2-1">¶</a></p>
+<p id="section-3.2-2">값이 여러 개인 매개변수는 JSON 배열로 표현합니다. 값이 하나도 없는 매개변수는 응답에서 생략해야 합니다(<span>MUST</span>).<a aria-label="문단 링크" class="st-permalink" href="#section-3.2-2">¶</a></p>
+<p id="section-3.2-3">오류 응답에는 해당하는 HTTP 상태 코드 값을 사용합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3.2-3">¶</a></p>
+<p id="section-3.2-4">다음은 규범적 요구사항이 아닌 응답 예시입니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3.2-4">¶</a></p>
+<div id="section-3.2-5">
+<div><pre aria-label="코드 예제 — 긴 줄은 좌우로 스크롤할 수 있습니다" tabindex="0">
+  HTTP/1.1 200 OK
+  Content-Type: application/json
+
+  {
+   "resource":
+     "https://resource.example.com",
+   "authorization_servers":
+     ["https://as1.example.com",
+      "https://as2.example.net"],
+   "bearer_methods_supported":
+     ["header", "body"],
+   "scopes_supported":
+     ["profile", "email", "phone"],
+   "resource_documentation":
+     "https://resource.example.com/resource_documentation.html"
+  }
+</pre></div><a aria-label="문단 링크" class="st-permalink" href="#section-3.2-5">¶</a>
+</div>
+</section>
+</div>
+<div id="PRConfigurationValidation">
+<section id="section-3.3">
+<h3 id="name-protected-resource-metadata-v"><a href="#section-3.3">3.3. </a><a href="#name-protected-resource-metadata-v">protected resource metadata 검증</a></h3>
+<p id="section-3.3-1">반환된 <code>resource</code> 값은 protected resource의 resource identifier 값과 동일해야 합니다(<span>MUST</span>). 여기서 비교하는 resource identifier 값은 metadata를 가져오는 데 사용한 URL을 만들 때 well-known URI 경로 접미사를 삽입하기 전의 값입니다. 두 값이 동일하지 않으면 응답에 포함된 데이터를 사용해서는 안 됩니다(<span>MUST NOT</span>).<a aria-label="문단 링크" class="st-permalink" href="#section-3.3-1">¶</a></p>
+<p id="section-3.3-2">protected resource가 <code>WWW-Authenticate</code>의 <code>resource_metadata</code> 매개변수로 반환한 URL에서 protected resource metadata를 가져온 경우, 반환된 <code>resource</code> 값은 client가 resource server에 요청을 보낼 때 사용한 URL과 동일해야 합니다(<span>MUST</span>). 두 값이 동일하지 않으면 응답에 포함된 데이터를 사용해서는 안 됩니다(<span>MUST NOT</span>).<a aria-label="문단 링크" class="st-permalink" href="#section-3.3-2">¶</a></p>
+<p id="section-3.3-3">이러한 검증으로 사칭 공격을 막을 수 있습니다. 자세한 내용은 <a href="#Impersonation">7.3절</a>에 설명되어 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3.3-3">¶</a></p>
+<p id="section-3.3-4">수신자는 모든 signed metadata가 issuer의 키로 서명되었으며 그 서명이 유효한지 확인해야 합니다(<span>MUST</span>). 서명 검증에 실패하거나 issuer를 신뢰할 수 없으면, 수신자는 이를 오류로 처리하는 것이 권고됩니다(<span>SHOULD</span>).<a aria-label="문단 링크" class="st-permalink" href="#section-3.3-4">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="ASMetadata">
+<section id="section-4">
+<h2 id="name-authorization-server-metada"><a href="#section-4">4. </a><a href="#name-authorization-server-metada">authorization server metadata</a></h2>
+<p id="section-4-1">특정 authorization server와 함께 사용할 수 있는 정당한 protected resource를 모두 열거할 수 있는 사용 사례를 지원하기 위해, 이 명세는 authorization server metadata 매개변수 <code>protected_resources</code>를 정의합니다. authorization server는 이 매개변수로 protected resource를 명시적으로 나열할 수 있습니다. 특정 protected resource와 함께 사용할 수 있는 정당한 authorization server도 모두 열거할 수 있다면, 애플리케이션 프로필에서 이러한 목록을 사용할 때 authorization server metadata의 목록과 protected resource metadata의 목록을 서로 대조하여 일관성을 확인하는 것이 바람직합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-4-1">¶</a></p>
+<p id="section-4-2">이 명세는 다음 authorization server metadata 매개변수를 정의합니다. 이 매개변수는 ‘<a href="#RFC8414">OAuth 2.0 Authorization Server Metadata</a>’ <span>[<a href="#RFC8414">RFC8414</a>]</span>에서 마련한 ‘OAuth Authorization Server Metadata’ 레지스트리에 등록됩니다.<a aria-label="문단 링크" class="st-permalink" href="#section-4-2">¶</a></p>
+<span></span><dl id="section-4-3">
+<dt id="section-4-3.1">protected_resources</dt>
+<dd id="section-4-3.2">선택 사항입니다(<span>OPTIONAL</span>). 이 authorization server와 함께 사용할 수 있는 OAuth protected resource의 resource identifier 목록을 담은 JSON 배열입니다. authorization server는 이 매개변수를 사용하더라도 지원하는 protected resource의 일부를 공개하지 않을 수 있습니다(<span>MAY</span>). 일부 사용 사례에서는 protected resource 전체를 열거할 수 없으며, 이 경우 해당 metadata 매개변수는 포함되지 않습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-4-3.2">¶</a></dd>
+<dd></dd>
+</dl>
+</section>
+</div>
+<div id="WWW-Authenticate">
+<section id="section-5">
+<h2 id="name-use-of-www-authenticate-for"><a href="#section-5">5. </a><a href="#name-use-of-www-authenticate-for">protected resource metadata에 WWW-Authenticate 사용</a></h2>
+<p id="section-5-1">protected resource는 다음 방법을 사용할 수 있습니다(<span>MAY</span>). <code>WWW-Authenticate</code> HTTP 응답 헤더 필드(<span>[<a href="#RFC9110">RFC9110</a>]</span> 참조)에 자신의 metadata URL을 담아 client에 반환하는 방식입니다. 그러면 client는 <a href="#PRConfig">3절</a>에 설명된 방식으로 protected resource metadata를 가져올 수 있습니다. 예를 들어 client는 이렇게 가져온 protected resource metadata를 바탕으로 해당 리소스에 사용할 authorization server를 결정할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5-1">¶</a></p>
+<p id="section-5-2">이 방식의 전형적인 전체 흐름은 다음과 같습니다. 이 예에서는 OAuth 2.0의 인가 코드 흐름을 사용하지만, 다른 어떤 OAuth 흐름에서도 비슷한 절차를 구현할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5-2">¶</a></p>
+<span id="name-sequence-diagram"></span><figure class="rfc9728-figure" id="figure-1">
+<div id="section-5-3.1">
+<div id="section-5-3.1.1">
+<img alt="client, resource server, authorization server 사이의 시퀀스 다이어그램. 뒤에 한국어로 설명한 11단계가 이어집니다." height="550" src="assets/figure-1.svg" width="478"/><a aria-label="문단 링크" class="st-permalink" href="#section-5-3.1.1">¶</a>
+</div>
+</div>
+<figcaption><a href="#figure-1">그림 1</a>: <a href="#name-sequence-diagram">시퀀스 다이어그램</a> <a class="rfc9728-enlarge" href="assets/figure-1.svg">원본 그림 열기</a></figcaption></figure>
+<ol id="section-5-4" start="1" type="1">
+<li id="section-5-4.1">
+<p id="section-5-4.1.1">client는 access token을 제시하지 않고 protected resource에 요청을 보냅니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5-4.1.1">¶</a></p>
+</li>
+<li id="section-5-4.2">
+<p id="section-5-4.2.1">resource server는 protected resource metadata의 URL이 포함된 <code>WWW-Authenticate</code> 헤더로 응답합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5-4.2.1">¶</a></p>
+</li>
+<li id="section-5-4.3">
+<p id="section-5-4.3.1">client는 이 URL에서 protected resource metadata를 가져옵니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5-4.3.1">¶</a></p>
+</li>
+<li id="section-5-4.4">
+<p id="section-5-4.4.1">resource server는 <a href="#PRConfigurationResponse">3.2절</a>에 따라 protected resource metadata를 응답으로 반환합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5-4.4.1">¶</a></p>
+</li>
+<li id="section-5-4.5">
+<p id="section-5-4.5.1">client는 <a href="#PRConfigurationValidation">3.3절</a>에 설명된 대로 protected resource metadata를 검증한 뒤, 리소스의 metadata에 있는 issuer 식별자를 바탕으로 <span>[<a href="#RFC8414">RFC8414</a>]</span>에 따라 authorization server metadata URL을 구성합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5-4.5.1">¶</a></p>
+</li>
+<li id="section-5-4.6">
+<p id="section-5-4.6.1">client는 authorization server metadata를 가져오기 위해 요청을 보냅니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5-4.6.1">¶</a></p>
+</li>
+<li id="section-5-4.7">
+<p id="section-5-4.7.1">authorization server는 <span>[<a href="#RFC8414">RFC8414</a>]</span>에 따라 authorization server metadata 문서를 응답으로 반환합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5-4.7.1">¶</a></p>
+</li>
+<li id="section-5-4.8">
+<p id="section-5-4.8.1">client는 인가 흐름을 시작하기 위해 사용자 에이전트를 authorization server로 보냅니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5-4.8.1">¶</a></p>
+</li>
+<li id="section-5-4.9">
+<p id="section-5-4.9.1">인가를 위한 교환 절차가 완료되고, authorization server가 client에 access token을 반환합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5-4.9.1">¶</a></p>
+</li>
+<li id="section-5-4.10">
+<p id="section-5-4.10.1">client는 새로 얻은 access token을 제시하면서 1단계의 리소스 요청을 다시 보냅니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5-4.10.1">¶</a></p>
+</li>
+<li id="section-5-4.11">
+<p id="section-5-4.11.1">resource server는 요청받은 protected resource를 반환합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5-4.11.1">¶</a></p>
+</li>
+</ol>
+<div id="WWW-Authenticate-Response">
+<section id="section-5.1">
+<h3 id="name-www-authenticate-response"><a href="#section-5.1">5.1. </a><a href="#name-www-authenticate-response">WWW-Authenticate 응답</a></h3>
+<p id="section-5.1-1">이 명세는 <code>WWW-Authenticate</code> HTTP 응답 헤더 필드에 protected resource metadata URL을 나타내는 다음의 새 매개변수를 도입합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5.1-1">¶</a></p>
+<span></span><dl id="section-5.1-2">
+<dt id="section-5.1-2.1">resource_metadata:</dt>
+<dd id="section-5.1-2.2">protected resource metadata의 URL입니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5.1-2.2">¶</a></dd>
+<dd></dd>
+</dl>
+<p id="section-5.1-3">아래 응답은 resource identifier를 포함하는 <code>WWW-Authenticate</code> 헤더의 예입니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5.1-3">¶</a></p>
+<div id="section-5.1-4">
+<div><pre aria-label="코드 예제 — 긴 줄은 좌우로 스크롤할 수 있습니다" tabindex="0">
+HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Bearer resource_metadata=
+  "https://resource.example.com/.well-known/oauth-protected-resource"
+</pre></div><a aria-label="문단 링크" class="st-permalink" href="#section-5.1-4">¶</a>
+</div>
+<p id="section-5.1-5">위 응답 예시의 HTTP 상태 코드는 <span>[<a href="#RFC6750">RFC6750</a>]</span>에서 정의합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5.1-5">¶</a></p>
+<p id="section-5.1-6">이 매개변수는 다음과 같은 경우에도 사용할 수 있습니다(<span>MAY</span>). <code>WWW-Authenticate</code> 응답의 <code>authorization</code> 스킴이 <code>"Bearer"</code> <span>[<a href="#RFC6750">RFC6750</a>]</span>가 아닌 경우입니다. 예를 들어 <code>DPoP</code> 스킴이 이 경우에 해당하며, 이 스킴은 <span>[<a href="#RFC9449">RFC9449</a>]</span>에서 정의합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5.1-6">¶</a></p>
+<p id="section-5.1-7"><code>resource_metadata</code> 매개변수는 다른 확장에서 정의한 매개변수와 함께 사용할 수 있습니다(<span>MAY</span>). 예를 들어 <code>max_age</code> 매개변수는 <span>[<a href="#RFC9470">RFC9470</a>]</span>에서 정의합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5.1-7">¶</a></p>
+</section>
+</div>
+<div id="changes">
+<section id="section-5.2">
+<h3 id="name-changes-to-resource-metadat"><a href="#section-5.2">5.2. </a><a href="#name-changes-to-resource-metadat">resource metadata 변경</a></h3>
+<p id="section-5.2-1">protected resource는 resource server가 정한 어떤 이유로든 언제든지 다음과 같이 응답할 수 있습니다(<span>MAY</span>). protected resource metadata URL 값을 포함하는 새 <code>WWW-Authenticate</code> challenge(인증 요구)를 보내 자신의 metadata가 변경되었을 수 있음을 알리는 방식입니다. client가 이런 <code>WWW-Authenticate</code> 응답을 받으면, 갱신된 protected resource metadata를 가져오고 새 metadata 값을 검증한 뒤 사용하는 것이 권고됩니다(<span>SHOULD</span>). 검증은 <a href="#PRConfigurationValidation">3.3절</a>에 설명된 대로 수행합니다. 이를 통해 resource server는 가령 client와 별도로 조율하지 않고도 사용할 authorization server를 변경할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5.2-1">¶</a></p>
+</section>
+</div>
+<div id="assumptions">
+<section id="section-5.3">
+<h3 id="name-client-identifier-and-clien"><a href="#section-5.3">5.3. </a><a href="#name-client-identifier-and-clien">client 식별자와 client 인증</a></h3>
+<p id="section-5.3-1">authorization server에서 client 식별자를 어떻게 정하는지는 이 명세의 범위에 포함되지 않습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5.3-1">¶</a></p>
+<p id="section-5.3-2">이 명세는 client가 resource server에 관한 사전 지식이 없고, resource server는 client에 관한 사전 지식이 있을 수도 없을 수도 있는 상황에 적용하도록 마련되었습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5.3-2">¶</a></p>
+<p id="section-5.3-3">authorization server가 아직 인식하지 못하는 client도 해당 서버를 이용할 수 있는 기존 방법이 있습니다. 예를 들어 Dynamic Client Registration <span>[<a href="#RFC7591">RFC7591</a>]</span>을 사용해 인가 흐름을 시작하기 전에 client를 등록할 수 있습니다. 향후 OAuth 확장에서는 URL로 client를 식별하는 등 다른 방법을 정의할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5.3-3">¶</a></p>
+</section>
+</div>
+<div id="compatibility">
+<section id="section-5.4">
+<h3 id="name-compatibility-with-other-au"><a href="#section-5.4">5.4. </a><a href="#name-compatibility-with-other-au">다른 인증 방식과의 호환성</a></h3>
+<p id="section-5.4-1">resource server는 다음과 같은 헤더도 반환할 수 있습니다(<span>MAY</span>). 다양한 인증 스킴을 나타내는 다른 <code>WWW-Authenticate</code> 헤더입니다. 그러면 resource server는 이 명세를 구현한 client와 구현하지 않은 client를 모두 지원할 수 있고, client는 원하는 인증 스킴을 선택할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5.4-1">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="StringOps">
+<section id="section-6">
+<h2 id="name-string-operations"><a href="#section-6">6. </a><a href="#name-string-operations">문자열 연산</a></h2>
+<p id="section-6-1">일부 OAuth 2.0 메시지를 처리하려면 메시지 안의 값을 이미 알려진 값과 비교해야 합니다. 예를 들어 metadata 응답의 멤버 이름을 <code>resource</code>와 같은 특정 멤버 이름과 비교할 수 있습니다. 다만 Unicode 문자열 <span>[<a href="#UNICODE">UNICODE</a>]</span>을 비교하는 방식은 보안에 중대한 영향을 미칩니다.<a aria-label="문단 링크" class="st-permalink" href="#section-6-1">¶</a></p>
+<p id="section-6-2">따라서 JSON 문자열과 다른 Unicode 문자열을 비교할 때는 아래에 규정된 방식을 따라야 합니다(<span>MUST</span>).<a aria-label="문단 링크" class="st-permalink" href="#section-6-2">¶</a></p>
+<ol id="section-6-3" start="1" type="1">
+<li id="section-6-3.1">
+<p id="section-6-3.1.1">JSON에서 적용한 이스케이프 처리를 모두 해제하여 Unicode 코드 포인트 배열을 얻습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-6-3.1.1">¶</a></p>
+</li>
+<li id="section-6-3.2">
+<p id="section-6-3.2.1">Unicode Normalization <span>[<a href="#USA15">USA15</a>]</span>은 어느 단계에서도 JSON 문자열과 그 비교 대상 문자열 중 어느 쪽에도 적용해서는 안 됩니다(<span>MUST NOT</span>).<a aria-label="문단 링크" class="st-permalink" href="#section-6-3.2.1">¶</a></p>
+</li>
+<li id="section-6-3.3">
+<p id="section-6-3.3.1">두 문자열의 일치 여부는 대응하는 Unicode 코드 포인트끼리 비교하여 판정해야 합니다(<span>MUST</span>).<a aria-label="문단 링크" class="st-permalink" href="#section-6-3.3.1">¶</a></p>
+</li>
+</ol>
+<p id="section-6-4">이 절차는 <span><a href="https://rfc-editor.org/rfc/rfc8259#section-8.3">8.3절</a>([<a href="#RFC8259">RFC8259</a>])</span>에 설명된 동등성 비교 절차와 같다는 점에 유의합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-6-4">¶</a></p>
+</section>
+</div>
+<div id="Security">
+<section id="section-7">
+<h2 id="name-security-considerations"><a href="#section-7">7. </a><a href="#name-security-considerations">보안 고려 사항</a></h2>
+<div id="TLSRequirements">
+<section id="section-7.1">
+<h3 id="name-tls-requirements"><a href="#section-7.1">7.1. </a><a href="#name-tls-requirements">TLS 요구 사항</a></h3>
+<p id="section-7.1-1">구현체는 TLS를 지원해야 합니다(<span>MUST</span>). 또한 반드시(<span>MUST</span>) <span>[<a href="#BCP195">BCP195</a>]</span>의 지침을 따라야 합니다. 이 문서는 TLS를 사용하는 배포된 서비스의 보안을 개선하기 위한 권고 사항과 요구 사항을 제시합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-7.1-1">¶</a></p>
+<p id="section-7.1-2">protected resource metadata URL에 TLS를 사용하면 정보 유출과 변조를 방지할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-7.1-2">¶</a></p>
+</section>
+</div>
+<div id="Scopes">
+<section id="section-7.2">
+<h3 id="name-scopes"><a href="#section-7.2">7.2. </a><a href="#name-scopes">scope</a></h3>
+<p id="section-7.2-1"><code>scopes_supported</code> 매개변수는 resource server가 지원하는 scope 중 지원 사실을 공개할 의향이 있는 항목의 목록입니다. OAuth client가 목록의 모든 scope를 요청해야 한다는 뜻은 아닙니다. client에게는 두 가지를 권고합니다(<span>SHOULD</span>). OAuth 모범 사례를 계속 따르고, 해당 작업에 필요한 scope를 가능한 한 좁게 제한한 토큰을 요청하는 것입니다. 이 권고 사항은 <span><a href="https://rfc-editor.org/rfc/rfc9700#section-2.3">2.3절</a>(‘Best Current Practice for OAuth 2.0 Security’ [<a href="#RFC9700">RFC9700</a>])</span>에 설명되어 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-7.2-1">¶</a></p>
+</section>
+</div>
+<div id="Impersonation">
+<section id="section-7.3">
+<h3 id="name-impersonation-attacks"><a href="#section-7.3">7.3. </a><a href="#name-impersonation-attacks">사칭 공격</a></h3>
+<p id="section-7.3-1">client는 protected resource metadata를 요청할 때 반드시(<span>MUST</span>) <span>[<a href="#RFC9525">RFC9525</a>]</span>에 설명된 방식으로 TLS 인증서를 검증해야 합니다. 서버 인증서가 해당 resource identifier URL에 대해 유효한지 검증하면 중간자 공격과 DNS 기반 공격을 방지할 수 있습니다. 이러한 공격에 속은 client가 공격자의 resource server를 이용하면, 공격자가 정당한 protected resource를 사칭할 수 있게 됩니다. 공격에 성공하면 공격자는 사칭한 protected resource를 이용해 피해 client가 접근할 수 있는 리소스에 접근할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-7.3-1">¶</a></p>
+<p id="section-7.3-2">공격자는 사칭 대상인 protected resource의 resource identifier URL을 <code>resource</code> metadata 매개변수에 넣고 자신이 선택한 정보도 담은 metadata 문서를 게시하는 방식으로도 protected resource를 사칭하려 할 수 있습니다. client가 그 문서를 받아들이면 공격자는 해당 protected resource를 사칭할 수 있습니다. 이를 방지하기 위해 client는 반드시(<span>MUST</span>) metadata 요청의 접두사로 사용하는 resource identifier URL이 수신한 protected resource metadata 문서의 <code>resource</code> metadata 매개변수 값과 정확히 일치하는지 확인해야 합니다(<a href="#PRConfigurationValidation">3.3절</a> 참조).<a aria-label="문단 링크" class="st-permalink" href="#section-7.3-2">¶</a></p>
+</section>
+</div>
+<div id="AudienceRestriction">
+<section id="section-7.4">
+<h3 id="name-audience-restricted-access-"><a href="#section-7.4">7.4. </a><a href="#name-audience-restricted-access-">사용 대상이 제한된 access token</a></h3>
+<p id="section-7.4-1">client가 여러 resource server와 상호작용할 것으로 예상된다면, client에 대한 권고 사항은(<span>SHOULD</span>) <span>[<a href="#RFC8707">RFC8707</a>]</span>을 사용해 사용 대상이 제한된 access token을 요청하는 것이며, 이때 authorization server도 그러한 access token을 지원하는 것이 바람직합니다(<span>SHOULD</span>).<a aria-label="문단 링크" class="st-permalink" href="#section-7.4-1">¶</a></p>
+<p id="section-7.4-2">사용 대상이 제한된 access token을 사용하지 않으면, 악의적인 resource server(RS1)가 <code>WWW-Authenticate</code> 헤더를 사용해 client로 하여금 정당한 resource server(RS2)에서 사용하는 scope를 포함하는 access token을 요청하게 할 수 있습니다. 이후 client가 RS1에 요청을 보내면 RS1은 그 access token을 RS2에서 재사용할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-7.4-2">¶</a></p>
+<p id="section-7.4-3">이 공격은 이 명세가 명시적으로 가능하게 하는 것이 아니며 일반적인 OAuth 2.0 배포 환경에서도 가능하지만, 동적으로 구성된 client를 사용하면 발생 가능성이 다소 높아집니다. 따라서 이 명세의 기능을 사용할 때는 사용 대상이 제한된 access token과 Resource Indicators <span>[<a href="#RFC8707">RFC8707</a>]</span>를 함께 사용할 것을 권고합니다(<span>RECOMMENDED</span>).<a aria-label="문단 링크" class="st-permalink" href="#section-7.4-3">¶</a></p>
+</section>
+</div>
+<div id="StandardFormat">
+<section id="section-7.5">
+<h3 id="name-publishing-metadata-in-a-st"><a href="#section-7.5">7.5. </a><a href="#name-publishing-metadata-in-a-st">표준 형식으로 metadata 게시</a></h3>
+<p id="section-7.5-1">protected resource에 관한 정보를 표준 형식으로 게시하면 정당한 client뿐 아니라 공격자도 해당 protected resource를 더 쉽게 이용할 수 있습니다. protected resource가 자체 방식으로 metadata를 게시하든 이 명세에서 정한 표준 형식으로 게시하든, 이 정보를 이용한 공격에 대해서는 동일한 방어 조치를 적용하는 것이 바람직합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-7.5-1">¶</a></p>
+</section>
+</div>
+<div id="AuthorizationServers">
+<section id="section-7.6">
+<h3 id="name-authorization-servers"><a href="#section-7.6">7.6. </a><a href="#name-authorization-servers">authorization server</a></h3>
+<p id="section-7.6-1">이 명세는 protected resource와 함께 사용할 정당한 authorization server의 집합을 열거할 수 있는 사용 사례를 지원하기 위해, 해당 서버를 명시적으로 나열할 수 있는 <code>authorization_servers</code> metadata 매개변수를 정의합니다. authorization server와 함께 사용할 정당한 protected resource의 집합도 열거할 수 있고 애플리케이션 프로파일이 두 목록을 사용한다면, protected resource metadata와 authorization server metadata에 있는 목록을 서로 대조하여 일관성을 확인하는 것이 바람직합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-7.6-1">¶</a></p>
+<p id="section-7.6-2">모든 사용 사례에서 protected resource와 함께 사용할 적절한 authorization server를 안전하게 결정하는 방법은 이 명세의 범위를 벗어납니다. 이 명세는 client가 protected resource와 함께 사용할 적절한 authorization server를 결정할 수단을 갖고 있으며, 각 protected resource에 올바른 metadata를 사용한다고 가정합니다. client가 부적절한 authorization server를 사용하면 공격자가 authorization server나 client에 탐지되지 않고 유효한 authorization server에 대한 중간자 프록시 역할을 할 수 있다는 점을 구현자는 유의해야 합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-7.6-2">¶</a></p>
+<p id="section-7.6-3">protected resource와 함께 사용할 적절한 authorization server를 결정하는 방법은 일반적으로 애플리케이션에 따라 다릅니다. 예를 들어 일부 protected resource는 고정된 authorization server 또는 여러 authorization server의 집합과 함께 사용되며, 그 위치는 별도의 경로를 통해 알 수 있습니다. 또는 이 명세에서 설명하는 것처럼 protected resource가 authorization server의 위치를 metadata 값으로 게시할 수도 있습니다. 그 밖의 경우에는 관리 조치나 신뢰 프레임워크를 준수하는 authorization server 집합의 변화에 따라 protected resource와 함께 사용할 수 있는 authorization server의 집합이 동적으로 바뀔 수 있습니다. protected resource와 authorization server를 적절히 연결하는 방법은 이 밖에도 많습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-7.6-3">¶</a></p>
+</section>
+</div>
+<div id="SSRF">
+<section id="section-7.7">
+<h3 id="name-server-side-request-forgery"><a href="#section-7.7">7.7. </a><a href="#name-server-side-request-forgery">서버 측 요청 위조(SSRF)</a></h3>
+<p id="section-7.7-1">OAuth client는 resource server metadata에 있는 issuer 값을 바탕으로 authorization server metadata를 가져오게 됩니다. 이 명세를 사용하면 client가 사전에 알지 못하는 resource server(RS) 및 authorization server(AS)와 상호 운용할 수 있으므로, 악의적인 사용자나 resource server가 Server-Side Request Forgery (SSRF) 공격을 가할 위험이 생깁니다. client는 내부 IP 주소 범위로 향하는 요청을 차단하는 등 SSRF 공격에 대비해 적절한 예방 조치를 취하는 것이 바람직합니다(<span>SHOULD</span>). 추가 권고 사항은 Open Worldwide Application Security Project (OWASP)의 SSRF Prevention Cheat Sheet <span>[<a href="#OWASP.SSRF">OWASP.SSRF</a>]</span>에서 확인할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-7.7-1">¶</a></p>
+</section>
+</div>
+<div id="phishing">
+<section id="section-7.8">
+<h3 id="name-phishing"><a href="#section-7.8">7.8. </a><a href="#name-phishing">피싱</a></h3>
+<p id="section-7.8-1">이 명세는 사용자가 선택한 URL로 원하는 HTTP 리소스를 식별하는 환경에서 배포할 수 있습니다. 이 리소스가 악의적이거나 침해되었다면 사용자를 속여 계정 자격 증명을 공개하게 하거나, OAuth로 접근을 제어하는 기능에 원치 않는 접근을 허용하게 할 수 있습니다. 사용자에게 명확히 알리고, authorization server의 도메인 이름을 표시하고, origin에 바인딩된 피싱 내성 인증 수단과 비밀번호 관리자 사용을 지원하고, 도메인 평판 같은 휴리스틱 검사를 적용하는 등 OAuth 사용자 인터페이스 모범 사례를 따르면 이 위험을 줄일 수 있지만 없앨 수는 없습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-7.8-1">¶</a></p>
+</section>
+</div>
+<div id="UnsignedMetadata">
+<section id="section-7.9">
+<h3 id="name-differences-between-unsigne"><a href="#section-7.9">7.9. </a><a href="#name-differences-between-unsigne">서명되지 않은 metadata와 signed metadata의 차이</a></h3>
+<p id="section-7.9-1">서명되지 않은 metadata의 무결성은 이를 호스팅하는 사이트에서 TLS를 사용함으로써 보호됩니다. 따라서 그 보안은 <span>[<a href="#RFC9525">RFC9525</a>]</span>에 설명된 X.509 기반 인터넷 공개 키 인프라(PKIX)에 의존합니다. signed metadata의 무결성은 issuer가 적용한 JWS 서명으로도 보호되며, 이 서명은 인터넷 PKI에 의존하지 않습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-7.9-1">¶</a></p>
+<p id="section-7.9-2">서명되지 않은 metadata를 사용할 때 metadata를 발급하는 주체는 protected resource 자체이며, metadata의 <code>resource</code> 값이 그 주체를 나타냅니다. 반면 signed metadata를 사용할 때는 signed metadata의 <code>iss</code>(issuer) 클레임이 발급 주체를 나타냅니다. signed metadata를 사용하면 애플리케이션은 서명을 수행한 issuer를 근거로 신뢰 여부를 판단할 수 있습니다. 서명되지 않은 metadata를 사용할 때는 이 정보를 얻을 수 없습니다. 이러한 신뢰 판단을 내리는 방법은 이 명세의 범위를 벗어납니다.<a aria-label="문단 링크" class="st-permalink" href="#section-7.9-2">¶</a></p>
+</section>
+</div>
+<div id="caching">
+<section id="section-7.10">
+<h3 id="name-metadata-caching"><a href="#section-7.10">7.10. </a><a href="#name-metadata-caching">metadata 캐싱</a></h3>
+<p id="section-7.10-1">protected resource metadata는 HTTP <code>GET</code> 요청으로 가져옵니다(<a href="#PRConfigurationRequest">3.1절</a> 참조). 일반적인 HTTP 캐싱 동작이 적용되므로 <code>GET</code> 요청의 결과로 최신 콘텐츠 사본 대신 캐시된 사본을 받을 수 있습니다. 구현체는 가져온 metadata를 적절한 기간 동안 캐시할 수 있도록, <code>Cache-Control</code>에 <code>max-age</code>를 지정하는 등 HTTP 캐싱 지시어를 활용하는 것이 바람직합니다(정의는 <span>[<a href="#RFC9111">RFC9111</a>]</span> 참조).<a aria-label="문단 링크" class="st-permalink" href="#section-7.10-1">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="IANA">
+<section id="section-8">
+<h2 id="name-iana-considerations"><a href="#section-8">8. </a><a href="#name-iana-considerations">IANA 고려 사항</a></h2>
+<p id="section-8-1">값은 Specification Required 정책 <span>[<a href="#RFC8126">RFC8126</a>]</span>에 따라 등록합니다. 2주간의 검토 기간을 시작하려면 등록 요청을 &lt;oauth-ext-review@ietf.org&gt;로 보내는 것이 바람직합니다. 다만 명세의 최종본이 발행되기 전에도 값을 할당할 수 있도록, 지정 전문가는 해당 명세가 완성되어 발행될 것이라고 판단하면 등록을 승인할 수 있습니다. 그러나 지정 전문가가 보기에 명세가 적시에 완성되어 발행되지 않으면, 지정 전문가는 IANA에 등록 철회를 요청할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-8-1">¶</a></p>
+<p id="section-8-2">검토를 위해 메일링 리스트로 보내는 등록 요청에는 적절한 제목을 사용하는 것이 바람직합니다(예: "Request to register OAuth Protected Resource Metadata: example").<a aria-label="문단 링크" class="st-permalink" href="#section-8-2">¶</a></p>
+<p id="section-8-3">지정 전문가는 검토 기간 안에 등록 요청을 승인하거나 거부하고, 그 결정을 검토용 메일링 리스트와 IANA에 알립니다. 거부하는 경우에는 이유를 설명하고, 해당하는 경우 승인을 받기 위해 요청을 어떻게 수정할지 제안하는 것이 바람직합니다. 지정 전문가가 응답하지 않으면 등록 요청자는 IANA에 연락해 상위 단계로 처리를 요청하는 것이 바람직합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-8-3">¶</a></p>
+<p id="section-8-4">지정 전문가는 등록 제안을 검토할 때 다음 기준을 적용하는 것이 바람직합니다. 등록 항목은 고유해야 합니다. 즉, 기존 기능을 중복하지 않아야 합니다. 또한 단일 애플리케이션에서만 쓰이는 것이 아니라 일반적으로 적용할 수 있을 것으로 보이고, 의미가 명확하며 레지스트리의 목적에 부합해야 합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-8-4">¶</a></p>
+<p id="section-8-5">IANA는 지정 전문가로부터 받은 레지스트리 갱신만 수락해야 하며, 모든 등록 요청은 검토용 메일링 리스트로 안내하는 것이 바람직합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-8-5">¶</a></p>
+<p id="section-8-6">다양한 관점을 바탕으로 등록 결정을 검토할 수 있도록, 이 명세를 사용하는 여러 애플리케이션의 관점을 대표하는 지정 전문가를 복수로 두는 것이 바람직합니다. 등록이 특정 전문가에게 이해 충돌로 비칠 수 있는 경우, 해당 전문가는 다른 전문가들의 판단에 맡기는 것이 바람직합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-8-6">¶</a></p>
+<p id="section-8-7">메일링 리스트를 통해 등록 요청을 공개 검토하므로 지정 전문가와 그 밖의 이해관계자 모두 등록 제안에 의견을 제시할 수 있습니다. 지정 전문가는 최종 명세가 발행되기 전에 값을 할당할 수 있습니다. 이렇게 하면 저자가 지정 전문가의 지침을 일찍 받아, 발견된 문제를 최종 명세 발행 전에 해결할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-8-7">¶</a></p>
+<div id="PRMetadataReg">
+<section id="section-8.1">
+<h3 id="name-oauth-protected-resource-me"><a href="#section-8.1">8.1. </a><a href="#name-oauth-protected-resource-me">OAuth Protected Resource Metadata 레지스트리</a></h3>
+<p id="section-8.1-1">이 명세는 OAuth 2.0 protected resource의 metadata 이름을 등록하기 위해 "OAuth Protected Resource Metadata" 레지스트리를 개설합니다. 이 레지스트리에는 protected resource의 metadata 매개변수와 이를 정의하는 명세의 참조가 기록됩니다.<a aria-label="문단 링크" class="st-permalink" href="#section-8.1-1">¶</a></p>
+<div id="PRMetadataTemplate">
+<section id="section-8.1.1">
+<h4 id="name-registration-template"><a href="#section-8.1.1">8.1.1. </a><a href="#name-registration-template">등록 양식</a></h4>
+<span></span><dl id="section-8.1.1-1">
+<dt id="section-8.1.1-1.1">metadata 이름:</dt>
+<dd id="section-8.1.1-1.2">등록을 요청하는 이름(예: "resource")입니다. 이 이름은 대소문자를 구분합니다. 지정 전문가가 예외를 허용할 만한 충분히 설득력 있는 이유가 있다고 명시하지 않는 한, 대소문자를 무시하고 비교했을 때 다른 등록 이름과 일치해서는 안 됩니다.<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.1-1.2">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.1-1.3">metadata 설명:</dt>
+<dd id="section-8.1.1-1.4">metadata에 대한 간략한 설명(예: "Resource identifier URL")입니다.<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.1-1.4">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.1-1.5">변경 관리 주체:</dt>
+<dd id="section-8.1.1-1.6">IETF Stream RFC에는 "IETF"를 기재합니다. 그 밖의 경우에는 담당 주체의 이름을 기재합니다. 우편 주소, 이메일 주소, 홈페이지 URI 등 다른 세부 사항을 포함해도 됩니다.<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.1-1.6">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.1-1.7">명세 문서:</dt>
+<dd id="section-8.1.1-1.8">매개변수를 명시하는 하나 이상의 문서에 대한 참조입니다. 가능하면 문서 사본을 가져올 수 있는 URI를 포함하는 것이 바람직합니다. 관련 절을 명시해도 되지만 필수는 아닙니다.<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.1-1.8">¶</a></dd>
+<dd></dd>
+</dl>
+</section>
+</div>
+<div id="PRMetadataContents">
+<section id="section-8.1.2">
+<h4 id="name-initial-registry-contents"><a href="#section-8.1.2">8.1.2. </a><a href="#name-initial-registry-contents">레지스트리 초기 항목</a></h4>
+<span></span><dl class="rfc9728-registry-entry" id="section-8.1.2-1">
+<dt id="section-8.1.2-1.1">metadata 이름:</dt>
+<dd id="section-8.1.2-1.2"><code>resource</code><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-1.2">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-1.3">metadata 설명:</dt>
+<dd id="section-8.1.2-1.4">protected resource의 resource identifier URL<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-1.4">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-1.5">변경 관리 주체:</dt>
+<dd id="section-8.1.2-1.6">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-1.6">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-1.7">명세 문서:</dt>
+<dd id="section-8.1.2-1.8">RFC 9728의 <a href="#PRMetadata">2절</a><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-1.8">¶</a></dd>
+<dd></dd>
+</dl>
+<span></span><dl class="rfc9728-registry-entry" id="section-8.1.2-2">
+<dt id="section-8.1.2-2.1">metadata 이름:</dt>
+<dd id="section-8.1.2-2.2"><code>authorization_servers</code><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-2.2">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-2.3">metadata 설명:</dt>
+<dd id="section-8.1.2-2.4">OAuth authorization server의 issuer 식별자 목록을 담은 JSON 배열<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-2.4">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-2.5">변경 관리 주체:</dt>
+<dd id="section-8.1.2-2.6">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-2.6">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-2.7">명세 문서:</dt>
+<dd id="section-8.1.2-2.8">RFC 9728의 <a href="#PRMetadata">2절</a><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-2.8">¶</a></dd>
+<dd></dd>
+</dl>
+<span></span><dl class="rfc9728-registry-entry" id="section-8.1.2-3">
+<dt id="section-8.1.2-3.1">metadata 이름:</dt>
+<dd id="section-8.1.2-3.2"><code>jwks_uri</code><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-3.2">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-3.3">metadata 설명:</dt>
+<dd id="section-8.1.2-3.4">protected resource의 JWK Set 문서 URL<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-3.4">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-3.5">변경 관리 주체:</dt>
+<dd id="section-8.1.2-3.6">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-3.6">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-3.7">명세 문서:</dt>
+<dd id="section-8.1.2-3.8">RFC 9728의 <a href="#PRMetadata">2절</a><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-3.8">¶</a></dd>
+<dd></dd>
+</dl>
+<span></span><dl class="rfc9728-registry-entry" id="section-8.1.2-4">
+<dt id="section-8.1.2-4.1">metadata 이름:</dt>
+<dd id="section-8.1.2-4.2"><code>scopes_supported</code><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-4.2">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-4.3">metadata 설명:</dt>
+<dd id="section-8.1.2-4.4">이 protected resource에 대한 접근 권한을 얻기 위한 인가 요청에 사용하는 OAuth 2.0 scope 값 목록을 담은 JSON 배열<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-4.4">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-4.5">변경 관리 주체:</dt>
+<dd id="section-8.1.2-4.6">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-4.6">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-4.7">명세 문서:</dt>
+<dd id="section-8.1.2-4.8">RFC 9728의 <a href="#PRMetadata">2절</a><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-4.8">¶</a></dd>
+<dd></dd>
+</dl>
+<span></span><dl class="rfc9728-registry-entry" id="section-8.1.2-5">
+<dt id="section-8.1.2-5.1">metadata 이름:</dt>
+<dd id="section-8.1.2-5.2"><code>bearer_methods_supported</code><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-5.2">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-5.3">metadata 설명:</dt>
+<dd id="section-8.1.2-5.4">이 protected resource가 지원하는 OAuth 2.0 bearer token 제시 방식의 목록을 담은 JSON 배열<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-5.4">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-5.5">변경 관리 주체:</dt>
+<dd id="section-8.1.2-5.6">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-5.6">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-5.7">명세 문서:</dt>
+<dd id="section-8.1.2-5.8">RFC 9728의 <a href="#PRMetadata">2절</a><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-5.8">¶</a></dd>
+<dd></dd>
+</dl>
+<span></span><dl class="rfc9728-registry-entry" id="section-8.1.2-6">
+<dt id="section-8.1.2-6.1">metadata 이름:</dt>
+<dd id="section-8.1.2-6.2"><code>resource_signing_alg_values_supported</code><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-6.2">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-6.3">metadata 설명:</dt>
+<dd id="section-8.1.2-6.4">protected resource가 서명된 콘텐츠에 대해 지원하는 JWS 서명 알고리즘(<code>alg</code> 값)의 목록을 담은 JSON 배열<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-6.4">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-6.5">변경 관리 주체:</dt>
+<dd id="section-8.1.2-6.6">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-6.6">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-6.7">명세 문서:</dt>
+<dd id="section-8.1.2-6.8">RFC 9728의 <a href="#PRMetadata">2절</a><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-6.8">¶</a></dd>
+<dd></dd>
+</dl>
+<span></span><dl class="rfc9728-registry-entry" id="section-8.1.2-7">
+<dt id="section-8.1.2-7.1">metadata 이름:</dt>
+<dd id="section-8.1.2-7.2"><code>resource_name</code><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-7.2">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-7.3">metadata 설명:</dt>
+<dd id="section-8.1.2-7.4">사람이 읽을 수 있는 protected resource의 이름<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-7.4">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-7.5">변경 관리 주체:</dt>
+<dd id="section-8.1.2-7.6">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-7.6">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-7.7">명세 문서:</dt>
+<dd id="section-8.1.2-7.8">RFC 9728의 <a href="#PRMetadata">2절</a><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-7.8">¶</a></dd>
+<dd></dd>
+</dl>
+<span></span><dl class="rfc9728-registry-entry" id="section-8.1.2-8">
+<dt id="section-8.1.2-8.1">metadata 이름:</dt>
+<dd id="section-8.1.2-8.2"><code>resource_documentation</code><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-8.2">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-8.3">metadata 설명:</dt>
+<dd id="section-8.1.2-8.4">개발자가 protected resource를 사용할 때 알고 싶어 하거나 알아야 할 정보를 사람이 읽을 수 있는 형태로 제공하는 페이지의 URL<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-8.4">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-8.5">변경 관리 주체:</dt>
+<dd id="section-8.1.2-8.6">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-8.6">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-8.7">명세 문서:</dt>
+<dd id="section-8.1.2-8.8">RFC 9728의 <a href="#PRMetadata">2절</a><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-8.8">¶</a></dd>
+<dd></dd>
+</dl>
+<span></span><dl class="rfc9728-registry-entry" id="section-8.1.2-9">
+<dt id="section-8.1.2-9.1">metadata 이름:</dt>
+<dd id="section-8.1.2-9.2"><code>resource_policy_uri</code><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-9.2">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-9.3">metadata 설명:</dt>
+<dd id="section-8.1.2-9.4">protected resource가 제공한 데이터를 client가 어떻게 사용할 수 있는지에 관한 해당 protected resource의 요구 사항을 사람이 읽을 수 있도록 설명하는 페이지의 URL<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-9.4">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-9.5">변경 관리 주체:</dt>
+<dd id="section-8.1.2-9.6">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-9.6">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-9.7">명세 문서:</dt>
+<dd id="section-8.1.2-9.8">RFC 9728의 <a href="#PRMetadata">2절</a><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-9.8">¶</a></dd>
+<dd></dd>
+</dl>
+<span></span><dl class="rfc9728-registry-entry" id="section-8.1.2-10">
+<dt id="section-8.1.2-10.1">metadata 이름:</dt>
+<dd id="section-8.1.2-10.2"><code>resource_tos_uri</code><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-10.2">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-10.3">metadata 설명:</dt>
+<dd id="section-8.1.2-10.4">protected resource의 서비스 이용 약관에 관한 정보를 사람이 읽을 수 있도록 제공하는 페이지의 URL<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-10.4">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-10.5">변경 관리 주체:</dt>
+<dd id="section-8.1.2-10.6">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-10.6">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-10.7">명세 문서:</dt>
+<dd id="section-8.1.2-10.8">RFC 9728의 <a href="#PRMetadata">2절</a><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-10.8">¶</a></dd>
+<dd></dd>
+</dl>
+<span></span><dl class="rfc9728-registry-entry" id="section-8.1.2-11">
+<dt id="section-8.1.2-11.1">metadata 이름:</dt>
+<dd id="section-8.1.2-11.2"><code>tls_client_certificate_bound_access_tokens</code><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-11.2">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-11.3">metadata 설명:</dt>
+<dd id="section-8.1.2-11.4">mutual-TLS client 인증서에 바인딩된 access token을 protected resource가 지원하는지를 나타내는 불리언 값<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-11.4">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-11.5">변경 관리 주체:</dt>
+<dd id="section-8.1.2-11.6">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-11.6">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-11.7">명세 문서:</dt>
+<dd id="section-8.1.2-11.8">RFC 9728의 <a href="#PRMetadata">2절</a><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-11.8">¶</a></dd>
+<dd></dd>
+</dl>
+<span></span><dl class="rfc9728-registry-entry" id="section-8.1.2-12">
+<dt id="section-8.1.2-12.1">metadata 이름:</dt>
+<dd id="section-8.1.2-12.2"><code>authorization_details_types_supported</code><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-12.2">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-12.3">metadata 설명:</dt>
+<dd id="section-8.1.2-12.4">인가 세부 정보의 <code>type</code> 값 중에서, <code>authorization_details</code> 요청 매개변수를 사용할 때 resource server가 지원하는 값의 목록을 담은 JSON 배열<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-12.4">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-12.5">변경 관리 주체:</dt>
+<dd id="section-8.1.2-12.6">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-12.6">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-12.7">명세 문서:</dt>
+<dd id="section-8.1.2-12.8">RFC 9728의 <a href="#PRMetadata">2절</a><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-12.8">¶</a></dd>
+<dd></dd>
+</dl>
+<span></span><dl class="rfc9728-registry-entry" id="section-8.1.2-13">
+<dt id="section-8.1.2-13.1">metadata 이름:</dt>
+<dd id="section-8.1.2-13.2"><code>dpop_signing_alg_values_supported</code><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-13.2">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-13.3">metadata 설명:</dt>
+<dd id="section-8.1.2-13.4">resource server가 DPoP 증명 JWT를 검증하는 데 지원하는 JWS <code>alg</code> 값 목록을 담은 JSON 배열<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-13.4">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-13.5">변경 관리 주체:</dt>
+<dd id="section-8.1.2-13.6">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-13.6">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-13.7">명세 문서:</dt>
+<dd id="section-8.1.2-13.8">RFC 9728의 <a href="#PRMetadata">2절</a><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-13.8">¶</a></dd>
+<dd></dd>
+</dl>
+<span></span><dl class="rfc9728-registry-entry" id="section-8.1.2-14">
+<dt id="section-8.1.2-14.1">metadata 이름:</dt>
+<dd id="section-8.1.2-14.2"><code>dpop_bound_access_tokens_required</code><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-14.2">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-14.3">metadata 설명:</dt>
+<dd id="section-8.1.2-14.4">protected resource가 DPoP에 바인딩된 access token 사용을 항상 요구하는지를 나타내는 불리언 값<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-14.4">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-14.5">변경 관리 주체:</dt>
+<dd id="section-8.1.2-14.6">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-14.6">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-14.7">명세 문서:</dt>
+<dd id="section-8.1.2-14.8">RFC 9728의 <a href="#PRMetadata">2절</a><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-14.8">¶</a></dd>
+<dd></dd>
+</dl>
+<span></span><dl class="rfc9728-registry-entry" id="section-8.1.2-15">
+<dt id="section-8.1.2-15.1">metadata 이름:</dt>
+<dd id="section-8.1.2-15.2"><code>signed_metadata</code><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-15.2">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-15.3">metadata 설명:</dt>
+<dd id="section-8.1.2-15.4">protected resource에 관한 metadata 매개변수를 claim으로 담은 서명된 JWT<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-15.4">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-15.5">변경 관리 주체:</dt>
+<dd id="section-8.1.2-15.6">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-15.6">¶</a></dd>
+<dd></dd>
+<dt id="section-8.1.2-15.7">명세 문서:</dt>
+<dd id="section-8.1.2-15.8">RFC 9728의 <a href="#SignedMetadata">2.2절</a><a aria-label="문단 링크" class="st-permalink" href="#section-8.1.2-15.8">¶</a></dd>
+<dd></dd>
+</dl>
+</section>
+</div>
+</section>
+</div>
+<div id="ASMetadataReg">
+<section id="section-8.2">
+<h3 id="name-oauth-authorization-server-"><a href="#section-8.2">8.2. </a><a href="#name-oauth-authorization-server-">OAuth Authorization Server Metadata 레지스트리</a></h3>
+<p id="section-8.2-1">IANA는 "<a href="#RFC8414">OAuth 2.0 Authorization Server Metadata</a>" <span>[<a href="#RFC8414">RFC8414</a>]</span>에서 개설한 "OAuth Authorization Server Metadata" 레지스트리에 다음 authorization server metadata 매개변수를 등록했습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-8.2-1">¶</a></p>
+<div id="ASMetadataContents">
+<section id="section-8.2.1">
+<h4 id="name-registry-contents"><a href="#section-8.2.1">8.2.1. </a><a href="#name-registry-contents">레지스트리 내용</a></h4>
+<span></span><dl class="rfc9728-registry-entry" id="section-8.2.1-1">
+<dt id="section-8.2.1-1.1">metadata 이름:</dt>
+<dd id="section-8.2.1-1.2"><code>protected_resources</code><a aria-label="문단 링크" class="st-permalink" href="#section-8.2.1-1.2">¶</a></dd>
+<dd></dd>
+<dt id="section-8.2.1-1.3">metadata 설명:</dt>
+<dd id="section-8.2.1-1.4">OAuth protected resource의 resource identifier 목록을 담은 JSON 배열<a aria-label="문단 링크" class="st-permalink" href="#section-8.2.1-1.4">¶</a></dd>
+<dd></dd>
+<dt id="section-8.2.1-1.5">변경 관리 주체:</dt>
+<dd id="section-8.2.1-1.6">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-8.2.1-1.6">¶</a></dd>
+<dd></dd>
+<dt id="section-8.2.1-1.7">명세 문서:</dt>
+<dd id="section-8.2.1-1.8">RFC 9728의 <a href="#ASMetadata">4절</a><a aria-label="문단 링크" class="st-permalink" href="#section-8.2.1-1.8">¶</a></dd>
+<dd></dd>
+</dl>
+</section>
+</div>
+</section>
+</div>
+<div id="WellKnownRegistry">
+<section id="section-8.3">
+<h3 id="name-well-known-uris-registry"><a href="#section-8.3">8.3. </a><a href="#name-well-known-uris-registry">Well-Known URIs 레지스트리</a></h3>
+<p id="section-8.3-1">이 명세는 <a href="#PRConfig">3절</a>에서 정의한 well-known URI를 "Well-Known URIs" 레지스트리 <span>[<a href="#IANA.well-known">IANA.well-known</a>]</span>에 등록합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-8.3-1">¶</a></p>
+<div id="WellKnownContents">
+<section id="section-8.3.1">
+<h4 id="name-registry-contents-2"><a href="#section-8.3.1">8.3.1. </a><a href="#name-registry-contents-2">레지스트리 내용</a></h4>
+<span></span><dl class="rfc9728-registry-entry" id="section-8.3.1-1">
+<dt id="section-8.3.1-1.1">URI 접미사:</dt>
+<dd id="section-8.3.1-1.2"><code>oauth-protected-resource</code><a aria-label="문단 링크" class="st-permalink" href="#section-8.3.1-1.2">¶</a></dd>
+<dd></dd>
+<dt id="section-8.3.1-1.3">참조:</dt>
+<dd id="section-8.3.1-1.4">RFC 9728의 <a href="#PRConfig">3절</a><a aria-label="문단 링크" class="st-permalink" href="#section-8.3.1-1.4">¶</a></dd>
+<dd></dd>
+<dt id="section-8.3.1-1.5">상태:</dt>
+<dd id="section-8.3.1-1.6">permanent<a aria-label="문단 링크" class="st-permalink" href="#section-8.3.1-1.6">¶</a></dd>
+<dd></dd>
+<dt id="section-8.3.1-1.7">변경 관리 주체:</dt>
+<dd id="section-8.3.1-1.8">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-8.3.1-1.8">¶</a></dd>
+<dd></dd>
+<dt id="section-8.3.1-1.9">관련 정보:</dt>
+<dd id="section-8.3.1-1.10">(없음)<a aria-label="문단 링크" class="st-permalink" href="#section-8.3.1-1.10">¶</a></dd>
+<dd></dd>
+</dl>
+</section>
+</div>
+</section>
+</div>
+</section>
+</div>
+<section id="section-9">
+<h2 id="name-references"><a href="#section-9">9. </a><a href="#name-references">참고 문헌</a></h2>
+<section id="section-9.1">
+<h3 id="name-normative-references"><a href="#section-9.1">9.1. </a><a href="#name-normative-references">규범적 참고 문헌</a></h3>
+<dl class="rfc9728-references">
+<dt id="BCP195">[BCP195]</dt>
+<dd><div>Best Current Practice 195, <span>&lt;<a href="https://www.rfc-editor.org/info/bcp195">https://www.rfc-editor.org/info/bcp195</a>&gt;</span>.<br/><span>이 문서를 작성하는 시점에 이 BCP에는 다음 문서가 포함됩니다.</span>
+</div>
+<div id="RFC8996">
+<span>Moriarty, K.</span> 및 <span>S. Farrell</span>, <span>"Deprecating TLS 1.0 and TLS 1.1"</span>, <span>BCP 195</span>, <span>RFC 8996</span>, <span>DOI 10.17487/RFC8996</span>, <time>2021년 3월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8996">https://www.rfc-editor.org/info/rfc8996</a>&gt;</span>. </div>
+<div id="RFC9325">
+<span>Sheffer, Y.</span>, <span>Saint-Andre, P.</span>, 및 <span>T. Fossati</span>, <span>"Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS)"</span>, <span>BCP 195</span>, <span>RFC 9325</span>, <span>DOI 10.17487/RFC9325</span>, <time>2022년 11월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9325">https://www.rfc-editor.org/info/rfc9325</a>&gt;</span>. </div></dd>
+<dd></dd>
+<dt id="BCP47">[BCP47]</dt>
+<dd><div>Best Current Practice 47, <span>&lt;<a href="https://www.rfc-editor.org/info/bcp47">https://www.rfc-editor.org/info/bcp47</a>&gt;</span>.<br/><span>이 문서를 작성하는 시점에 이 BCP에는 다음 문서가 포함됩니다.</span>
+</div>
+<div id="RFC4647">
+<span>Phillips, A., Ed.</span> 및 <span>M. Davis, Ed.</span>, <span>"Matching of Language Tags"</span>, <span>BCP 47</span>, <span>RFC 4647</span>, <span>DOI 10.17487/RFC4647</span>, <time>2006년 9월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc4647">https://www.rfc-editor.org/info/rfc4647</a>&gt;</span>. </div>
+<div id="RFC5646">
+<span>Phillips, A., Ed.</span> 및 <span>M. Davis, Ed.</span>, <span>"Tags for Identifying Languages"</span>, <span>BCP 47</span>, <span>RFC 5646</span>, <span>DOI 10.17487/RFC5646</span>, <time>2009년 9월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc5646">https://www.rfc-editor.org/info/rfc5646</a>&gt;</span>. </div></dd>
+<dd></dd>
+<dt id="IANA.Language">[IANA.Language]</dt>
+<dd>
+<span>IANA</span>, <span>"Language Subtag Registry"</span>, <span>&lt;<a href="https://www.iana.org/assignments/language-subtag-registry">https://www.iana.org/assignments/language-subtag-registry</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC7518">[JWA]</dt>
+<dd>
+<span>Jones, M.</span>, <span>"JSON Web Algorithms (JWA)"</span>, <span>RFC 7518</span>, <span>DOI 10.17487/RFC7518</span>, <time>2015년 5월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7518">https://www.rfc-editor.org/info/rfc7518</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC7516">[JWE]</dt>
+<dd>
+<span>Jones, M.</span> 및 <span>J. Hildebrand</span>, <span>"JSON Web Encryption (JWE)"</span>, <span>RFC 7516</span>, <span>DOI 10.17487/RFC7516</span>, <time>2015년 5월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7516">https://www.rfc-editor.org/info/rfc7516</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC7517">[JWK]</dt>
+<dd>
+<span>Jones, M.</span>, <span>"JSON Web Key (JWK)"</span>, <span>RFC 7517</span>, <span>DOI 10.17487/RFC7517</span>, <time>2015년 5월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7517">https://www.rfc-editor.org/info/rfc7517</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC7515">[JWS]</dt>
+<dd>
+<span>Jones, M.</span>, <span>Bradley, J.</span>, <span>N. Sakimura</span>, <span>"JSON Web Signature (JWS)"</span>, <span>RFC 7515</span>, <span>DOI 10.17487/RFC7515</span>, <time>2015년 5월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7515">https://www.rfc-editor.org/info/rfc7515</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC7519">[JWT]</dt>
+<dd>
+<span>Jones, M.</span>, <span>Bradley, J.</span>, <span>N. Sakimura</span>, <span>"JSON Web Token (JWT)"</span>, <span>RFC 7519</span>, <span>DOI 10.17487/RFC7519</span>, <time>2015년 5월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7519">https://www.rfc-editor.org/info/rfc7519</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC2119">[RFC2119]</dt>
+<dd>
+<span>Bradner, S.</span>, <span>"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span>BCP 14</span>, <span>RFC 2119</span>, <span>DOI 10.17487/RFC2119</span>, <time>1997년 3월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc2119">https://www.rfc-editor.org/info/rfc2119</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC6749">[RFC6749]</dt>
+<dd>
+<span>Hardt, D.(편집)</span>, <span>"The OAuth 2.0 Authorization Framework"</span>, <span>RFC 6749</span>, <span>DOI 10.17487/RFC6749</span>, <time>2012년 10월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc6749">https://www.rfc-editor.org/info/rfc6749</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC6750">[RFC6750]</dt>
+<dd>
+<span>Jones, M.</span> 및 <span>D. Hardt</span>, <span>"The OAuth 2.0 Authorization Framework: Bearer Token Usage"</span>, <span>RFC 6750</span>, <span>DOI 10.17487/RFC6750</span>, <time>2012년 10월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc6750">https://www.rfc-editor.org/info/rfc6750</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC7591">[RFC7591]</dt>
+<dd>
+<span>Richer, J.(편집)</span>, <span>Jones, M.</span>, <span>Bradley, J.</span>, <span>Machulak, M.</span>, <span>P. Hunt</span>, <span>"OAuth 2.0 Dynamic Client Registration Protocol"</span>, <span>RFC 7591</span>, <span>DOI 10.17487/RFC7591</span>, <time>2015년 7월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7591">https://www.rfc-editor.org/info/rfc7591</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC8126">[RFC8126]</dt>
+<dd>
+<span>Cotton, M.</span>, <span>Leiba, B.</span>, <span>T. Narten</span>, <span>"Guidelines for Writing an IANA Considerations Section in RFCs"</span>, <span>BCP 26</span>, <span>RFC 8126</span>, <span>DOI 10.17487/RFC8126</span>, <time>2017년 6월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8126">https://www.rfc-editor.org/info/rfc8126</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC8174">[RFC8174]</dt>
+<dd>
+<span>Leiba, B.</span>, <span>"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span>BCP 14</span>, <span>RFC 8174</span>, <span>DOI 10.17487/RFC8174</span>, <time>2017년 5월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8174">https://www.rfc-editor.org/info/rfc8174</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC8259">[RFC8259]</dt>
+<dd>
+<span>Bray, T.(편집)</span>, <span>"The JavaScript Object Notation (JSON) Data Interchange Format"</span>, <span>STD 90</span>, <span>RFC 8259</span>, <span>DOI 10.17487/RFC8259</span>, <time>2017년 12월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8259">https://www.rfc-editor.org/info/rfc8259</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC8414">[RFC8414]</dt>
+<dd>
+<span>Jones, M.</span>, <span>Sakimura, N.</span>, <span>J. Bradley</span>, <span>"OAuth 2.0 Authorization Server Metadata"</span>, <span>RFC 8414</span>, <span>DOI 10.17487/RFC8414</span>, <time>2018년 6월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8414">https://www.rfc-editor.org/info/rfc8414</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC8615">[RFC8615]</dt>
+<dd>
+<span>Nottingham, M.</span>, <span>"Well-Known Uniform Resource Identifiers (URIs)"</span>, <span>RFC 8615</span>, <span>DOI 10.17487/RFC8615</span>, <time>2019년 5월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8615">https://www.rfc-editor.org/info/rfc8615</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC8705">[RFC8705]</dt>
+<dd>
+<span>Campbell, B.</span>, <span>Bradley, J.</span>, <span>Sakimura, N.</span>, <span>T. Lodderstedt</span>, <span>"OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens"</span>, <span>RFC 8705</span>, <span>DOI 10.17487/RFC8705</span>, <time>2020년 2월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8705">https://www.rfc-editor.org/info/rfc8705</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC8707">[RFC8707]</dt>
+<dd>
+<span>Campbell, B.</span>, <span>Bradley, J.</span>, <span>H. Tschofenig</span>, <span>"Resource Indicators for OAuth 2.0"</span>, <span>RFC 8707</span>, <span>DOI 10.17487/RFC8707</span>, <time>2020년 2월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8707">https://www.rfc-editor.org/info/rfc8707</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC9110">[RFC9110]</dt>
+<dd>
+<span>Fielding, R.(편집)</span>, <span>Nottingham, M.(편집)</span>, <span>J. Reschke(편집)</span>, <span>"HTTP Semantics"</span>, <span>STD 97</span>, <span>RFC 9110</span>, <span>DOI 10.17487/RFC9110</span>, <time>2022년 6월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9110">https://www.rfc-editor.org/info/rfc9110</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC9111">[RFC9111]</dt>
+<dd>
+<span>Fielding, R.(편집)</span>, <span>Nottingham, M.(편집)</span>, <span>J. Reschke(편집)</span>, <span>"HTTP Caching"</span>, <span>STD 98</span>, <span>RFC 9111</span>, <span>DOI 10.17487/RFC9111</span>, <time>2022년 6월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9111">https://www.rfc-editor.org/info/rfc9111</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC9396">[RFC9396]</dt>
+<dd>
+<span>Lodderstedt, T.</span>, <span>Richer, J.</span>, <span>B. Campbell</span>, <span>"OAuth 2.0 Rich Authorization Requests"</span>, <span>RFC 9396</span>, <span>DOI 10.17487/RFC9396</span>, <time>2023년 5월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9396">https://www.rfc-editor.org/info/rfc9396</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC9449">[RFC9449]</dt>
+<dd>
+<span>Fett, D.</span>, <span>Campbell, B.</span>, <span>Bradley, J.</span>, <span>Lodderstedt, T.</span>, <span>Jones, M.</span>, <span>D. Waite</span>, <span>"OAuth 2.0 Demonstrating Proof of Possession (DPoP)"</span>, <span>RFC 9449</span>, <span>DOI 10.17487/RFC9449</span>, <time>2023년 9월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9449">https://www.rfc-editor.org/info/rfc9449</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC9525">[RFC9525]</dt>
+<dd>
+<span>Saint-Andre, P.</span> 및 <span>R. Salz</span>, <span>"Service Identity in TLS"</span>, <span>RFC 9525</span>, <span>DOI 10.17487/RFC9525</span>, <time>2023년 11월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9525">https://www.rfc-editor.org/info/rfc9525</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="UNICODE">[UNICODE]</dt>
+<dd>
+<span>The Unicode Consortium</span>, <span>"The Unicode Standard"</span>, <span>&lt;<a href="https://www.unicode.org/versions/latest/">https://www.unicode.org/versions/latest/</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="USA15">[USA15]</dt>
+<dd>
+<span>Whistler, K.(편집)</span>, <span>"Unicode Normalization Forms"</span>, <span>Unicode Standard Annex #15</span>, <time>2024년 8월 14일</time>, <span>&lt;<a href="https://www.unicode.org/reports/tr15/">https://www.unicode.org/reports/tr15/</a>&gt;</span>. </dd>
+<dd></dd>
+</dl>
+</section>
+<section id="section-9.2">
+<h3 id="name-informative-references">
+<a href="#section-9.2">9.2. </a><a href="#name-informative-references">참고용 문헌</a>
+</h3>
+<dl class="rfc9728-references">
+<dt id="FAPI.MessageSigning">[FAPI.MessageSigning]</dt>
+<dd>
+<span>Tonge, D.</span> 및 <span>D. Fett</span>, <span>"FAPI 2.0 Message Signing (Draft)"</span>, <time>2023년 3월 24일</time>, <span>&lt;<a href="https://openid.net/specs/fapi-2_0-message-signing.html">https://openid.net/specs/fapi-2_0-message-signing.html</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="IANA.JOSE">[IANA.JOSE]</dt>
+<dd>
+<span>IANA</span>, <span>"JSON Web Signature and Encryption Algorithms"</span>, <span>&lt;<a href="https://www.iana.org/assignments/jose">https://www.iana.org/assignments/jose</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="IANA.well-known">[IANA.well-known]</dt>
+<dd>
+<span>IANA</span>, <span>"Well-Known URIs"</span>, <span>&lt;<a href="https://www.iana.org/assignments/well-known-uris">https://www.iana.org/assignments/well-known-uris</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="OpenID.Discovery">[OpenID.Discovery]</dt>
+<dd>
+<span>Sakimura, N.</span>, <span>Bradley, J.</span>, <span>Jones, M.</span>, <span>E. Jay</span>, <span>"OpenID Connect Discovery 1.0 incorporating errata set 2"</span>, <time>2023년 12월 15일</time>, <span>&lt;<a href="https://openid.net/specs/openid-connect-discovery-1_0.html">https://openid.net/specs/openid-connect-discovery-1_0.html</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="OWASP.SSRF">[OWASP.SSRF]</dt>
+<dd>
+<span>OWASP Foundation</span>, <span>"OWASP Server-Side Request Forgery Prevention Cheat Sheet"</span>, <span>&lt;<a href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC7033">[RFC7033]</dt>
+<dd>
+<span>Jones, P.</span>, <span>Salgueiro, G.</span>, <span>Jones, M.</span>, <span>J. Smarr</span>, <span>"WebFinger"</span>, <span>RFC 7033</span>, <span>DOI 10.17487/RFC7033</span>, <time>2013년 9월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7033">https://www.rfc-editor.org/info/rfc7033</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC8620">[RFC8620]</dt>
+<dd>
+<span>Jenkins, N.</span> 및 <span>C. Newman</span>, <span>"The JSON Meta Application Protocol (JMAP)"</span>, <span>RFC 8620</span>, <span>DOI 10.17487/RFC8620</span>, <time>2019년 7월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8620">https://www.rfc-editor.org/info/rfc8620</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC9470">[RFC9470]</dt>
+<dd>
+<span>Bertocci, V.</span> 및 <span>B. Campbell</span>, <span>"OAuth 2.0 Step Up Authentication Challenge Protocol"</span>, <span>RFC 9470</span>, <span>DOI 10.17487/RFC9470</span>, <time>2023년 9월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9470">https://www.rfc-editor.org/info/rfc9470</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC9700">[RFC9700]</dt>
+<dd>
+<span>Lodderstedt, T.</span>, <span>Bradley, J.</span>, <span>Labunets, A.</span>, <span>D. Fett</span>, <span>"Best Current Practice for OAuth 2.0 Security"</span>, <span>BCP 240</span>, <span>RFC 9700</span>, <span>DOI 10.17487/RFC9700</span>, <time>2025년 1월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9700">https://www.rfc-editor.org/info/rfc9700</a>&gt;</span>. </dd>
+<dd></dd>
+</dl>
+</section>
+</section>
+<div id="Acknowledgements">
+<section id="appendix-A">
+<h2 id="name-acknowledgements">
+<a href="#name-acknowledgements">감사의 말</a>
+</h2>
+<p id="appendix-A-1">저자들은 이 명세에 의견을 제시한 IETF 115의 OAuth 및 HTTP API 워킹 그룹 회의 참석자들과 이후 OAuth 워킹 그룹 회의 참석자들에게 감사드립니다. 또한 이 명세에 기여한 <span>Amanda Baber</span>, <span>Mike Bishop</span>, <span>Ralph Bragg</span>, <span>Brian Campbell</span>, <span>Deb Cooley</span>, <span>Gabriel Corona</span>, <span>Roman Danyliw</span>, <span>Vladimir Dzhuvinov</span>, <span>George Fletcher</span>, <span>Arnt Gulbrandsen</span>, <span>Pieter Kasselman</span>, <span>Murray Kucherawy</span>, <span>David Mandelberg</span>, <span>Tony Nadalin</span>, <span>Francesca Palombini</span>, <span>John Scudder</span>, <span>Rifaat Shekh-Yusef</span>, <span>Filip Skokan</span>, <span>Orie Steele</span>, <span>Atul Tulshibagwale</span>, <span>Éric Vyncke</span>, <span>Paul Wouters</span>, <span>Bo Wu</span>에게도 감사드립니다.<a aria-label="문단 링크" class="st-permalink" href="#appendix-A-1">¶</a></p>
+</section>
+</div>
+<div id="authors-addresses">
+<section id="appendix-B">
+<h2 id="name-authors-addresses">
+<a href="#name-authors-addresses">저자 연락처</a>
+</h2>
+<address>
+<div dir="auto"><span>Michael B. Jones</span></div>
+<div dir="auto"><span>Self-Issued Consulting</span></div>
+<div>
+<span>이메일:</span>
+<a href="mailto:michael_b_jones@hotmail.com">michael_b_jones@hotmail.com</a>
+</div>
+<div>
+<span>URI:</span>
+<a href="https://self-issued.info/">https://self-issued.info/</a>
+</div>
+</address>
+<address>
+<div dir="auto"><span>Phil Hunt</span></div>
+<div dir="auto"><span>Independent Identity, Inc.</span></div>
+<div>
+<span>이메일:</span>
+<a href="mailto:phil.hunt@yahoo.com">phil.hunt@yahoo.com</a>
+</div>
+</address>
+<address>
+<div dir="auto"><span>Aaron Parecki</span></div>
+<div dir="auto"><span>Okta</span></div>
+<div>
+<span>이메일:</span>
+<a href="mailto:aaron@parecki.com">aaron@parecki.com</a>
+</div>
+<div>
+<span>URI:</span>
+<a href="https://aaronparecki.com/">https://aaronparecki.com/</a>
+</div>
+</address>
+</section>
+</div>
+</div>
+</div><details class="st-source-notes"><summary>원문 페이지 표기</summary><table>
+<thead><tr>
+<td>RFC 9728</td>
+<td>OAuth 2.0 protected resource metadata</td>
+<td>2025년 4월</td>
+</tr></thead>
+<tfoot><tr>
+<td>Jones 외</td>
+<td>표준화 트랙</td>
+<td>[페이지]</td>
+</tr></tfoot>
+</table><div id="toc">
+<section id="section-toc.1">
+<a href="#">▲</a><h2 id="name-table-of-contents">
+<a href="#name-table-of-contents">목차</a>
+</h2>
+<nav><ul>
+<li id="section-toc.1-1.1">
+<p id="section-toc.1-1.1.1"><a href="#section-1">1</a>.  <a href="#name-introduction">서론</a></p>
+<ul>
+<li id="section-toc.1-1.1.2.1">
+<p id="section-toc.1-1.1.2.1.1"><a href="#section-1.1">1.1</a>.  <a href="#name-requirements-notation-and-c">요구 사항 표기와 관례</a></p>
+</li>
+<li id="section-toc.1-1.1.2.2">
+<p id="section-toc.1-1.1.2.2.1"><a href="#section-1.2">1.2</a>.  <a href="#name-terminology">용어</a></p>
+</li>
+</ul>
+</li>
+<li id="section-toc.1-1.2">
+<p id="section-toc.1-1.2.1"><a href="#section-2">2</a>.  <a href="#name-protected-resource-metadata">protected resource metadata</a></p>
+<ul>
+<li id="section-toc.1-1.2.2.1">
+<p id="section-toc.1-1.2.2.1.1"><a href="#section-2.1">2.1</a>.  <a href="#name-human-readable-resource-met">사람이 읽을 수 있는 resource metadata</a></p>
+</li>
+<li id="section-toc.1-1.2.2.2">
+<p id="section-toc.1-1.2.2.2.1"><a href="#section-2.2">2.2</a>.  <a href="#name-signed-protected-resource-m">서명된 protected resource metadata</a></p>
+</li>
+</ul>
+</li>
+<li id="section-toc.1-1.3">
+<p id="section-toc.1-1.3.1"><a href="#section-3">3</a>.  <a href="#name-obtaining-protected-resourc">protected resource metadata 가져오기</a></p>
+<ul>
+<li id="section-toc.1-1.3.2.1">
+<p id="section-toc.1-1.3.2.1.1"><a href="#section-3.1">3.1</a>.  <a href="#name-protected-resource-metadata-">protected resource metadata 요청</a></p>
+</li>
+<li id="section-toc.1-1.3.2.2">
+<p id="section-toc.1-1.3.2.2.1"><a href="#section-3.2">3.2</a>.  <a href="#name-protected-resource-metadata-r">protected resource metadata 응답</a></p>
+</li>
+<li id="section-toc.1-1.3.2.3">
+<p id="section-toc.1-1.3.2.3.1"><a href="#section-3.3">3.3</a>.  <a href="#name-protected-resource-metadata-v">protected resource metadata 검증</a></p>
+</li>
+</ul>
+</li>
+<li id="section-toc.1-1.4">
+<p id="section-toc.1-1.4.1"><a href="#section-4">4</a>.  <a href="#name-authorization-server-metada">authorization server metadata</a></p>
+</li>
+<li id="section-toc.1-1.5">
+<p id="section-toc.1-1.5.1"><a href="#section-5">5</a>.  <a href="#name-use-of-www-authenticate-for">protected resource metadata에 WWW-Authenticate 사용</a></p>
+<ul>
+<li id="section-toc.1-1.5.2.1">
+<p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1">5.1</a>.  <a href="#name-www-authenticate-response">WWW-Authenticate 응답</a></p>
+</li>
+<li id="section-toc.1-1.5.2.2">
+<p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2">5.2</a>.  <a href="#name-changes-to-resource-metadat">resource metadata 변경</a></p>
+</li>
+<li id="section-toc.1-1.5.2.3">
+<p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3">5.3</a>.  <a href="#name-client-identifier-and-clien">client 식별자와 client 인증</a></p>
+</li>
+<li id="section-toc.1-1.5.2.4">
+<p id="section-toc.1-1.5.2.4.1"><a href="#section-5.4">5.4</a>.  <a href="#name-compatibility-with-other-au">다른 인증 방식과의 호환성</a></p>
+</li>
+</ul>
+</li>
+<li id="section-toc.1-1.6">
+<p id="section-toc.1-1.6.1"><a href="#section-6">6</a>.  <a href="#name-string-operations">문자열 연산</a></p>
+</li>
+<li id="section-toc.1-1.7">
+<p id="section-toc.1-1.7.1"><a href="#section-7">7</a>.  <a href="#name-security-considerations">보안 고려 사항</a></p>
+<ul>
+<li id="section-toc.1-1.7.2.1">
+<p id="section-toc.1-1.7.2.1.1"><a href="#section-7.1">7.1</a>.  <a href="#name-tls-requirements">TLS 요구 사항</a></p>
+</li>
+<li id="section-toc.1-1.7.2.2">
+<p id="section-toc.1-1.7.2.2.1"><a href="#section-7.2">7.2</a>.  <a href="#name-scopes">scope</a>(권한 범위)</p>
+</li>
+<li id="section-toc.1-1.7.2.3">
+<p id="section-toc.1-1.7.2.3.1"><a href="#section-7.3">7.3</a>.  <a href="#name-impersonation-attacks">사칭 공격</a></p>
+</li>
+<li id="section-toc.1-1.7.2.4">
+<p id="section-toc.1-1.7.2.4.1"><a href="#section-7.4">7.4</a>.  <a href="#name-audience-restricted-access-">사용 대상이 제한된 access token</a>(액세스 토큰)</p>
+</li>
+<li id="section-toc.1-1.7.2.5">
+<p id="section-toc.1-1.7.2.5.1"><a href="#section-7.5">7.5</a>.  <a href="#name-publishing-metadata-in-a-st">표준 형식으로 metadata 게시</a></p>
+</li>
+<li id="section-toc.1-1.7.2.6">
+<p id="section-toc.1-1.7.2.6.1"><a href="#section-7.6">7.6</a>.  <a href="#name-authorization-servers">authorization server</a></p>
+</li>
+<li id="section-toc.1-1.7.2.7">
+<p id="section-toc.1-1.7.2.7.1"><a href="#section-7.7">7.7</a>.  <a href="#name-server-side-request-forgery">서버 측 요청 위조(SSRF)</a></p>
+</li>
+<li id="section-toc.1-1.7.2.8">
+<p id="section-toc.1-1.7.2.8.1"><a href="#section-7.8">7.8</a>.  <a href="#name-phishing">피싱</a></p>
+</li>
+<li id="section-toc.1-1.7.2.9">
+<p id="section-toc.1-1.7.2.9.1"><a href="#section-7.9">7.9</a>.  <a href="#name-differences-between-unsigne">서명되지 않은 metadata와 signed metadata(서명된 메타데이터)의 차이</a></p>
+</li>
+<li id="section-toc.1-1.7.2.10">
+<p id="section-toc.1-1.7.2.10.1"><a href="#section-7.10">7.10</a>. <a href="#name-metadata-caching">metadata 캐싱</a></p>
+</li>
+</ul>
+</li>
+<li id="section-toc.1-1.8">
+<p id="section-toc.1-1.8.1"><a href="#section-8">8</a>.  <a href="#name-iana-considerations">IANA 고려 사항</a></p>
+<ul>
+<li id="section-toc.1-1.8.2.1">
+<p id="section-toc.1-1.8.2.1.1"><a href="#section-8.1">8.1</a>.  <a href="#name-oauth-protected-resource-me">OAuth Protected Resource Metadata 레지스트리</a></p>
+<ul>
+<li id="section-toc.1-1.8.2.1.2.1">
+<p id="section-toc.1-1.8.2.1.2.1.1"><a href="#section-8.1.1">8.1.1</a>.  <a href="#name-registration-template">등록 양식</a></p>
+</li>
+<li id="section-toc.1-1.8.2.1.2.2">
+<p id="section-toc.1-1.8.2.1.2.2.1"><a href="#section-8.1.2">8.1.2</a>.  <a href="#name-initial-registry-contents">레지스트리 초기 항목</a></p>
+</li>
+</ul>
+</li>
+<li id="section-toc.1-1.8.2.2">
+<p id="section-toc.1-1.8.2.2.1"><a href="#section-8.2">8.2</a>.  <a href="#name-oauth-authorization-server-">OAuth Authorization Server Metadata 레지스트리</a></p>
+<ul>
+<li id="section-toc.1-1.8.2.2.2.1">
+<p id="section-toc.1-1.8.2.2.2.1.1"><a href="#section-8.2.1">8.2.1</a>.  <a href="#name-registry-contents">레지스트리 내용</a></p>
+</li>
+</ul>
+</li>
+<li id="section-toc.1-1.8.2.3">
+<p id="section-toc.1-1.8.2.3.1"><a href="#section-8.3">8.3</a>.  <a href="#name-well-known-uris-registry">Well-Known URIs 레지스트리</a></p>
+<ul>
+<li id="section-toc.1-1.8.2.3.2.1">
+<p id="section-toc.1-1.8.2.3.2.1.1"><a href="#section-8.3.1">8.3.1</a>.  <a href="#name-registry-contents-2">레지스트리 내용</a></p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li id="section-toc.1-1.9">
+<p id="section-toc.1-1.9.1"><a href="#section-9">9</a>.  <a href="#name-references">참고 문헌</a></p>
+<ul>
+<li id="section-toc.1-1.9.2.1">
+<p id="section-toc.1-1.9.2.1.1"><a href="#section-9.1">9.1</a>.  <a href="#name-normative-references">규범적 참고 문헌</a></p>
+</li>
+<li id="section-toc.1-1.9.2.2">
+<p id="section-toc.1-1.9.2.2.1"><a href="#section-9.2">9.2</a>.  <a href="#name-informative-references">참고용 문헌</a></p>
+</li>
+</ul>
+</li>
+<li id="section-toc.1-1.10">
+<p id="section-toc.1-1.10.1"><a href="#appendix-A"></a><a href="#name-acknowledgements">감사의 말</a></p>
+</li>
+<li id="section-toc.1-1.11">
+<p id="section-toc.1-1.11.1"><a href="#appendix-B"></a><a href="#name-authors-addresses">저자 연락처</a></p>
+</li>
+</ul>
+</nav>
+</section>
+</div></details></article>
