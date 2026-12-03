@@ -1,0 +1,524 @@
+{
+  "source_url": "https://datatracker.ietf.org/doc/html/rfc8725",
+  "source_capture_sha256": "4bcc8eab894dbcd00bf7aa06d63b8d1486dcc42e4351a2a1c359c72efd25c3a0",
+  "classification": "defensive excerpts and commentary; not a full translation",
+  "article_sha256": "ad43834c19828ceb275edf2adc8ec2d8967209672f47a194aff11427bc52271f",
+  "archive_html_sha256": "b9fdd499e7f6d5d7e68dc527f445e9738d5fce6368b3367f6ac2f415ccea7a82",
+  "stylesheet_sha256": "b1cfb63c9207900d2583642e1ec46ce668b6e0deb17b49593e630a0dbb089b8d",
+  "blog_post_sha256": "1c03d506482ed73b5270a11e10e6e73ff1aac87fc93394289a7f75b07efbb167",
+  "recommended_practices": {
+    "section-3.1": {
+      "source_units": [
+        "section-3.1-1"
+      ],
+      "normative_markers": [
+        "MUST",
+        "MUST NOT",
+        "MUST",
+        "MUST",
+        "MUST"
+      ]
+    },
+    "section-3.2": {
+      "source_units": [
+        "section-3.2-1",
+        "section-3.2-2",
+        "section-3.2-3",
+        "section-3.2-4",
+        "section-3.2-5.1",
+        "section-3.2-5.2"
+      ],
+      "normative_markers": [
+        "SHOULD",
+        "MUST",
+        "MUST",
+        "SHOULD NOT",
+        "SHOULD NOT",
+        "SHOULD",
+        "SHOULD"
+      ]
+    },
+    "section-3.3": {
+      "source_units": [
+        "section-3.3-1"
+      ],
+      "normative_markers": [
+        "MUST",
+        "MUST",
+        "MUST"
+      ]
+    },
+    "section-3.4": {
+      "source_units": [
+        "section-3.4-1",
+        "section-3.4-2"
+      ],
+      "normative_markers": [
+        "MUST"
+      ]
+    },
+    "section-3.5": {
+      "source_units": [
+        "section-3.5-1"
+      ],
+      "normative_markers": [
+        "MUST",
+        "MUST NOT"
+      ]
+    },
+    "section-3.6": {
+      "source_units": [
+        "section-3.6-1"
+      ],
+      "normative_markers": [
+        "SHOULD NOT"
+      ]
+    },
+    "section-3.7": {
+      "source_units": [
+        "section-3.7-1"
+      ],
+      "normative_markers": [
+        "MUST"
+      ]
+    },
+    "section-3.8": {
+      "source_units": [
+        "section-3.8-1",
+        "section-3.8-2",
+        "section-3.8-3"
+      ],
+      "normative_markers": [
+        "MUST",
+        "MUST",
+        "MUST",
+        "MUST"
+      ]
+    },
+    "section-3.9": {
+      "source_units": [
+        "section-3.9-1",
+        "section-3.9-2"
+      ],
+      "normative_markers": [
+        "MUST",
+        "MUST",
+        "MUST"
+      ]
+    },
+    "section-3.10": {
+      "source_units": [
+        "section-3.10-1",
+        "section-3.10-2"
+      ],
+      "normative_markers": [
+        "SHOULD"
+      ]
+    },
+    "section-3.11": {
+      "source_units": [
+        "section-3.11-1",
+        "section-3.11-2",
+        "section-3.11-3",
+        "section-3.11-4"
+      ],
+      "normative_markers": [
+        "RECOMMENDED",
+        "SHOULD",
+        "RECOMMENDED",
+        "MUST",
+        "RECOMMENDED"
+      ]
+    },
+    "section-3.12": {
+      "source_units": [
+        "section-3.12-1",
+        "section-3.12-2.1",
+        "section-3.12-2.2",
+        "section-3.12-2.3",
+        "section-3.12-2.4",
+        "section-3.12-2.5",
+        "section-3.12-2.6",
+        "section-3.12-3"
+      ],
+      "normative_markers": [
+        "MUST",
+        "RECOMMENDED"
+      ]
+    }
+  },
+  "verified_date_kst": "2026-12-04",
+  "visual_comparison": {
+    "input_files_unchanged": 32,
+    "blog_build_sha256": "e29366c2db429238a7e085e097fed6569be7150cc4131d6629fd984f4fad082b",
+    "viewports": {
+      "source-1440": {
+        "width": 1440,
+        "viewport_height": 1750,
+        "state": "normal",
+        "font": 21.3333,
+        "line": 27.7333,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "height": 19578,
+        "source_attack_section_visually_masked": true,
+        "tile_y_ranges": [
+          [
+            0,
+            1750
+          ],
+          [
+            1600,
+            3350
+          ],
+          [
+            3200,
+            4950
+          ],
+          [
+            4800,
+            6550
+          ],
+          [
+            6400,
+            8150
+          ],
+          [
+            8000,
+            9750
+          ],
+          [
+            9600,
+            11350
+          ],
+          [
+            11200,
+            12950
+          ],
+          [
+            12800,
+            14550
+          ],
+          [
+            14400,
+            16150
+          ],
+          [
+            16000,
+            17750
+          ],
+          [
+            17600,
+            19350
+          ],
+          [
+            17828,
+            19578
+          ]
+        ],
+        "overview_visual_review": "inspected"
+      },
+      "source-768": {
+        "width": 768,
+        "viewport_height": 1750,
+        "state": "normal",
+        "font": 12.288,
+        "line": 15.9744,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "height": 11274,
+        "targets": {},
+        "source_attack_section_visually_masked": true,
+        "tile_y_ranges": [
+          [
+            0,
+            1750
+          ],
+          [
+            1600,
+            3350
+          ],
+          [
+            3200,
+            4950
+          ],
+          [
+            4800,
+            6550
+          ],
+          [
+            6400,
+            8150
+          ],
+          [
+            8000,
+            9750
+          ],
+          [
+            9524,
+            11274
+          ]
+        ],
+        "overview_visual_review": "inspected"
+      },
+      "source-390": {
+        "width": 390,
+        "viewport_height": 1750,
+        "state": "normal",
+        "font": 8.58,
+        "line": 11.154,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "height": 7944,
+        "targets": {},
+        "source_attack_section_visually_masked": true,
+        "tile_y_ranges": [
+          [
+            0,
+            1750
+          ],
+          [
+            1600,
+            3350
+          ],
+          [
+            3200,
+            4950
+          ],
+          [
+            4800,
+            6550
+          ],
+          [
+            6194,
+            7944
+          ]
+        ],
+        "overview_visual_review": "inspected"
+      },
+      "archive-1440": {
+        "width": 1440,
+        "viewport_height": 1750,
+        "state": "normal",
+        "font": 18,
+        "line": 31.5,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "height": 5566,
+        "targets": {
+          "section-3": true,
+          "section-3.12": true
+        },
+        "source_attack_section_visually_masked": false,
+        "tile_y_ranges": [
+          [
+            0,
+            1750
+          ],
+          [
+            1600,
+            3350
+          ],
+          [
+            3200,
+            4950
+          ],
+          [
+            3816,
+            5566
+          ]
+        ],
+        "overview_visual_review": "inspected"
+      },
+      "archive-768": {
+        "width": 768,
+        "viewport_height": 1750,
+        "state": "normal",
+        "font": 18,
+        "line": 31.5,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "height": 5765,
+        "targets": {
+          "section-3": true,
+          "section-3.12": true
+        },
+        "source_attack_section_visually_masked": false,
+        "tile_y_ranges": [
+          [
+            0,
+            1750
+          ],
+          [
+            1600,
+            3350
+          ],
+          [
+            3200,
+            4950
+          ],
+          [
+            4015,
+            5765
+          ]
+        ],
+        "overview_visual_review": "inspected"
+      },
+      "archive-390": {
+        "width": 390,
+        "viewport_height": 1750,
+        "state": "normal",
+        "font": 16,
+        "line": 28,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "height": 7525,
+        "targets": {
+          "section-3": true,
+          "section-3.12": true
+        },
+        "source_attack_section_visually_masked": false,
+        "tile_y_ranges": [
+          [
+            0,
+            1750
+          ],
+          [
+            1600,
+            3350
+          ],
+          [
+            3200,
+            4950
+          ],
+          [
+            4800,
+            6550
+          ],
+          [
+            5775,
+            7525
+          ]
+        ],
+        "overview_visual_review": "inspected"
+      },
+      "blog-1440": {
+        "width": 1440,
+        "viewport_height": 1750,
+        "state": "normal",
+        "font": 18,
+        "line": 31.5,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "height": 6391,
+        "targets": {
+          "section-3": true,
+          "section-3.12": true
+        },
+        "source_attack_section_visually_masked": false,
+        "tile_y_ranges": [
+          [
+            0,
+            1750
+          ],
+          [
+            1600,
+            3350
+          ],
+          [
+            3200,
+            4950
+          ],
+          [
+            4641,
+            6391
+          ]
+        ],
+        "overview_visual_review": "inspected"
+      },
+      "blog-768": {
+        "width": 768,
+        "viewport_height": 1750,
+        "state": "normal",
+        "font": 18,
+        "line": 31.5,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "height": 6822,
+        "targets": {
+          "section-3": true,
+          "section-3.12": true
+        },
+        "source_attack_section_visually_masked": false,
+        "tile_y_ranges": [
+          [
+            0,
+            1750
+          ],
+          [
+            1600,
+            3350
+          ],
+          [
+            3200,
+            4950
+          ],
+          [
+            4800,
+            6550
+          ],
+          [
+            5072,
+            6822
+          ]
+        ],
+        "overview_visual_review": "inspected"
+      },
+      "blog-390": {
+        "width": 390,
+        "viewport_height": 1750,
+        "state": "normal",
+        "font": 16,
+        "line": 28,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "height": 8639,
+        "targets": {
+          "section-3": true,
+          "section-3.12": true
+        },
+        "source_attack_section_visually_masked": false,
+        "tile_y_ranges": [
+          [
+            0,
+            1750
+          ],
+          [
+            1600,
+            3350
+          ],
+          [
+            3200,
+            4950
+          ],
+          [
+            4800,
+            6550
+          ],
+          [
+            6400,
+            8150
+          ],
+          [
+            6889,
+            8639
+          ]
+        ],
+        "overview_visual_review": "inspected"
+      }
+    }
+  },
+  "normative_marker_count": 35,
+  "scope": "section 3 defensive guidance; section 2 defensive summary; not a full translation",
+  "review_report_sha256": "ba9309e0c6d0b0ebd462c25e230b8ffe37aec49d460b968f340463b6f9c26561"
+}

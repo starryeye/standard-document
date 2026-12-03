@@ -116,6 +116,12 @@ BFF, 토큰 중개 백엔드, 브라우저 OAuth client와 토큰 방어 권고�
 
 [블로그](https://starryeye.github.io/rfc/rfc10017-defense/) · [독립 읽기판](https://starryeye.github.io/standard-document/rfc/rfc10017-defense/) · [검수 기록](rfc/rfc10017-defense/review-report.md) · [IETF 공식 원문](https://datatracker.ietf.org/doc/html/rfc10017)
 
+### RFC 8725 — JWT를 안전하게 검증하기
+
+RFC 8725 §3의 JWT 검증 권고 12개와 §2 위협의 방어 관점 요약입니다.
+
+[블로그](https://starryeye.github.io/rfc/rfc8725-defense/) · [독립 읽기판](https://starryeye.github.io/standard-document/rfc/rfc8725-defense/) · [검수 기록](rfc/rfc8725-defense/review-report.md) · [IETF 공식 원문](https://datatracker.ietf.org/doc/html/rfc8725)
+
 ## 읽는 방법
 
 위의 읽기 링크를 누르면 GitHub Pages에서 번역본을 바로 읽을 수 있습니다. 로그인 없이 다른 기기의 브라우저에서도 같은 주소로 접근할 수 있습니다.
