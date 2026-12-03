@@ -1,0 +1,22 @@
+.st-reader .rfc9470-flow-hint {
+  display: none;
+  margin: 0 0 .45rem;
+  font-size: .9em;
+  border-inline-start: .2rem solid currentColor;
+  padding-inline-start: .6rem;
+}
+.st-reader #figure-1 pre[tabindex]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.st-reader .rfc9470-errata-note {
+  margin: .7rem 0 1.4rem;
+  padding: .75rem .9rem;
+  border: 1px solid rgba(127,127,127,.45);
+  border-radius: .35rem;
+}
+.st-reader .rfc9470-errata-note p { margin: 0; }
+@media (max-width: 700px) {
+  .st-reader .rfc9470-flow-hint { display: block; }
+  .st-reader #figure-1 .rfc9470-flow-hint + div pre { margin-block-start: .45rem; }
+}

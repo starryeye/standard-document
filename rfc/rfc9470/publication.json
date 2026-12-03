@@ -1,0 +1,136 @@
+{
+  "source_url": "https://datatracker.ietf.org/doc/html/rfc9470",
+  "source_sha256": "5787375dc3d6bb6354da447b8b95c2265d71f6d11ef050f830b454929c0c1bba",
+  "qa_reader_html_sha256": "70e7e689f34321c79b80d997d4dbb70e38028f3eff8ba7d2f4ca4d8a902ac4f6",
+  "render_input_sha256": "757e282c7346d98da3e3dcddc21599539850b3526e835198880c0d58e691bc9e",
+  "public_article_sha256": "d515aee9e5f324e964c2d54226ea9dd3e6ee71601beab5fa3a137ca52098a22b",
+  "blog_post_sha256": "78f8695949e4f4210ea059f14db04edd89338cb5876e1e4a40f44f9c65c7c56d",
+  "archive_files": {
+    "article.html": "b1ec77976402a7c99742648fbf22afb023207e935eed879a1897f751c5e6ee6c",
+    "assets/presentation.css": "57478e3ad71a721eb77be7d32d419d6f968512ec82758e3e0f2329186ad03fe8",
+    "assets/reader.css": "617034487c1c64485c9721129d01f22452efa0d8508778eeeb20c5b8cd4923d3",
+    "index.html": "a1e740b391d7d0ad67a267f6e430115b5e70d90409a1acf0a72c0f83dfa99418",
+    "input-review-report.md": "13e433c75aac3952b24854eaf4dd8d4369b6b739181c5f771b3664d0da08bdc5",
+    "manifest.json": "16318b07ca6ef90e36fb7e20259cffbbab971772cecda5f4059fc74fa76ef581",
+    "reader-review.json": "4ffc2b4e1a68a1bab7373b8424e705961470125ae3d825a05e0f9bb9aeb4717d",
+    "review-report.md": "32d00dc44ff333c5a3d1f542d1f0e205dce1aef830dbf342abc57742332f9882",
+    "reviewed.html": "70e7e689f34321c79b80d997d4dbb70e38028f3eff8ba7d2f4ca4d8a902ac4f6",
+    "visual-review.json": "edafb29a92a0c161cf4e35e008626ca6555d08d24848ddf5219db28f47a212cd",
+    "controller-review.md": "7bd1d2a0ecce4b9d33d9524d7cb14bc4b9cfc99d7a5986463a3251c576ecb40d"
+  },
+  "verified_date_kst": "2026-12-03",
+  "directly_compared_units": 197,
+  "revised_units": 2,
+  "source_rfc_link_destinations": 248,
+  "bcp14_elements": 22,
+  "source_examples_preserved": 7,
+  "visual_checks": {
+    "archive_html_sha256": "a1e740b391d7d0ad67a267f6e430115b5e70d90409a1acf0a72c0f83dfa99418",
+    "built_blog_html_sha256": "441c17658b211b02e547afc0aad0e2ffe185f8eb17e6a5bb07f377b5bf4defdc",
+    "matching_article_sha256": "d515aee9e5f324e964c2d54226ea9dd3e6ee71601beab5fa3a137ca52098a22b",
+    "example_count": 7,
+    "viewports": {
+      "archive-1440": {
+        "font": 18,
+        "line": 31.5,
+        "scroll": 1440,
+        "viewport": 1440,
+        "diagram": {
+          "box": 726,
+          "content": 726,
+          "overflow": "auto",
+          "whiteSpace": "pre"
+        },
+        "top_to_bottom_tiles": 7,
+        "hint_visible": false,
+        "mobile_keyboard_scroll": false,
+        "toc_navigation": true
+      },
+      "archive-768": {
+        "font": 18,
+        "line": 31.5,
+        "scroll": 768,
+        "viewport": 768,
+        "diagram": {
+          "box": 726,
+          "content": 726,
+          "overflow": "auto",
+          "whiteSpace": "pre"
+        },
+        "top_to_bottom_tiles": 7,
+        "hint_visible": false,
+        "mobile_keyboard_scroll": false,
+        "toc_navigation": true
+      },
+      "archive-390": {
+        "font": 16,
+        "line": 28,
+        "scroll": 390,
+        "viewport": 390,
+        "diagram": {
+          "box": 356,
+          "content": 616,
+          "overflow": "auto",
+          "whiteSpace": "pre"
+        },
+        "top_to_bottom_tiles": 9,
+        "hint_visible": true,
+        "mobile_keyboard_scroll": true,
+        "toc_navigation": true
+      },
+      "blog-1440": {
+        "font": 18,
+        "line": 31.5,
+        "scroll": 1440,
+        "viewport": 1440,
+        "diagram": {
+          "box": 616,
+          "content": 616,
+          "overflow": "auto",
+          "whiteSpace": "pre"
+        },
+        "top_to_bottom_tiles": 7,
+        "hint_visible": false,
+        "mobile_keyboard_scroll": false,
+        "toc_navigation": true
+      },
+      "blog-768": {
+        "font": 18,
+        "line": 31.5,
+        "scroll": 768,
+        "viewport": 768,
+        "diagram": {
+          "box": 616,
+          "content": 616,
+          "overflow": "auto",
+          "whiteSpace": "pre"
+        },
+        "top_to_bottom_tiles": 7,
+        "hint_visible": false,
+        "mobile_keyboard_scroll": false,
+        "toc_navigation": true
+      },
+      "blog-390": {
+        "font": 16,
+        "line": 28,
+        "scroll": 390,
+        "viewport": 390,
+        "diagram": {
+          "box": 324,
+          "content": 616,
+          "overflow": "auto",
+          "whiteSpace": "pre"
+        },
+        "top_to_bottom_tiles": 9,
+        "hint_visible": true,
+        "mobile_keyboard_scroll": true,
+        "toc_navigation": true
+      }
+    }
+  },
+  "errata": {
+    "id": 7951,
+    "status": "Reported",
+    "source_example_changed": false
+  }
+}

@@ -100,6 +100,10 @@
 
 [블로그 전문](https://starryeye.github.io/rfc/rfc9728/) · [보관본](https://starryeye.github.io/standard-document/rfc/rfc9728/) · [검토 기록](rfc/rfc9728/controller-review.md) · [공식 영문](https://datatracker.ietf.org/doc/html/rfc9728)
 
+### RFC 9470 — OAuth 2.0 Step Up Authentication Challenge Protocol
+
+[블로그 전문](https://starryeye.github.io/rfc/rfc9470/) · [보관본](https://starryeye.github.io/standard-document/rfc/rfc9470/) · [검토 기록](rfc/rfc9470/controller-review.md) · [공식 영문](https://datatracker.ietf.org/doc/html/rfc9470)
+
 AI가 직접 번역하고, 전체 원문·번역 대조와 구조·화면 검토를 거친 결과입니다. 코드·도식·URL·프로토콜 식별자는 원문을 유지합니다. 세부적인 보존 범위와 주의점은 문서별 직접 검토 기록을 확인하세요.
 
 RFC 6749·6750의 설명은 2012년 발행본의 맥락을 유지합니다. 이후의 보안 권고는 RFC 9700을 함께 참고하세요. 비공식 번역이므로 해석에 차이가 있으면 IETF의 공식 영문 원문을 기준으로 합니다. IETF의 승인이나 보증을 의미하지 않습니다.

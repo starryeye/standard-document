@@ -1,0 +1,5 @@
+{
+  "render_input_sha256": "757e282c7346d98da3e3dcddc21599539850b3526e835198880c0d58e691bc9e",
+  "verdict": "pass",
+  "evidence": "Directly inspected all 17 primary reading-edition tiles (1440/768/390px: 5/5/7) and 17 interaction screenshots from this revised render. Checked corrected Sections 2 and 5, unchanged document hierarchy, examples, lists, registry items, references and footer; opened document information, TOC and source notes at every width and examined the six overflowing examples at the mobile right edge. Browser checks confirm TOC navigation to Section 3, no page-level horizontal overflow, 18/18/16px prose, and 1.75 line height. Independent source comparison found only the two intended translated prose changes."
+}

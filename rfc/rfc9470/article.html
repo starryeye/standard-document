@@ -1,0 +1,651 @@
+<article class="st-reader" lang="ko"><header class="st-title-block"><h1 class="st-document-title" id="rfcnum">RFC 9470</h1><h1 class="st-document-title" id="title">OAuth 2.0 단계 상향 인증 챌린지 프로토콜</h1></header><details class="st-document-info"><summary>문서 정보</summary><div id="internal-metadata">
+<dl id="identifiers">
+<dt>스트림:</dt>
+<dd>인터넷 엔지니어링 태스크포스(IETF)</dd>
+<dt>RFC:</dt>
+<dd><a href="https://www.rfc-editor.org/rfc/rfc9470">9470</a></dd>
+<dt>분류:</dt>
+<dd>표준화 트랙</dd>
+<dt>발행일:</dt>
+<dd>
+<time>2023년 9월</time>
+</dd>
+<dt>ISSN:</dt>
+<dd>2070-1721</dd>
+<dt>저자:</dt>
+<dd>
+<div>
+<div>V. Bertocci</div>
+<div>Auth0/Okta</div>
+</div>
+<div>
+<div>B. Campbell</div>
+<div>Ping Identity</div>
+</div>
+</dd>
+</dl>
+</div></details><details class="st-toc"><summary>목차</summary><nav aria-label="문서 목차"><ol><li><a href="#abstract">초록</a></li><li><a href="#name-status-of-this-memo">이 문서의 상태</a></li><li><a href="#name-copyright-notice">저작권 고지</a></li><li><a href="#name-introduction">1. 서론</a><ol><li><a href="#name-conventions-and-terminology">1.1. 관례와 용어</a></li></ol></li><li><a href="#name-protocol-overview">2. 프로토콜 개요</a></li><li><a href="#name-authentication-requirements">3. 인증 요건 챌린지</a></li><li><a href="#name-authorization-request">4. 인가 요청</a></li><li><a href="#name-authorization-response">5. 인가 응답</a></li><li><a href="#name-authentication-information-">6. access token으로 전달하는 인증 정보</a><ol><li><a href="#name-jwt-access-tokens">6.1. JWT access token</a></li><li><a href="#name-oauth-20-token-introspectio">6.2. OAuth 2.0 token introspection</a></li></ol></li><li><a href="#name-authorization-server-metada">7. authorization server metadata</a></li><li><a href="#name-deployment-considerations">8. 배포 고려 사항</a></li><li><a href="#name-security-considerations">9. 보안 고려 사항</a></li><li><a href="#name-iana-considerations">10. IANA 고려 사항</a><ol><li><a href="#name-oauth-extensions-error-regi">10.1. OAuth 확장 오류 등록</a></li><li><a href="#name-oauth-token-introspection-r">10.2. OAuth 토큰 introspection 응답 등록</a></li></ol></li><li><a href="#name-references">11. 참고 문헌</a><ol><li><a href="#name-normative-references">11.1. 규범적 참고 문헌</a></li><li><a href="#name-informative-references">11.2. 참고용 문헌</a></li></ol></li><li><a href="#name-acknowledgements">감사의 말</a></li><li><a href="#name-authors-addresses">저자 연락처</a></li></ol></nav></details><div>
+<br/>
+<div>
+
+<div id="external-metadata"></div>
+
+
+
+<section id="section-abstract">
+<h2 id="abstract"><a href="#abstract">초록</a></h2>
+<p id="section-abstract-1">resource server(리소스 서버)가 요청의 특성에 따라 인증 강도나 인증 후 허용 경과 시간에 서로 다른 요건을 적용하는 경우는 드물지 않습니다. 이 문서는 현재 요청의 access token(액세스 토큰)과 연관된 인증 이벤트가 resource server의 인증 요건을 충족하지 못한다는 사실과 그 요건을 충족할 방법을 resource server가 client(클라이언트)에 알릴 수 있는 메커니즘을 소개합니다.
+또한 client가 authorization server(인가 서버)에 인가 요청을 처리할 때 특정 수준의 인증 강도를 확보하거나 인증 시점에 관한 특정 요건을 충족하도록 요청할 수 있는 메커니즘을 명문화합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-abstract-1">¶</a></p>
+</section>
+<div id="status-of-memo">
+<section id="section-boilerplate.1">
+<h2 id="name-status-of-this-memo">
+<a href="#name-status-of-this-memo">이 문서의 상태</a>
+</h2>
+<p id="section-boilerplate.1-1">
+            이 문서는 인터넷 표준화 트랙에 속합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-boilerplate.1-1">¶</a></p>
+<p id="section-boilerplate.1-2">
+            이 문서는 인터넷 엔지니어링 태스크포스(IETF)가 작성했으며 IETF 커뮤니티의 합의를 반영합니다. 공개 검토를 거쳤으며 인터넷 엔지니어링 운영 그룹(IESG)이 발행을 승인했습니다. 인터넷 표준에 관한 자세한 내용은 RFC 7841의 2절에서 확인할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-boilerplate.1-2">¶</a></p>
+<p id="section-boilerplate.1-3">
+            이 문서의 현재 상태와 정오표, 의견 전달 방법은 <span><a href="https://www.rfc-editor.org/info/rfc9470">https://www.rfc-editor.org/info/rfc9470</a></span>에서 확인할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-boilerplate.1-3">¶</a></p>
+</section>
+</div>
+<div id="copyright">
+<section id="section-boilerplate.2">
+<h2 id="name-copyright-notice">
+<a href="#name-copyright-notice">저작권 고지</a>
+</h2>
+<p id="section-boilerplate.2-1">
+            Copyright (c) 2023. 저작권은 IETF Trust와 이 문서의 저자로 명시된 사람들에게 있습니다. 모든 권리를 보유합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-boilerplate.2-1">¶</a></p>
+<p id="section-boilerplate.2-2">이 문서에는 발행일 당시 유효한 BCP 78 및 IETF Trust의 IETF 문서 관련 법률 조항(<span><a href="https://trustee.ietf.org/license-info">https://trustee.ietf.org/license-info</a></span>)이 적용됩니다. 이 문서들에는 본 문서에 관한 독자의 권리와 제한 사항이 명시되어 있으므로 주의 깊게 읽으시기 바랍니다. 본 문서에서 추출한 코드 구성 요소에는 Trust 법률 조항 4.e절에 명시된 대로 Revised BSD License 전문을 포함해야 하며, 해당 라이선스에 명시된 대로 어떠한 보증도 없이 제공됩니다.<a aria-label="문단 링크" class="st-permalink" href="#section-boilerplate.2-2">¶</a></p>
+</section>
+</div>
+
+<div id="Introduction">
+<section id="section-1">
+<h2 id="name-introduction"><a href="#section-1">1. </a><a href="#name-introduction">서론</a></h2>
+<p id="section-1-1">단순한 API 인가 시나리오에서는 authorization server가 요청된 scope(권한 범위), 리소스, client의 신원, 그 밖에 프로비저닝 시점에 알려진 특성을 바탕으로 해당 요청을 처리할 인증 기법을 결정합니다. 이 접근법은 많은 상황에서 쓸 수 있지만, 몇몇 중요한 경우에는 충분하지 않습니다. 예를 들어, 구매하려는 상품이 특정 기준치를 넘는지에 따라 요구하는 인증 강도가 달라지는 전자상거래 API를 생각해 볼 수 있습니다. 이 API는 authorization server에 공개되지 않은 로직으로 기준치를 동적으로 산정합니다. 또한 API는 자체적으로 API 요청의 위험을 평가한 뒤, 더 최근에 이루어진 사용자 인증이 필요하다고 판단할 수도 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-1-1">¶</a></p>
+<p id="section-1-2">이 문서는 <span>[<a href="#RFC6750">RFC6750</a>]</span>에 정의된 오류 코드 집합에 새 값 <code>insufficient_user_authentication</code>를 추가합니다. resource server는 이 값을 사용해, 요청과 함께 제시된 access token에 연결된 인증 이벤트가 resource server의 인증 요건을 충족하지 못한다고 client에 알릴 수 있습니다. 또한 이 문서는 <code>acr_values</code> 및 <code>max_age</code> 매개변수를 도입합니다. 이 매개변수는 <code>Bearer</code> 인증 스킴의 챌린지에 쓰이며, 해당 챌린지는 <span>[<a href="#RFC6750">RFC6750</a>]</span>에 정의되어 있습니다. resource server는 이 매개변수를 사용해 어느 정도의 인증 강도가 필요한지, 또는 인증이 얼마나 최근에 이루어져야 하는지 client에 명시적으로 알릴 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-1-2">¶</a></p>
+<p id="section-1-3">client는 이 정보를 바탕으로 protected resource(보호 리소스)가 제시한 인증 요건을 명시한 인가 요청을 authorization server에 다시 보낼 수 있습니다. 이를 위해 인가 요청에 <code>acr_values</code> 또는 <code>max_age</code> 매개변수를 포함합니다. 이 매개변수는 <span>[<a href="#OIDC">OIDC</a>]</span>에 정의되어 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-1-3">¶</a></p>
+<p id="section-1-4">이러한 확장을 사용하면 resource server, client, authorization server에서 최소한의 작업만으로 상호 운용 가능한 단계 상향 인증을 구현할 수 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-1-4">¶</a></p>
+<div id="conventions-and-terminology">
+<section id="section-1.1">
+<h3 id="name-conventions-and-terminology"><a href="#section-1.1">1.1. </a><a href="#name-conventions-and-terminology">관례와 용어</a></h3>
+<p id="section-1.1-1">이 문서의 키워드 "<span>MUST</span>", "<span>MUST NOT</span>", "<span>REQUIRED</span>", "<span>SHALL</span>", "<span>SHALL NOT</span>", "<span>SHOULD</span>", "<span>SHOULD NOT</span>", "<span>RECOMMENDED</span>", "<span>NOT RECOMMENDED</span>", "<span>MAY</span>", "<span>OPTIONAL</span>"는 BCP 14 <span>[<a href="#RFC2119">RFC2119</a>]</span> <span>[<a href="#RFC8174">RFC8174</a>]</span>에 명시된 대로 해석합니다. 단, 여기에 표시된 것처럼 모든 글자를 대문자로 표기한 경우에만 해당합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-1.1-1">¶</a></p>
+<p id="section-1.1-2">이 규격에서 사용하는 "access token", "authorization server", "authorization endpoint(인가 엔드포인트)", "authorization request", "client", "protected resource", "resource server"는 "<a href="#RFC6749">The OAuth 2.0 Authorization Framework</a>" <span>[<a href="#RFC6749">RFC6749</a>]</span>에 정의된 용어입니다.<a aria-label="문단 링크" class="st-permalink" href="#section-1.1-2">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="protocol-overview">
+<section id="section-2">
+<h2 id="name-protocol-overview"><a href="#section-2">2. </a><a href="#name-protocol-overview">프로토콜 개요</a></h2>
+<p id="section-2-1">아래는 이 규격에 따라 구현한 전형적인 단계 상향 인증 시나리오의 전체 흐름입니다. 아래 절차가 시작되기 전에 client가 protected resource에 대한 access token을 이미 발급받았다고 가정합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-1">¶</a></p>
+<span id="name-abstract-protocol-flow"></span><div id="abstract-flow">
+<figure id="figure-1">
+<div id="section-2-2.1">
+<div><pre>
++----------+                                          +--------------+
+|          |                                          |              |
+|          |-----------(1) request ------------------&gt;|              |
+|          |                                          |              |
+|          |&lt;---------(2) challenge ------------------|   Resource   |
+|          |                                          |    Server    |
+|  Client  |                                          |              |
+|          |-----------(5) request ------------------&gt;|              |
+|          |                                          |              |
+|          |&lt;-----(6) protected resource -------------|              |
+|          |                                          +--------------+
+|          |
+|          |
+|          |  +-------+                              +---------------+
+|          |-&gt;|       |                              |               |
+|          |  |       |--(3) authorization request--&gt;|               |
+|          |  | User  |                              |               |
+|          |  | Agent |&lt;-----------[...]------------&gt;| Authorization |
+|          |  |       |                              |     Server    |
+|          |&lt;-|       |                              |               |
+|          |  +-------+                              |               |
+|          |                                         |               |
+|          |&lt;-------- (4) access token --------------|               |
+|          |                                         |               |
++----------+                                         +---------------+
+</pre></div>
+</div>
+<figcaption><a href="#figure-1">그림 1</a>: <a href="#name-abstract-protocol-flow">프로토콜 흐름 개요</a></figcaption></figure>
+</div>
+<ol id="section-2-3" start="1" type="1">
+<li id="section-2-3.1">client는 access token을 제시하며 protected resource를 요청합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-3.1">¶</a></li>
+<li id="section-2-3.2">resource server는 제시된 access token을 얻을 때 이루어진 인증의 강도가 부족하거나, 인증 시점이 충분히 최근이 아니거나, 두 조건 모두에 해당한다고 판단합니다. 따라서 요청을 거부하고, 요청이 인가되려면 어떤 인증 요건을 충족해야 하는지 <code>acr_values</code>와 <code>max_age</code>를 조합해 명시한 챌린지를 반환합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-3.2">¶</a></li>
+<li id="section-2-3.3">client는 앞 단계에서 resource server가 지정한 <code>acr_values</code>와 <code>max_age</code> 중 하나 또는 둘 다를 포함하는 인가 요청과 함께 user agent(사용자 에이전트)를 authorization server로 보냅니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-3.3">¶</a></li>
+<li id="section-2-3.4">선택한 grant(인가 승인 방식)에 필요한 절차가 진행됩니다. 이 절차에는 인가 요청에 <code>acr_values</code>와 <code>max_age</code> 중 하나 또는 둘 다의 값으로 명시된 요건에 따라 사용자를 인증하는 단계가 포함됩니다. 그런 다음 authorization server는 새 access token을 client에 반환합니다. 새 access token은 인증 이벤트에 관한 정보를 담거나 참조합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-3.4">¶</a></li>
+<li id="section-2-3.5">client는 새로 얻은 access token을 제시하며 1단계의 요청을 다시 보냅니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-3.5">¶</a></li>
+<li id="section-2-3.6">resource server는 client가 새 access token을 얻는 과정에서 수행된 사용자 인증이 자체 요건을 충족함을 확인하고, 요청한 protected resource의 표현을 반환합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-3.6">¶</a></li>
+</ol>
+<p id="section-2-4">2단계와 6단계에서 언급한 검증을 수행하려면, resource server는 client가 access token을 얻을 때 이루어진 인증을 평가할 수 있어야 합니다. 이 문서에서는 요청된 리소스에 대한 토큰을 얻을 때 쓰인 특정 인증 방법에 대한 resource server의 평가를 ‘인증 수준’이라고 부릅니다. 이 문서는 access token이 JSON Web Token(JWT) <span>[<a href="#RFC9068">RFC9068</a>]</span>이거나 introspection <span>[<a href="#RFC7662">RFC7662</a>]</span>으로 검증되는 경우, resource server가 인증 수준을 어떻게 평가할 수 있는지 설명합니다. authorization server와 protected resource가 합의하면 access token을 얻을 때의 인증 수준을 다른 방법으로 판단할 수도 있지만, 이러한 방법은 이 규격의 범위를 벗어납니다. 토큰의 인증 수준이 주어지면 resource server는 그 수준이 요청된 리소스의 보안 기준을 충족하는지 판단합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-4">¶</a></p>
+<p id="section-2-5">이 규격에서 ‘인증 수준’과 ‘단계 상향’은 비유적 표현입니다. 이 표현들이 인증 방법 사이에 상호 운용 가능한 방식으로 표현되는 절대적인 위계가 있음을 뜻하지는 않습니다. 수준이라는 개념은 resource server가 특정 인증 방법만 받아들이고자 할 수 있다는 점에서 나옵니다. resource server가 받아들이지 않으려는 인증 방법으로 얻은 토큰을 받으면, 즉 해당 인증 수준이 자신이 받아들일 기준이나 수준에 못 미치면, 현재 인증 수준에서 받아들일 수 있는 수준으로 단계 상향, 즉 재협상을 시도합니다. ‘단계 상향’이라는 비유는 기존 인증 수준에서 resource server가 받아들일 수 있는 수준으로 바뀐다는 뜻을 전달하기 위한 것입니다.<a aria-label="문단 링크" class="st-permalink" href="#section-2-5">¶</a></p>
+<p id="section-2-6">‘단계 상향 인증’이라는 말이 시사하듯, 새 access token이 더 높은 인증 수준 덕분에 기존 토큰을 대체하는 경우가 흔합니다. 그러나 일반적으로 항상 그런 것은 아니라는 점에 유의해야 합니다. 예를 들어 resource server가 특정 요청에 더 높은 인증 수준과 더 짧은 유효 기간을 요구할 수 있습니다. 그 결과 얻는 토큰은 일회성 호출에는 적합하지만, 일상적인 작업에 재사용하면 사용자에게 인증을 자주 요청하게 되어 사용자 경험이 나빠집니다. 이런 상황에서는 client가 더 낮은 인증 수준에 연결된 기존 토큰과 새 토큰을 모두 보관하고 API 호출마다 적절한 토큰을 고르는 편이 낫습니다. 이는 client에 새로운 요건이 아닙니다. 점진적 동의와 최소 권한 원칙을 따르는 경우에도 서로 다른 scope 및 권한 수준에 연결된 access token을 관리하려면 비슷한 판단 기준이 필요하기 때문입니다. 이 문서는 특정 토큰 캐싱 전략을 권장하지 않습니다. 전략은 각 시나리오의 특성에 따라 달라지며, 핵심 OAuth 사용 사례에서와 마찬가지로 애플리케이션에 따라 결정됩니다. 또한 OAuth 2.0 <span>[<a href="#RFC6749">RFC6749</a>]</span>은 client가 access token의 내부를 해석하지 않고 불투명한 값으로 취급한다고 가정합니다. 토큰 형식은 client가 읽을 수 없는 형식일 수 있고, 언제든 읽을 수 없는 형식으로 바뀔 수도 있습니다. 따라서 어떤 토큰 캐싱 전략을 쓰더라도 client는 연결된 인증 정보나 그 밖의 세부 사항을 알아내기 위해 access token의 내용을 들여다보려 해서는 안 됩니다(자세한 내용은 <span><a href="https://rfc-editor.org/rfc/rfc9068#section-6">6절</a>, 문헌 [<a href="#RFC9068">RFC9068</a>]</span> 참조).<a aria-label="문단 링크" class="st-permalink" href="#section-2-6">¶</a></p>
+</section>
+</div>
+<div id="Challenge">
+<section id="section-3">
+<h2 id="name-authentication-requirements"><a href="#section-3">3. </a><a href="#name-authentication-requirements">인증 요건 챌린지</a></h2>
+<p id="section-3-1">이 규격은 <code>Bearer</code> 인증 스킴의 챌린지에 포함되는 <code>error</code> 매개변수(<span>[<a href="#RFC6750">RFC6750</a>]</span> 참조)와, <span>[<a href="#RFC9449">RFC9449</a>]</span>의 사례처럼 동일한 <code>error</code> 매개변수를 사용하는 다른 OAuth 인증 스킴의 챌린지에 다음과 같은 새 오류 코드 값을 도입합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3-1">¶</a></p>
+<span></span><dl id="section-3-2">
+<dt id="section-3-2.1"><code>insufficient_user_authentication</code>:</dt>
+<dd id="section-3-2.2">요청과 함께 제시된 access token에 연결된 인증 이벤트가 protected resource의 인증 요건을 충족하지 못합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3-2.2">¶</a></dd>
+<dd></dd>
+</dl>
+<p id="section-3-3">참고: 현재 요청이 protected resource의 인증 요건을 충족하지 못한다고 resource server가 판단하는 로직과 관련 기능(예: 해당 요건의 표현, 배포, 공개)은 이 문서의 범위를 벗어납니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3-3">¶</a></p>
+<p id="section-3-4">또한 이 명세는 해당 OAuth 인증 스킴에서 인증 요건을 client에 회신할 때 사용하는 다음 <code>WWW-Authenticate</code> auth-param 값을 정의합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3-4">¶</a></p>
+<span></span><dl id="section-3-5">
+<dt id="section-3-5.1">
+<code>acr_values</code>:</dt>
+<dd id="section-3-5.2">인증 컨텍스트 클래스 참조 값을 선호 순서대로 나열하고 공백으로 구분한 문자열입니다. protected resource는 access token에 연결된 인증 이벤트에 대해 이 값들 중 하나를 요구합니다. <span>[<a href="#OIDC">OIDC</a>]</span>의 1.2절에서 정의하듯, 인증 컨텍스트는 인증이 어떤 방식으로 이루어지는지에 관한 정보(예: 사용할 인증 방식 또는 충족할 보증 수준)를 전달합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3-5.2">¶</a>
+</dd>
+<dd></dd>
+<dt id="section-3-5.3">
+<code>max_age</code>:</dt>
+<dd id="section-3-5.4">이 값은 access token에 연결된 마지막 능동 인증 이벤트가 발생한 뒤 경과해도 되는 최대 시간을 초 단위로 나타냅니다. 능동 인증 이벤트에서는 사용자가 인증 프롬프트에 응답해 authorization server와 상호작용합니다. auth-param 값은 token 또는 quoted-string으로 전달할 수 있지만(<span><a href="https://rfc-editor.org/rfc/rfc9110#section-11.2">11.2절</a>, [<a href="#RFC9110">RFC9110</a>]</span> 참조), 음이 아닌 정수를 나타내야 합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3-5.4">¶</a>
+</dd>
+<dd></dd>
+</dl>
+<p id="section-3-6"><a href="#acr-challenge">그림 2</a>는 <code>Bearer</code> 인증 스킴의 챌린지 예시입니다. 이 예시의 <code>WWW-Authenticate</code> 헤더는 다음 두 가지를 사용합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3-6">¶</a></p>
+<ul>
+<li id="section-3-7.1">
+<code>insufficient_user_authentication</code> 오류 코드 값: 제시한 access token이 protected resource에 접근하기에 충분하지 않음을 client에 알립니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3-7.1">¶</a>
+</li>
+<li id="section-3-7.2"><code>acr_values</code> 매개변수: 기대하는 인증 수준이 <code>myACR</code>로 식별되는 인증 컨텍스트 클래스 참조에 해당함을 client에 알립니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3-7.2">¶</a>
+</li>
+</ul>
+<p id="section-3-8">이 명세에서는 위 auth-param을 <code>insufficient_user_authentication</code> 오류 코드와 함께 사용하는 방법만 정의합니다. 그렇다고 해서 향후 명세나 프로파일이 이를 다른 오류 코드와 함께 사용하는 방법을 정의하지 못하는 것은 아닙니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3-8">¶</a></p>
+<span id="name-authentication-requirements-"></span><div id="acr-challenge">
+<figure id="figure-2">
+<div id="section-3-9.1">
+<div><pre>HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Bearer error="insufficient_user_authentication",
+  error_description="A different authentication level is required",
+  acr_values="myACR"
+</pre></div>
+</div>
+<figcaption><a href="#figure-2">그림 2</a>:
+<a href="#name-authentication-requirements-"><code>acr_values</code>를 제시하는 인증 요건 챌린지</a>
+</figcaption></figure>
+</div>
+<p id="section-3-10"><a href="#age-challenge">그림 3</a>의 예시는 제시한 access token에 연결된 마지막 능동 인증 이벤트가 너무 오래되어 더 최근에 이루어진 인증이 필요하다고 client에 알리는 챌린지를 보여 줍니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3-10">¶</a></p>
+<span id="name-authentication-requirements-c"></span><div id="age-challenge">
+<figure id="figure-3">
+<div id="section-3-11.1">
+<div><pre>HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Bearer error="insufficient_user_authentication",
+  error_description="More recent authentication is required",
+  max_age="5"
+</pre></div>
+</div>
+<figcaption><a href="#figure-3">그림 3</a>:
+<a href="#name-authentication-requirements-c"><code>max_age</code>를 제시하는 인증 요건 챌린지</a>
+</figcaption></figure>
+</div>
+<p id="section-3-12">resource server가 인증 시점과 인증 수준에 관한 요건을 모두 제시해야 한다면, 하나의 챌린지에 auth-param인 <code>max_age</code>와 <code>acr_values</code>를 모두 포함할 수 있습니다(<span>MAY</span>).
+요청한 리소스에 필요한 scope 역시 요청에 빠져 있다고 resource server가 판단한다면, 선택적으로(<span>MAY</span>) <code>scope</code> 속성에 protected resource에 접근하는 데 필요한 값을 담아 포함할 수 있습니다. 이는 <span><a href="https://rfc-editor.org/rfc/rfc6750#section-3.1">3.1절</a>([<a href="#RFC6750">RFC6750</a>]</span>)에 설명되어 있습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-3-12">¶</a></p>
+</section>
+</div>
+<div id="authorization-request">
+<section id="section-4">
+<h2 id="name-authorization-request">
+<a href="#section-4">4. </a><a href="#name-authorization-request">인가 요청</a>
+</h2>
+<p id="section-4-1">client가 resource server로부터 <code>insufficient_user_authentication</code> 오류 코드가 담긴 챌린지를 받으면, 다음과 같이 처리하는 것이 권장됩니다(<span>SHOULD</span>). <code>WWW-Authenticate</code> 헤더를 파싱해 <code>acr_values</code>와 <code>max_age</code>를 찾고, 이들이 있으면 인가 요청을 구성할 때 사용합니다. 그런 다음 해당 요건을 충족하는 새 access token을 얻기 위해 이 요청을 user agent를 통해 authorization server의 authorization endpoint에 전달합니다.
+인가 요청 매개변수 <code>acr_values</code>와 <code>max_age</code>는 모두 선택 사항(<span>OPTIONAL</span>)이며, <span>[<a href="#OIDC">OIDC</a>]</span>의 3.1.2.1절에 정의되어 있습니다. 이 문서는 이러한 매개변수를 처리하는 authorization server의 동작을 변경하지 않습니다. 해당 동작은 <span>[<a href="#OIDC">OIDC</a>]</span>의 정의를 그대로 따릅니다. 따라서 OpenID Connect를 구현한 authorization server라면 별도 수정 없이 또는 소폭의 수정만으로 여기에 설명한 흐름에 참여할 수 있습니다. 자세한 내용은 <a href="#AuthzResp">5절</a>을 참조하십시오.<a aria-label="문단 링크" class="st-permalink" href="#section-4-1">¶</a></p>
+<p id="section-4-2">아래의 인가 요청 URI 예시는 <a href="#acr-challenge">그림 2</a>의 챌린지를 받은 뒤 사용할 수 있습니다. 이 URI는 client가 <code>myACR</code>로 식별되는 인증 컨텍스트 클래스 참조에 따라 인증이 이루어지기를 원한다는 뜻을 authorization server에 전달합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-4-2">¶</a></p>
+<span id="name-authorization-request-indic"></span><figure id="figure-4">
+<div id="section-4-3.1">
+<div><pre><code>https://as.example.net/authorize?client_id=s6BhdRkqt3
+&amp;response_type=code&amp;scope=purchase&amp;acr_values=myACR</code>
+</pre></div>
+</div>
+<figcaption><a href="#figure-4">그림 4</a>:
+<a href="#name-authorization-request-indic"><code>acr_values</code>를 지정하는 인가 요청</a>
+</figcaption></figure>
+<p id="section-4-4"><a href="#age-challenge">그림 3</a>의 챌린지 이후 client는 user agent를 아래 예시의 인가 요청 URI로 보낼 수 있습니다. 이 예시에서 <code>max_age</code> 매개변수는 사용자 인증 이벤트가 발생한 지 5초 이내여야 한다고 authorization server에 알립니다.<a aria-label="문단 링크" class="st-permalink" href="#section-4-4">¶</a></p>
+<span id="name-authorization-request-indica"></span><figure id="figure-5">
+<div id="section-4-5.1">
+<div><pre><code>https://as.example.net/authorize?client_id=s6BhdRkqt3
+&amp;response_type=code&amp;scope=purchase&amp;max_age=5</code>
+</pre></div>
+</div>
+<figcaption><a href="#figure-5">그림 5</a>:
+<a href="#name-authorization-request-indica"><code>max_age</code>를 지정하는 인가 요청</a>
+</figcaption></figure>
+</section>
+</div>
+<div id="AuthzResp">
+<section id="section-5">
+<h2 id="name-authorization-response">
+<a href="#section-5">5. </a><a href="#name-authorization-response">인가 응답</a>
+</h2>
+<p id="section-5-1"><span>[<a href="#OIDC">OIDC</a>]</span>의 5.5.1.1절에 따르면, <code>acr_values</code> 매개변수가 포함된 요청을 받은 authorization server는 다음과 같이 처리할 수 있습니다(<span>MAY</span>). 요청된 인증 컨텍스트 클래스 참조를 충족하는 방식으로 사용자 인증을 시도하고, 그 결과로 발급되는 ID Token(ID 토큰)의 <code>acr</code> 클레임에 해당 값을 포함합니다. 같은 절에서는 요청된 인증 수준을 충족할 수 없는 경우 authorization server가 다음과 같이 처리하도록 권장합니다(<span>SHOULD</span>). 현재 세션이 있다면 그 인증 수준을 반영하는 값을 <code>acr</code> 클레임에 포함합니다. 또한 3.1.2.1절(<span>[<a href="#OIDC">OIDC</a>]</span>)에 따르면, 요청에 <code>max_age</code> 매개변수가 포함된 경우 authorization server는 반드시(<span>MUST</span>) 발급하는 ID Token에 <code>auth_time</code> 클레임을 포함해야 합니다.
+이 명세를 준수하는 authorization server는 <code>acr_values</code>와 <code>max_age</code> 매개변수가 있으면 <code>acr</code>와 <code>auth_time</code>를 access token에 포함합니다(자세한 내용은 <a href="#authn-info-in-at">6절</a> 참조).
+<span>[<a href="#OIDC">OIDC</a>]</span>에서는 ID Token에 <code>acr</code>를 포함해 달라는 요청이 <code>acr_values</code>를 통해 들어오면 이를 어떻게 처리할지 authorization server가 정할 수 있습니다. 반면 이 명세의 access token에 대해서는 authorization server가 요청된 acr 값을 요청을 성공적으로 이행하기 위한 필수 조건으로 보도록 권장합니다(<span>SHOULD</span>). 즉, 인증 작업이 요청된 값의 요건을 충족했다면 요청된 <code>acr</code> 값을 access token에 포함합니다. 그렇지 않으면 인가 요청은 실패하고 <code>unmet_authentication_requirements</code> 오류를 반환합니다. 이 오류는 <span>[<a href="#OIDCUAR">OIDCUAR</a>]</span>에 정의되어 있습니다. 이렇게 하면 resource server가 이미 요건 미충족으로 판단한 토큰을 authorization server가 계속 반환하여 client가 반복 처리에 빠지는 일을 방지하는 데 도움이 됩니다.<a aria-label="문단 링크" class="st-permalink" href="#section-5-1">¶</a></p>
+</section>
+</div>
+<div id="authn-info-in-at">
+<section id="section-6">
+<h2 id="name-authentication-information-">
+<a href="#section-6">6. </a><a href="#name-authentication-information-">access token으로 전달하는 인증 정보</a>
+</h2>
+<p id="section-6-1">access token이 protected resource의 요건을 충족하는지 판단하려면, resource server는 해당 access token을 얻을 때 이루어진 인증 이벤트의 정보를 확인할 수 있어야 합니다. 이 명세는 흔히 쓰이는 다음 두 가지 access token 검증 방식에서 이 정보를 전달하는 방법을 안내합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-6-1">¶</a></p>
+<ul>
+<li id="section-6-2.1"><span>[<a href="#RFC9068">RFC9068</a>]</span>에 설명된 방식: access token을 JWT 형식으로 인코딩하고, 정해진 검증 규칙에 따라 검증합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-6-2.1">¶</a>
+</li>
+<li id="section-6-2.2"> <span>[<a href="#RFC7662">RFC7662</a>]</span>에 설명된 방식: 토큰을 introspection endpoint로 보내 검증하고 디코딩합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-6-2.2">¶</a>
+</li>
+</ul>
+<p id="section-6-3">authorization server와 resource server는 다른 인코딩 및 검증 방식을 선택할 수 있습니다(<span>MAY</span>). 다만 그러한 방식은 이 문서의 범위를 벗어납니다.<a aria-label="문단 링크" class="st-permalink" href="#section-6-3">¶</a></p>
+<div id="jwt-access-tokens">
+<section id="section-6.1">
+<h3 id="name-jwt-access-tokens">
+<a href="#section-6.1">6.1. </a><a href="#name-jwt-access-tokens">JWT access token</a>
+</h3>
+<p id="section-6.1-1">access token을 JSON Web Token(JWT) <span>[<a href="#RFC7519">RFC7519</a>]</span>으로 표현할 때는 <code>auth_time</code>와 <code>acr</code> 클레임(<span><a href="https://rfc-editor.org/rfc/rfc9068#section-2.2.1">2.2.1절</a>([<a href="#RFC9068">RFC9068</a>]</span>)에 따름)을 사용해, access token을 얻는 과정에서 인증 서버가 수행한 사용자 인증 이벤트의 시점과 컨텍스트를 전달합니다. 이 두 매개변수의 값은 사용자 인증 시점에 정해지며 access token을 갱신하더라도 바뀌지 않는다는 점에 유의하십시오. 자세한 내용은 앞서 언급한 <span><a href="https://rfc-editor.org/rfc/rfc9068#section-2.2.1">2.2.1절</a>([<a href="#RFC9068">RFC9068</a>]</span>)을 참조하십시오. 아래는 이러한 JWT access token을 디코딩한 내용을 보여 주는 개념적인 예시입니다.<a aria-label="문단 링크" class="st-permalink" href="#section-6.1-1">¶</a></p>
+<span id="name-decoded-jwt-access-token"></span><figure id="figure-6">
+<div id="section-6.1-2.1">
+<div><pre>Header:
+
+{"typ":"at+JWT","alg":"ES256","kid":"LTacESbw"}
+
+Claims:
+
+{
+ "iss": "https://as.example.net",
+ "sub": "someone@example.net",
+ "aud": "https://rs.example.com",
+ "exp": 1646343000,
+ "iat": 1646340200,
+ "jti" : "e1j3V_bKic8-LAEB_lccD0G",
+ "client_id": "s6BhdRkqt3",
+ "scope": "purchase",
+ "auth_time": 1646340198,
+ "acr": "myACR"
+}
+</pre></div>
+</div>
+<figcaption><a href="#figure-6">그림 6</a>:
+<a href="#name-decoded-jwt-access-token">디코딩한 JWT access token</a>
+</figcaption></figure>
+</section>
+</div>
+<div id="introspect">
+<section id="section-6.2">
+<h3 id="name-oauth-20-token-introspectio">
+<a href="#section-6.2">6.2. </a><a href="#name-oauth-20-token-introspectio">OAuth 2.0 token introspection</a>
+</h3>
+<p id="section-6.2-1">"<a href="#RFC7662">OAuth 2.0 Token Introspection</a>" <span>[<a href="#RFC7662">RFC7662</a>]</span>는 protected resource가 authorization server에 access token이 활성 상태인지 질의하고 토큰에 관한 메타정보를 확인하는 방법을 정의합니다.
+access token을 얻는 과정에서 인증 서버가 수행한 사용자 인증 이벤트의 정보를 전달하기 위해, introspection 응답의 최상위 멤버 두 개를 다음과 같이 정의합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-6.2-1">¶</a></p>
+<span></span><dl id="section-6.2-2">
+<dt id="section-6.2-2.1">
+<code>acr</code>:</dt>
+<dd id="section-6.2-2.2">수행된 사용자 인증 이벤트가 충족한 인증 컨텍스트 클래스를 식별하는 인증 컨텍스트 클래스 참조 값을 지정하는 문자열입니다.<a aria-label="문단 링크" class="st-permalink" href="#section-6.2-2.2">¶</a>
+</dd>
+<dd></dd>
+<dt id="section-6.2-2.3">
+<code>auth_time</code>:</dt>
+<dd id="section-6.2-2.4">사용자 인증이 일어난 시점입니다. 1970-01-01T00:00:00Z UTC부터 인증 이벤트가 발생한 시점까지의 경과 시간을 초 단위로 나타내는 JSON 숫자 값입니다.<a aria-label="문단 링크" class="st-permalink" href="#section-6.2-2.4">¶</a>
+</dd>
+<dd></dd>
+</dl>
+<p id="section-6.2-3">다음 예시는 access token을 얻을 때 이루어진 사용자 인증 이벤트의 정보가 포함된 introspection 응답을 보여 줍니다.<a aria-label="문단 링크" class="st-permalink" href="#section-6.2-3">¶</a></p>
+<span id="name-introspection-response"></span><figure id="figure-7">
+<div id="section-6.2-4.1">
+<div><pre>HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "active": true,
+  "client_id": "s6BhdRkqt3",
+  "scope": "purchase",
+  "sub": "someone@example.net",
+  "aud": "https://rs.example.com",
+  "iss": "https://as.example.net",
+  "exp": 1639528912,
+  "iat": 1618354090,
+  "auth_time": 1646340198,
+  "acr": "myACR"
+}
+</pre></div>
+</div>
+<figcaption><a href="#figure-7">그림 7</a>:
+<a href="#name-introspection-response">Introspection 응답</a>
+</figcaption></figure>
+</section>
+</div>
+</section>
+</div>
+<div id="ASMetadata">
+<section id="section-7">
+<h2 id="name-authorization-server-metada">
+<a href="#section-7">7. </a><a href="#name-authorization-server-metada">authorization server metadata</a>
+</h2>
+<p id="section-7-1">authorization server는 <span>[<a href="#RFC8414">RFC8414</a>]</span>에 정의된 메타데이터 문서에 <code>acr_values_supported</code> 값을 포함하여 이 명세를 지원한다고 알릴 수 있습니다. 이 값은 <span>[<a href="#OIDCDISC">OIDCDISC</a>]</span>의 3절에 정의되어 있습니다. authorization server의 메타데이터 문서에 <code>acr_values_supported</code>가 있으면, 해당 authorization server가 들어오는 인가 요청의 <code>acr_values</code>와 <code>max_age</code> 매개변수를 인식하고 그에 따름을 나타냅니다.<a aria-label="문단 링크" class="st-permalink" href="#section-7-1">¶</a></p>
+</section>
+</div>
+<div id="Deployment">
+<section id="section-8">
+<h2 id="name-deployment-considerations">
+<a href="#section-8">8. </a><a href="#name-deployment-considerations">배포 고려 사항</a>
+</h2>
+<p id="section-8-1">이 명세는 resource server가 client에 요건을 쉽게 전달하도록 하여, 사용자가 원활하게 단계 상향 인증을 진행할 수 있게 합니다. 다만 각 배포에서 어떤 사용자 경험을 제공할 수 있는지는 resource server와 authorization server의 각 조합이 정한 정책에 달려 있다는 점이 중요합니다. 이러한 정책에 제약을 두는 것은 이 명세의 범위를 벗어납니다. 따라서 resource server와 authorization server가 사용자가 충족할 수 없는 요건이나 바람직하지 않은 사용자 경험으로 이어지는 요건을 부과하는 것도 충분히 가능합니다.
+여기서 설명한 인증 요건 전달 방식에 따라 authorization server가 제시하는 인증 요청은 여러 기기를 사용하거나 특정 보안 요건을 충족하는 기기에 접근하는 등 사용자에게 구체적인 조치를 요구할 수 있습니다. 이러한 추가 요건은 요건 자체의 식별자를 나타내는 것보다 특정 요건을 어떻게 충족할지에 관한 것이므로 이 명세의 범위를 벗어납니다.<a aria-label="문단 링크" class="st-permalink" href="#section-8-1">¶</a></p>
+</section>
+</div>
+<div id="Security">
+<section id="section-9">
+<h2 id="name-security-considerations">
+<a href="#section-9">9. </a><a href="#name-security-considerations">보안 고려 사항</a>
+</h2>
+<p id="section-9-1">이 명세는 기존에 정의된 OAuth 메커니즘을 확장합니다. 다음 각 메커니즘의 보안 고려 사항도 적용됩니다.<a aria-label="문단 링크" class="st-permalink" href="#section-9-1">¶</a></p>
+<ul>
+<li id="section-9-2.1">OAuth 2.0 <span>[<a href="#RFC6749">RFC6749</a>]</span>,<a aria-label="문단 링크" class="st-permalink" href="#section-9-2.1">¶</a>
+</li>
+<li id="section-9-2.2">JWT access token <span>[<a href="#RFC9068">RFC9068</a>]</span>,<a aria-label="문단 링크" class="st-permalink" href="#section-9-2.2">¶</a>
+</li>
+<li id="section-9-2.3">Bearer <code>WWW-Authenticate</code> <span>[<a href="#RFC6750">RFC6750</a>]</span>,<a aria-label="문단 링크" class="st-permalink" href="#section-9-2.3">¶</a>
+</li>
+<li id="section-9-2.4">token introspection <span>[<a href="#RFC7662">RFC7662</a>]</span>,<a aria-label="문단 링크" class="st-permalink" href="#section-9-2.4">¶</a>
+</li>
+<li id="section-9-2.5">authorization server metadata <span>[<a href="#RFC8414">RFC8414</a>]</span>.<a aria-label="문단 링크" class="st-permalink" href="#section-9-2.5">¶</a>
+</li>
+</ul>
+<p id="section-9-3">이 문서를 근거로 OAuth를 인증 프로토콜로 취급해서는 안 됩니다(<span>MUST NOT</span>). resource server는 인증이 어떻게 이루어졌는지에 따라 접근을 허용할지 결정할 수 있으므로, 사용자가 access token을 얻기 위해 authorization server에서 어떤 방식으로 인증했는지는 이 명세에서 중요한 정보입니다. 그렇지만 이 명세는 인증이 이루어지는 방식을 정의하지 않고, 세부 사항은 별도의 인증 계층에 맡깁니다. 다른 OAuth 계열 명세와 마찬가지로 이 문서는 세션이 존재한다고 가정할 뿐, 세션을 어떻게 설정하거나 유지하는지, 해당 계층을 구현하는 데 어떤 프로토콜(예: OpenID Connect)을 사용하는지 등의 세부 사항은 다루지 않습니다.
+resource server가 채택한 정책에 따라 <code>acr_values</code> 매개변수(<a href="#Challenge">3절</a>에서 소개)는 인증된 사용자, 리소스 자체, authorization server에 관한 정보나 공격자가 표적을 파악하는 데 이용할 만한 그 밖의 상황별 데이터를 의도치 않게 노출할 수 있습니다.
+예를 들어 resource server가 일부 사용자에게만 높은 보증 수준에 해당하는 acr 값을 요구하면, 표적 피싱 공격의 대상이 될 만한 높은 권한의 사용자가 누구인지 드러날 수 있습니다.
+구현자는 챌린지에서 어떤 정보를 어떤 상황에 공개할지 신중하게 결정하는 것이 좋습니다.
+수신한 access token을 검사하여 챌린지를 반환할지 판단하는 로직은 기존 토큰 검증 로직의 전이나 후에 실행할 수 있습니다. 기존 토큰 검증에 JWT 검증, introspection 또는 그 밖의 어떤 방법을 사용하더라도 마찬가지입니다. resource server는 client가 유효한 토큰을 제시했는지 확인하지 않고도 챌린지를 반환할 수 있습니다(<span>MAY</span>). 하지만 이렇게 하면 이 resource server용 토큰을 얻을 수 있음을 입증하지 않은 주체에게 인가 토큰이 갖추어야 할 속성이 노출됩니다.<a aria-label="문단 링크" class="st-permalink" href="#section-9-3">¶</a></p>
+<p id="section-9-4">이 명세는 resource server가 사용자 상호작용을 유발할 수 있는 메커니즘을 제공하므로, authorization server와 client는 악의적인 resource server가 이 기능을 악용할 수 있다는 점을 고려해야 합니다.<a aria-label="문단 링크" class="st-permalink" href="#section-9-4">¶</a></p>
+</section>
+</div>
+<div id="IANA">
+<section id="section-10">
+<h2 id="name-iana-considerations">
+<a href="#section-10">10. </a><a href="#name-iana-considerations">IANA 고려 사항</a>
+</h2>
+<div id="oauth-extensions-error-registration">
+<section id="section-10.1">
+<h3 id="name-oauth-extensions-error-regi">
+<a href="#section-10.1">10.1. </a><a href="#name-oauth-extensions-error-regi">OAuth 확장 오류 등록</a>
+</h3>
+<p id="section-10.1-1">이 명세는 “OAuth Extensions Error Registry” <span>[<a href="#IANA.OAuth.Params">IANA.OAuth.Params</a>]</span>에 다음 오류 값을 등록합니다. 이 레지스트리는 <span>[<a href="#RFC6749">RFC6749</a>]</span>에서 정했습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-10.1-1">¶</a></p>
+<span></span><dl id="section-10.1-2">
+<dt id="section-10.1-2.1">이름:</dt>
+<dd id="section-10.1-2.2">
+<code>insufficient_user_authentication</code><a aria-label="문단 링크" class="st-permalink" href="#section-10.1-2.2">¶</a>
+</dd>
+<dd></dd>
+<dt id="section-10.1-2.3">사용 위치:</dt>
+<dd id="section-10.1-2.4">리소스 접근 오류 응답<a aria-label="문단 링크" class="st-permalink" href="#section-10.1-2.4">¶</a>
+</dd>
+<dd></dd>
+<dt id="section-10.1-2.5">프로토콜 확장:</dt>
+<dd id="section-10.1-2.6">OAuth 2.0 단계 상향 인증 챌린지 프로토콜<a aria-label="문단 링크" class="st-permalink" href="#section-10.1-2.6">¶</a>
+</dd>
+<dd></dd>
+<dt id="section-10.1-2.7">변경 관리 주체:</dt>
+<dd id="section-10.1-2.8">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-10.1-2.8">¶</a>
+</dd>
+<dd></dd>
+<dt id="section-10.1-2.9">명세 문서:</dt>
+<dd id="section-10.1-2.10">
+RFC 9470의 <a href="#Challenge">3절</a><a aria-label="문단 링크" class="st-permalink" href="#section-10.1-2.10">¶</a>
+</dd>
+<dd></dd>
+</dl>
+</section>
+</div>
+<div id="oauth-token-introspection-response-registration">
+<section id="section-10.2">
+<h3 id="name-oauth-token-introspection-r">
+<a href="#section-10.2">10.2. </a><a href="#name-oauth-token-introspection-r">OAuth 토큰 introspection 응답 등록</a>
+</h3>
+<p id="section-10.2-1">이 명세는 “OAuth Token Introspection Response” 레지스트리 <span>[<a href="#IANA.OAuth.Params">IANA.OAuth.Params</a>]</span>에 다음 값을 등록합니다. 이 레지스트리는 <span>[<a href="#RFC7662">RFC7662</a>]</span>에서 정했습니다.<a aria-label="문단 링크" class="st-permalink" href="#section-10.2-1">¶</a></p>
+<p id="section-10.2-2">인증 컨텍스트 클래스 참조:<a aria-label="문단 링크" class="st-permalink" href="#section-10.2-2">¶</a></p>
+<span></span><dl id="section-10.2-3">
+<dt id="section-10.2-3.1">이름:</dt>
+<dd id="section-10.2-3.2">
+<code>acr</code><a aria-label="문단 링크" class="st-permalink" href="#section-10.2-3.2">¶</a>
+</dd>
+<dd></dd>
+<dt id="section-10.2-3.3">설명:</dt>
+<dd id="section-10.2-3.4">인증 컨텍스트 클래스 참조<a aria-label="문단 링크" class="st-permalink" href="#section-10.2-3.4">¶</a>
+</dd>
+<dd></dd>
+<dt id="section-10.2-3.5">변경 관리 주체:</dt>
+<dd id="section-10.2-3.6">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-10.2-3.6">¶</a>
+</dd>
+<dd></dd>
+<dt id="section-10.2-3.7">명세 문서:</dt>
+<dd id="section-10.2-3.8">
+RFC 9470의 <a href="#introspect">6.2절</a><a aria-label="문단 링크" class="st-permalink" href="#section-10.2-3.8">¶</a>
+</dd>
+<dd></dd>
+</dl>
+<p id="section-10.2-4">인증 시점:<a aria-label="문단 링크" class="st-permalink" href="#section-10.2-4">¶</a></p>
+<span></span><dl id="section-10.2-5">
+<dt id="section-10.2-5.1">이름:</dt>
+<dd id="section-10.2-5.2">
+<code>auth_time</code><a aria-label="문단 링크" class="st-permalink" href="#section-10.2-5.2">¶</a>
+</dd>
+<dd></dd>
+<dt id="section-10.2-5.3">설명:</dt>
+<dd id="section-10.2-5.4">사용자 인증이 이루어진 시점<a aria-label="문단 링크" class="st-permalink" href="#section-10.2-5.4">¶</a>
+</dd>
+<dd></dd>
+<dt id="section-10.2-5.5">변경 관리 주체:</dt>
+<dd id="section-10.2-5.6">IETF<a aria-label="문단 링크" class="st-permalink" href="#section-10.2-5.6">¶</a>
+</dd>
+<dd></dd>
+<dt id="section-10.2-5.7">명세 문서:</dt>
+<dd id="section-10.2-5.8">
+RFC 9470의 <a href="#introspect">6.2절</a><a aria-label="문단 링크" class="st-permalink" href="#section-10.2-5.8">¶</a>
+</dd>
+<dd></dd>
+</dl>
+</section>
+</div>
+</section>
+</div>
+<section id="section-11">
+<h2 id="name-references">
+<a href="#section-11">11. </a><a href="#name-references">참고 문헌</a>
+</h2>
+<section id="section-11.1">
+<h3 id="name-normative-references">
+<a href="#section-11.1">11.1. </a><a href="#name-normative-references">규범적 참고 문헌</a>
+</h3>
+<dl>
+<dt id="RFC2119">[RFC2119]</dt>
+<dd>
+<span>Bradner, S.</span>, <span>"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span>BCP 14</span>, <span>RFC 2119</span>, <span>DOI 10.17487/RFC2119</span>, <time>1997년 3월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc2119">https://www.rfc-editor.org/info/rfc2119</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC6749">[RFC6749]</dt>
+<dd>
+<span>Hardt, D., Ed.</span>, <span>"The OAuth 2.0 Authorization Framework"</span>, <span>RFC 6749</span>, <span>DOI 10.17487/RFC6749</span>, <time>2012년 10월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc6749">https://www.rfc-editor.org/info/rfc6749</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC6750">[RFC6750]</dt>
+<dd>
+<span>Jones, M.</span> 및 <span>D. Hardt</span>, <span>"The OAuth 2.0 Authorization Framework: Bearer Token Usage"</span>, <span>RFC 6750</span>, <span>DOI 10.17487/RFC6750</span>, <time>2012년 10월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc6750">https://www.rfc-editor.org/info/rfc6750</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC8174">[RFC8174]</dt>
+<dd>
+<span>Leiba, B.</span>, <span>"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span>BCP 14</span>, <span>RFC 8174</span>, <span>DOI 10.17487/RFC8174</span>, <time>2017년 5월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8174">https://www.rfc-editor.org/info/rfc8174</a>&gt;</span>. </dd>
+<dd></dd>
+</dl>
+</section>
+<section id="section-11.2">
+<h3 id="name-informative-references">
+<a href="#section-11.2">11.2. </a><a href="#name-informative-references">참고용 문헌</a>
+</h3>
+<dl>
+<dt id="IANA.OAuth.Params">[IANA.OAuth.Params]</dt>
+<dd>
+<span>IANA</span>, <span>"OAuth Parameters"</span>, <span>&lt;<a href="https://www.iana.org/assignments/oauth-parameters">https://www.iana.org/assignments/oauth-parameters</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="OIDC">[OIDC]</dt>
+<dd>
+<span>Sakimura, N.</span>, <span>Bradley, J.</span>, <span>Jones, M.</span>, <span>de Medeiros, B.</span> 및 <span>C. Mortimore</span>, <span>"OpenID Connect Core 1.0 incorporating errata set 1"</span>, <time>2014년 11월 8일</time>, <span>&lt;<a href="https://openid.net/specs/openid-connect-core-1_0.html">https://openid.net/specs/openid-connect-core-1_0.html</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="OIDCDISC">[OIDCDISC]</dt>
+<dd>
+<span>Sakimura, N.</span>, <span>Bradley, J.</span>, <span>Jones, M.</span> 및 <span>E. Jay</span>, <span>"OpenID Connect Discovery 1.0 incorporating errata set 1"</span>, <time>2014년 11월 8일</time>, <span>&lt;<a href="https://openid.net/specs/openid-connect-discovery-1_0.html">https://openid.net/specs/openid-connect-discovery-1_0.html</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="OIDCUAR">[OIDCUAR]</dt>
+<dd>
+<span>Lodderstedt, T.</span>, <span>"OpenID Connect Core Error Code unmet_authentication_requirements"</span>, <time>2019년 5월 8일</time>, <span>&lt;<a href="https://openid.net/specs/openid-connect-unmet-authentication-requirements-1_0.html">https://openid.net/specs/openid-connect-unmet-authentication-requirements-1_0.html</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC7519">[RFC7519]</dt>
+<dd>
+<span>Jones, M.</span>, <span>Bradley, J.</span> 및 <span>N. Sakimura</span>, <span>"JSON Web Token (JWT)"</span>, <span>RFC 7519</span>, <span>DOI 10.17487/RFC7519</span>, <time>2015년 5월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7519">https://www.rfc-editor.org/info/rfc7519</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC7662">[RFC7662]</dt>
+<dd>
+<span>Richer, J., Ed.</span>, <span>"OAuth 2.0 Token Introspection"</span>, <span>RFC 7662</span>, <span>DOI 10.17487/RFC7662</span>, <time>2015년 10월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7662">https://www.rfc-editor.org/info/rfc7662</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC8414">[RFC8414]</dt>
+<dd>
+<span>Jones, M.</span>, <span>Sakimura, N.</span> 및 <span>J. Bradley</span>, <span>"OAuth 2.0 Authorization Server Metadata"</span>, <span>RFC 8414</span>, <span>DOI 10.17487/RFC8414</span>, <time>2018년 6월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8414">https://www.rfc-editor.org/info/rfc8414</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC9068">[RFC9068]</dt>
+<dd>
+<span>Bertocci, V.</span>, <span>"JSON Web Token (JWT) Profile for OAuth 2.0 Access Tokens"</span>, <span>RFC 9068</span>, <span>DOI 10.17487/RFC9068</span>, <time>2021년 10월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9068">https://www.rfc-editor.org/info/rfc9068</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC9110">[RFC9110]</dt>
+<dd>
+<span>Fielding, R., Ed.</span>, <span>Nottingham, M., Ed.</span> 및 <span>J. Reschke, Ed.</span>, <span>"HTTP Semantics"</span>, <span>STD 97</span>, <span>RFC 9110</span>, <span>DOI 10.17487/RFC9110</span>, <time>2022년 6월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9110">https://www.rfc-editor.org/info/rfc9110</a>&gt;</span>. </dd>
+<dd></dd>
+<dt id="RFC9449">[RFC9449]</dt>
+<dd>
+<span>Fett, D.</span>, <span>Campbell, B.</span>, <span>Bradley, J.</span>, <span>Lodderstedt, T.</span>, <span>Jones, M.</span> 및 <span>D. Waite</span>, <span>"OAuth 2.0 Demonstrating Proof of Possession (DPoP)"</span>, <span>RFC 9449</span>, <span>DOI 10.17487/RFC9449</span>, <time>2023년 9월</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9449">https://www.rfc-editor.org/info/rfc9449</a>&gt;</span>. </dd>
+<dd></dd>
+</dl>
+</section>
+</section>
+<div id="Acknowledgements">
+<section id="appendix-A">
+<h2 id="name-acknowledgements">
+<a href="#name-acknowledgements">감사의 말</a>
+</h2>
+<p id="appendix-A-1">아카데미와 집에서 지켜보는 시청자 여러분, 샴푸 제조사 등에게 감사의 말을 전하고 싶었습니다.<a aria-label="문단 링크" class="st-permalink" href="#appendix-A-1">¶</a></p>
+<p id="appendix-A-2">이 명세는 OAuth 워킹 그룹에서 <span>Rifaat Shekh-Yusef</span>와 <span>Hannes Tschofenig</span>가 의장을 맡고, <span>Paul Wouters</span>와 <span>Roman Danyliw</span>가 보안 분야 디렉터를 맡은 가운데 개발되었습니다. 또한 다음 분들이 아이디어, 의견, 교정 사항, 문구를 제안하여 이 명세가 모습을 갖추는 데 기여했습니다. <span>Caleb Baker</span>, <span>Ivan Kanakarakis</span>, <span>Pieter Kasselman</span>, <span>Aaron Parecki</span>, <span>Denis Pinkas</span>, <span>Dima Postnikov</span>, <span>Filip Skokan</span>.<a aria-label="문단 링크" class="st-permalink" href="#appendix-A-2">¶</a></p>
+<p id="appendix-A-3">이 문서의 첫 초안이 나오게 된 배경과 개념을 두고 이루어진 초기 논의 중 일부는 2021년 OAuth Security Workshop에서 진행되었습니다. 저자들은 협업과 커뮤니티의 의견 개진을 북돋는 행사를 마련한 워크숍 주최자(<span>Guido Schmitz</span>, <span>Steinar Noem</span>, <span>Daniel Fett</span>)에게 감사드립니다.<a aria-label="문단 링크" class="st-permalink" href="#appendix-A-3">¶</a></p>
+</section>
+</div>
+<div id="authors-addresses">
+<section id="appendix-B">
+<h2 id="name-authors-addresses">
+<a href="#name-authors-addresses">저자 연락처</a>
+</h2>
+<address>
+<div dir="auto"><span>Vittorio Bertocci</span></div>
+<div dir="auto"><span>Auth0/Okta</span></div>
+<div>
+<span>이메일:</span>
+<a href="mailto:vittorio@auth0.com">vittorio@auth0.com</a>
+</div>
+</address>
+<address>
+<div dir="auto"><span>Brian Campbell</span></div>
+<div dir="auto"><span>Ping Identity</span></div>
+<div>
+<span>이메일:</span>
+<a href="mailto:bcampbell@pingidentity.com">bcampbell@pingidentity.com</a>
+</div>
+</address>
+</section>
+</div>
+</div>
+</div><details class="st-source-notes"><summary>원문 페이지 표기</summary><table>
+<thead><tr>
+<td>RFC 9470</td>
+<td>OAuth 인증 챌린지</td>
+<td>2023년 9월</td>
+</tr></thead>
+<tfoot><tr>
+<td>Bertocci &amp; Campbell</td>
+<td>표준화 트랙</td>
+<td>[페이지]</td>
+</tr></tfoot>
+</table><div id="toc">
+<section id="section-toc.1">
+<a href="#">▲</a><h2 id="name-table-of-contents"><a href="#name-table-of-contents">목차</a></h2>
+<nav><ul>
+<li id="section-toc.1-1.1">
+<p id="section-toc.1-1.1.1"><a href="#section-1">1</a>. <a href="#name-introduction">서론</a></p>
+<ul>
+<li id="section-toc.1-1.1.2.1">
+<p id="section-toc.1-1.1.2.1.1"><a href="#section-1.1">1.1</a>. <a href="#name-conventions-and-terminology">관례와 용어</a></p>
+</li>
+</ul>
+</li>
+<li id="section-toc.1-1.2">
+<p id="section-toc.1-1.2.1"><a href="#section-2">2</a>. <a href="#name-protocol-overview">프로토콜 개요</a></p>
+</li>
+<li id="section-toc.1-1.3">
+<p id="section-toc.1-1.3.1"><a href="#section-3">3</a>. <a href="#name-authentication-requirements">인증 요건 챌린지</a></p>
+</li>
+<li id="section-toc.1-1.4">
+<p id="section-toc.1-1.4.1"><a href="#section-4">4</a>. <a href="#name-authorization-request">인가 요청</a></p>
+</li>
+<li id="section-toc.1-1.5">
+<p id="section-toc.1-1.5.1"><a href="#section-5">5</a>. <a href="#name-authorization-response">인가 응답</a></p>
+</li>
+<li id="section-toc.1-1.6">
+<p id="section-toc.1-1.6.1"><a href="#section-6">6</a>. <a href="#name-authentication-information-">access token으로 전달하는 인증 정보</a></p>
+<ul>
+<li id="section-toc.1-1.6.2.1">
+<p id="section-toc.1-1.6.2.1.1"><a href="#section-6.1">6.1</a>. <a href="#name-jwt-access-tokens">JWT access token</a></p>
+</li>
+<li id="section-toc.1-1.6.2.2">
+<p id="section-toc.1-1.6.2.2.1"><a href="#section-6.2">6.2</a>. <a href="#name-oauth-20-token-introspectio">OAuth 2.0 token introspection</a>(토큰 인트로스펙션)</p>
+</li>
+</ul>
+</li>
+<li id="section-toc.1-1.7">
+<p id="section-toc.1-1.7.1"><a href="#section-7">7</a>. <a href="#name-authorization-server-metada">authorization server metadata</a></p>
+</li>
+<li id="section-toc.1-1.8">
+<p id="section-toc.1-1.8.1"><a href="#section-8">8</a>. <a href="#name-deployment-considerations">배포 고려 사항</a></p>
+</li>
+<li id="section-toc.1-1.9">
+<p id="section-toc.1-1.9.1"><a href="#section-9">9</a>. <a href="#name-security-considerations">보안 고려 사항</a></p>
+</li>
+<li id="section-toc.1-1.10">
+<p id="section-toc.1-1.10.1"><a href="#section-10">10</a>. <a href="#name-iana-considerations">IANA 고려 사항</a></p>
+<ul>
+<li id="section-toc.1-1.10.2.1">
+<p id="section-toc.1-1.10.2.1.1"><a href="#section-10.1">10.1</a>. <a href="#name-oauth-extensions-error-regi">OAuth 확장 오류 등록</a></p>
+</li>
+<li id="section-toc.1-1.10.2.2">
+<p id="section-toc.1-1.10.2.2.1"><a href="#section-10.2">10.2</a>. <a href="#name-oauth-token-introspection-r">OAuth 토큰 introspection 응답 등록</a></p>
+</li>
+</ul>
+</li>
+<li id="section-toc.1-1.11">
+<p id="section-toc.1-1.11.1"><a href="#section-11">11</a>. <a href="#name-references">참고 문헌</a></p>
+<ul>
+<li id="section-toc.1-1.11.2.1">
+<p id="section-toc.1-1.11.2.1.1"><a href="#section-11.1">11.1</a>. <a href="#name-normative-references">규범적 참고 문헌</a></p>
+</li>
+<li id="section-toc.1-1.11.2.2">
+<p id="section-toc.1-1.11.2.2.1"><a href="#section-11.2">11.2</a>. <a href="#name-informative-references">참고용 문헌</a></p>
+</li>
+</ul>
+</li>
+<li id="section-toc.1-1.12">
+<p id="section-toc.1-1.12.1"><a href="#appendix-A"></a><a href="#name-acknowledgements">감사의 말</a></p>
+</li>
+<li id="section-toc.1-1.13">
+<p id="section-toc.1-1.13.1"><a href="#appendix-B"></a><a href="#name-authors-addresses">저자 연락처</a></p>
+</li>
+</ul>
+</nav>
+</section>
+</div></details><footer class="st-attribution">비공식 AI 한국어 번역 · <a href="https://datatracker.ietf.org/doc/html/rfc9470">공식 원문</a></footer></article>

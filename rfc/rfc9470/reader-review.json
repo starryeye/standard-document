@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "input_html_sha256": "1003722fb223f474c31350c80d62b2ede17dbce6bbf5253a6c55c8e6f162a99f",
+  "content_selector": ".rfchtml",
+  "title": "RFC 9470 — OAuth 2.0 단계 상향 인증 챌린지 프로토콜",
+  "removals": [
+    {
+      "selector": "table.ears",
+      "text_sha256": "514c104c536f49907b7e161b6e5f286a8b0a9b89f73e7969ba026c9e3d2f05d6",
+      "reason": "The source's RFC/title/date/running table is print furniture; preserve it in folded source notes."
+    }
+  ],
+  "joins": [],
+  "heading_levels": {},
+  "list_items": [],
+  "presentation": {
+    "toc_selectors": [
+      "#toc"
+    ],
+    "metadata_selectors": [
+      "#internal-metadata"
+    ],
+    "title_selectors": [
+      "#rfcnum",
+      "#title"
+    ],
+    "navigation": true
+  }
+}
