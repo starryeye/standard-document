@@ -9,9 +9,9 @@
   "qa_status": "passed",
   "input_html_sha256": "b89ed0cd60808560ab8be69a1886050dd74dba9534365f8b22ba0890eaeb860f",
   "input_manifest_sha256": "e9eca6d9262b098c0c4344dd9e832ce05e30e5926ca1d98bc8ef6449d644f611",
-  "reader_review_sha256": "2edba8f533eb5fec4b6b76b9b6254897a3cd11159a52d9cf879515efc09719e1",
-  "html_sha256": "3d958a66fb9cffbe46f0a9ed1554d58605a5c16de06f1100bf146a7a489eb2a7",
-  "article_sha256": "56ee4c6d6c3f90624378dc543bd73d38c688ad53b305ac6a106989a056738153",
+  "reader_review_sha256": "d3f45515cabfad61c5da189b432dcde0b9319e6a6976480f902c9625c7f71191",
+  "html_sha256": "1926bda7bb85f0f1534e3f7aaccf50a1d81a17125fa26ee665146804a32bda92",
+  "article_sha256": "1f81cb85844c7569ec2bee712e39b696c2eaf626d389f363aaced133ad776823",
   "stylesheet_sha256": "617034487c1c64485c9721129d01f22452efa0d8508778eeeb20c5b8cd4923d3",
   "asset_sha256": {
     "assets/80921d3f0743cbb6.woff2": "2f5b3de320cce896f954466bbd3ac8151f79a432cb3dfebe00595bae00622cbb",
@@ -485,7 +485,15 @@
     "heading_levels": {},
     "list_items": []
   },
-  "text_edits": [],
+  "text_edits": [
+    {
+      "selector": "[data-wt-preformatted-block=\"block-000091\"]",
+      "input_html_sha256": "492f973e2d757cf8fdbe627718342ce4dc00905cef88c675712212616d2b4911",
+      "replacement_html": "JWK 내의 멤버 이름은 서로 달라야 합니다(MUST). JWK 파서는 멤버 이름이 중복된 JWK를 거부하거나, ECMAScript 5.1 [ECMAScript]의 15.12절(The JSON Object)에 명시된 대로 중복된 이름마다 입력에서 그 이름이 마지막으로 나타난 항목만 반환하는 JSON 파서를 사용해야 합니다(MUST).",
+      "source_text": "The member names within a JWK MUST be unique; JWK parsers MUST either reject JWKs with duplicate member names or use a JSON parser that returns only the lexically last duplicate member name, as specified in Section 15.12 (The JSON Object) of ECMAScript 5.1 [ECMAScript].",
+      "evidence": "RFC 7517 §4 p.5 l.37–40: rejection remains an independent option. If two different names each repeat, one last occurrence for each name is retained, as in §5; only this scope is clarified."
+    }
+  ],
   "presentation": {
     "toc_selectors": [
       "[data-wt-preformatted-block=\"block-000026\"]"
@@ -1233,6 +1241,6 @@
       }
     ]
   },
-  "render_input_sha256": "1988a8dbf15f1c9a38040ea5211f4faad8bbdb8fead86be0a0f75eddb5e79046",
-  "browser_qa_sha256": "2a9aeec7c4066a2890f3500852d8b437173a1b427a60fc2d4109fccdf9463fef"
+  "render_input_sha256": "70e62f5caf99fdfa86bee3c5a9081afed9dc8304568bfdde6c0a6c049434bb82",
+  "browser_qa_sha256": "4582b8e0bf083e949d3bd9472b1ae783467e609ffbcb9690850342ce1f1860cf"
 }

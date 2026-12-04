@@ -13,3 +13,16 @@
 @media (max-width: 600px) {
   .st-reader-page .rfc7517-edition-note { margin-inline: 1rem; }
 }
+
+@media (max-width: 40rem) {
+  .st-reader p.rfc7517-scroll-hint {
+    margin: 0 0 .2rem;
+    font-size: .875rem;
+    line-height: 1.4;
+  }
+  .st-reader p.rfc7517-scroll-hint[hidden] { display: none; }
+  .st-reader pre[data-rfc7517-example]:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}

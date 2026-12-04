@@ -1188,5 +1188,14 @@
         "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
       }
     ]
-  }
+  },
+  "text_edits": [
+    {
+      "selector": "[data-wt-preformatted-block=\"block-000091\"]",
+      "input_html_sha256": "492f973e2d757cf8fdbe627718342ce4dc00905cef88c675712212616d2b4911",
+      "replacement_html": "JWK 내의 멤버 이름은 서로 달라야 합니다(MUST). JWK 파서는 멤버 이름이 중복된 JWK를 거부하거나, ECMAScript 5.1 [ECMAScript]의 15.12절(The JSON Object)에 명시된 대로 중복된 이름마다 입력에서 그 이름이 마지막으로 나타난 항목만 반환하는 JSON 파서를 사용해야 합니다(MUST).",
+      "source_text": "The member names within a JWK MUST be unique; JWK parsers MUST either reject JWKs with duplicate member names or use a JSON parser that returns only the lexically last duplicate member name, as specified in Section 15.12 (The JSON Object) of ECMAScript 5.1 [ECMAScript].",
+      "evidence": "RFC 7517 §4 p.5 l.37–40: rejection remains an independent option. If two different names each repeat, one last occurrence for each name is retained, as in §5; only this scope is clarified."
+    }
+  ]
 }
