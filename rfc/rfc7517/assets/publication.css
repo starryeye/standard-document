@@ -1,0 +1,15 @@
+.rfc7517-edition-note {
+  box-sizing: border-box;
+  max-width: 48rem;
+  margin: 1rem auto 0;
+  padding: .65rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: .45rem;
+  font: 16px/1.55 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.rfc7517-edition-note p { margin: .25rem 0; }
+.rfc7517-edition-note a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+@media (max-width: 600px) {
+  .st-reader-page .rfc7517-edition-note { margin-inline: 1rem; }
+}

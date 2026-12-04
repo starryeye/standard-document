@@ -1,0 +1,5 @@
+{
+  "render_input_sha256": "1988a8dbf15f1c9a38040ea5211f4faad8bbdb8fead86be0a0f75eddb5e79046",
+  "verdict": "pass",
+  "evidence": "Inspected all 44 main reading-edition tiles (1440/768/390px: 14/14/16) and 12 opened-state tiles (TOC and original-page notes at each width). Checked heading order, two definitions, IANA lists, references, Appendix A–C, and attribution. At 390px confirmed all 29 exact RFC samples and inspected the right edge of the 26 horizontally overflowing examples; the other three fit. No outer horizontal overflow. Tested TOC navigation to §4.5 at each width. Compared to 63 source-layout overview tiles (17/17/29)."
+}

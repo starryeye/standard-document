@@ -1,0 +1,1238 @@
+{
+  "schema_version": "1.0",
+  "format": "reviewed-reading-edition",
+  "tool": {
+    "name": "supertranslator",
+    "version": "0.12.2"
+  },
+  "source_url": "https://datatracker.ietf.org/doc/rfc7517/",
+  "qa_status": "passed",
+  "input_html_sha256": "b89ed0cd60808560ab8be69a1886050dd74dba9534365f8b22ba0890eaeb860f",
+  "input_manifest_sha256": "e9eca6d9262b098c0c4344dd9e832ce05e30e5926ca1d98bc8ef6449d644f611",
+  "reader_review_sha256": "2edba8f533eb5fec4b6b76b9b6254897a3cd11159a52d9cf879515efc09719e1",
+  "html_sha256": "3d958a66fb9cffbe46f0a9ed1554d58605a5c16de06f1100bf146a7a489eb2a7",
+  "article_sha256": "56ee4c6d6c3f90624378dc543bd73d38c688ad53b305ac6a106989a056738153",
+  "stylesheet_sha256": "617034487c1c64485c9721129d01f22452efa0d8508778eeeb20c5b8cd4923d3",
+  "asset_sha256": {
+    "assets/80921d3f0743cbb6.woff2": "2f5b3de320cce896f954466bbd3ac8151f79a432cb3dfebe00595bae00622cbb",
+    "assets/7d61036595565631.css": "4e30bd9fc18f164a05aed4670127b01728aab57442c1732b050200947bfcd284",
+    "assets/a0e410c0f7e3dc19.woff2": "4223382c2fb8043edd3718a9268e93e90b9e38f6077807bfdc7c2c63eab8e559",
+    "assets/27f6b4e2c219be75.woff2": "89b4a3fe5809bbc10f308a085ae2effc34bd214aa2faaafbb1c43d11fd14e89d",
+    "assets/16a945e4301b94df.woff2": "c6ba56e9453628cd6d558ac72c9e791bf3bab2c31f36e68d53196066071a68df",
+    "assets/d3a725cb4810d0e7.woff2": "262a1054100218e2efaa4b2e214e4fb8e920c5a30a53300b80145511df3de895",
+    "assets/b37e2da88d7283b5.woff2": "fe977ddb0912af31a42f3aa85acb9df12bcb5b0fba4b3ca6425a1b2d0eb680cc",
+    "assets/65691211a2c98387.woff2": "6c75710364a1ca5604267716f6d28997b26319fdb078cf11e0b42ab66ff2ea61",
+    "assets/7f6da73d531784d3.woff2": "450f3ba4e47ee174bd9692b396f264b907d37d2528f53911760f3d0edb785f7e",
+    "assets/f532925fb08da239.gif": "548f2d6f4d0d820c6c5ffbeffcbd7f0e73193e2932eefe542accc84762deec87",
+    "assets/d3dff33b5b11f2a5.css": "4ded0189392309849487d147f72b5a578b0f2cf298e425dd1046e8889e4401a5",
+    "assets/c5a73b365d5de9ec.svg": "1a27d85d11a1816fc6151c725574d2fc2c52d4290865970f34f22f2388cac39f",
+    "assets/reader.css": "617034487c1c64485c9721129d01f22452efa0d8508778eeeb20c5b8cd4923d3",
+    "assets/a2eee5530bf32ed5.woff2": "4feeabd3589fad94bda73d3e96376c4e2582be8f7363f5e64a4becc8259762f8",
+    "assets/wt-preformatted-14edac915a1f0158.css": "14edac915a1f01585baf87d8c22fec54e261a42cf370c2e5afe244b1f9b07072",
+    "assets/e288b57b76826d26.png": "3880a7cf5e17a47ba7fa23ccb77a8eb951b4b11a909847ff7a6b1d1fbb728d44",
+    "assets/291c297d6baad8bf.css": "98d1fd7298b09bc6567dba7fa92de06a8a89d7b4f544f23d3080d444953a9a79",
+    "assets/82f0693c3edc5621.png": "9b8ea08883a7ba9f91e7c137c89a4356d621ade48207f392fa9c77fd41d23c5f",
+    "assets/014af5d11684e452.woff2": "848492d3aa2f371a2a4bd3d0f300ed044f23e2985a0202d70c05f91083a5909c",
+    "assets/fdefc69a45ff0e16.png": "1e77dc831f90a849feff433f282a5253aaa7dc0474f5f188c0f99721c931f0bd",
+    "assets/2c11ba30980c6711.svg": "03efbd4fda703344e6fca6bc012d5074ce0be4b945d26b9c11b46ee82ec8b024",
+    "assets/3916796643e91aec.svg": "d4da1dab28cd845292c36ddf2fb909864747e080ef5510cf69860c2e11206f6b",
+    "assets/5e3727118774e143.woff2": "498c02a17f83014fcce8afa038a66e4b9510834b4ccc458a75b48dd95f848cf4",
+    "assets/3a24e04966bec07d.woff2": "a45feea1cf94ad188117b3cae8cc3f76ac51f6bfb5dc51830de9bdba855d1baa",
+    "assets/bdc7a9c237186021.woff2": "51451d6713e5be5afd677537d7638150032e1fce209d6b82e78c436ae1917878",
+    "assets/f03e1cfac8db35c6.css": "4c93461abe4e67bcd1f5b5bc853b3b797209b4fb8d59e168ec81a83ceb8c74f7",
+    "assets/93e8c6293d2f7670.woff2": "45606f837ab8530c01f3602592ed7a118450be4ef3f629ca644d0543099e5c6b",
+    "assets/b65651088b1c8cd1.woff2": "ac4e131ca9a592d8d092e617c759bc5ac35d411a11fdf1610ba834330ab94d91",
+    "assets/42bd17c2525010ab.woff": "f55513b7b591cb84a3b87ff0e34ea24d4831d6fedc22e54b911ca64b5b544a15"
+  },
+  "transformations": {
+    "removals": [
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000001\"]",
+        "text_sha256": "7665ebaef9e8ae2f7fd7a3903a0ebf1a9ee2570828082b112b613e1dc4293556",
+        "reason": "Title-sheet publication fields in aligned columns"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000023\"]",
+        "text_sha256": "fb1850e0a7f07bf451e15c30db7d16e58ee2f537d26a63a9e5e7c6bc39d32d83",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000024\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000028\"]",
+        "text_sha256": "0c5fee2944d33c28463927411d0273da9b053067bb9555f0c61b9c74e0176242",
+        "reason": "Dotted original print TOC"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000030\"]",
+        "text_sha256": "aa51d87b9fab245848761871dc915c6ebe13c5e4474d997a37b205989da26849",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000031\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000033\"]",
+        "text_sha256": "c939b02fc982f91ea8ec1bf13f9fb3979c72f2e7929d212195b3bfede286382a",
+        "reason": "Dotted continuation of printed TOC, including wrapped Appendix B title"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000051\"]",
+        "text_sha256": "dcf65f899ebaa4fd1ffd1f50e806d46cdc39bea50c95c7135441a2c1b0a6940d",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000052\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000074\"]",
+        "text_sha256": "be2120b7a10fbb0ca85380a4b0c727c3b5850154040ef3be608bcf4eda4b5a0f",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000075\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000095\"]",
+        "text_sha256": "088fbcfbe140e10608c232fe74d0ce5783bb05d877d03e95965c0aa1b89596fc",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000096\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000121\"]",
+        "text_sha256": "86e1a6bf17afff202f9569d176dab044dc4a63ea16c5a9f2e1a14eed254d85c1",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000122\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000149\"]",
+        "text_sha256": "f44d08f1596143a796829427a514fffd5e4f99a954c1021a0bf5725a4e33c64b",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000150\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000166\"]",
+        "text_sha256": "485435822b612396b055590d1a5ae8aa2d67bbf5ec48e594301849cdc3b7bd82",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000167\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000183\"]",
+        "text_sha256": "3de322f875492f2be3bc8d55245577bec404688a0e70f375914287d9d903b2ee",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000184\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000206\"]",
+        "text_sha256": "65f28c8c85fd13a7bc17fbca0194fb506e1824dce358c62dda1670df6bd0250b",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000207\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000229\"]",
+        "text_sha256": "beb8c11d2978b8a497991dca4463133ea977686ff141240722813389d7bc4a3c",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000230\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000248\"]",
+        "text_sha256": "c19df8975dc5c8843ab9905127591a6ec8489bbd45e766170fdb0f18f7634c7b",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000249\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000279\"]",
+        "text_sha256": "cc5c9dbefed9f1f559bd6599c653476914a66fb21578bf5cb3904dccf341cc4a",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000280\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000331\"]",
+        "text_sha256": "43ff46c2b2572f9a198591f5ed9814cddb1b2068fbddf525f6bc7505aad50522",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000332\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000360\"]",
+        "text_sha256": "4a3015a5d1bebdb0f403a5727df527c2f2c5dbe5d1937862e4699121154c1055",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000361\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000389\"]",
+        "text_sha256": "c47c840a13d1eb3aa245d6c7fa47d3a3b0fb12776a8be761d9311f807c25fdff",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000390\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000429\"]",
+        "text_sha256": "acb7a91dbb4329585b8a1f1988f117564ca5793fc082537403b0f035305a2549",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000430\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000462\"]",
+        "text_sha256": "519f7563d9269c333d524950e94f272c5cd3d14d8acef72444bcbafff49686a8",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000463\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000501\"]",
+        "text_sha256": "63f2523c24c2a568e14bfd36a03435c3d64b5b32cf98ec48b0e972010768f65c",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000502\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000522\"]",
+        "text_sha256": "80ff553aff6c80296be23dec6af85f1b7f2c56b3e3a14e929b4c051491b911b2",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000523\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000547\"]",
+        "text_sha256": "9f5c021e96ad5ac406fe3c433da0d836e8f92a3e8ed9e33cd1719a0b481d436f",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000548\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000572\"]",
+        "text_sha256": "8ac5ab872a93a57bb4636d22a3e7333fe9fa66051fd06478c6f8ae727e2d4826",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000573\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000595\"]",
+        "text_sha256": "af3c20ceecaa3502d871d6c29f70fbbfa0f97bf26ccde8a70e69ad06834a16e0",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000596\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000614\"]",
+        "text_sha256": "40810ecf7be03f44b258a5ed787afcfef5d934deb85ad1bc48a9f75f7ab366d0",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000615\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000629\"]",
+        "text_sha256": "354226d538da2f129fd0dc10bb82a96d6e1019c86243e9eaa7e41d6bf126b062",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000630\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000634\"]",
+        "text_sha256": "7f0d778b0d649bc8f40305dc6aedb5a77cb47e6b91f917bf7851e366a2d48d7b",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000635\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000643\"]",
+        "text_sha256": "583dabb1594fcc4f837f7059e0c5ba9e270601a12e3433937fc48144feebf552",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000644\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000658\"]",
+        "text_sha256": "ba0b0d62ff9303114e7929c60bdcf007bd917aaeccc05fa98e68510195f002e1",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000659\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000671\"]",
+        "text_sha256": "d483e934d446b9c46f743fc032ffd3f652ad9df3ae514b5b0bb837bded2c55c1",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000672\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000676\"]",
+        "text_sha256": "367d7303cbe9c55cf60b11f554b1331778ad85f27d0a771d9c511ba461187949",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000677\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000681\"]",
+        "text_sha256": "787533c350b5a6bc2067dfbeacad2a37f35c70aaa55fc6a78ae10f8b1364e862",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000682\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000712\"]",
+        "text_sha256": "8be9393b4c2ebe0273401784cb3e92790f96804ca1f6be698d8115fbb00675cc",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000713\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000749\"]",
+        "text_sha256": "1f93c1ac4a54fd442902688f1b9583b5db18dd0f30509202a7e554959a598f17",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000750\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000768\"]",
+        "text_sha256": "d9edeacb9d7c20cba3b89f7478b45626e912345d8b867bde11dec00dca787f8f",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000769\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000773\"]",
+        "text_sha256": "59f14198a0998853a6cf89436224967e0cb8802f86989b8a11afc421db803a80",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000774\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000782\"]",
+        "text_sha256": "a78d681bdcad8262b8485fbcff8b5782c79d90a44860956ad94b1bd8e3e7bd4e",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000783\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000793\"]",
+        "text_sha256": "ff87bccc902f57bc1ef503b21910d0942400c302350ad602337f813d18cd4a76",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000794\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000800\"]",
+        "text_sha256": "54485ed35d953bce6a6af801e8a81a2d864822962821ecf315643ba62631a4db",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000801\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000807\"]",
+        "text_sha256": "9da121641b2628345cf5326a99aee47cae1fc7d370472b28dd6eedce94a7641c",
+        "reason": "Repeated author and print page footer"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000808\"]",
+        "text_sha256": "5811a9e29a981b6e336bed8ba09091885de402679facf17f393e20352dc23630",
+        "reason": "Repeated title and date running header"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000826\"]",
+        "text_sha256": "c52b88329a87b88ac177b5a03a82c02ab106849d8f70ca3db26adf4f0c5e68f0",
+        "reason": "Author contact fields: name, employer, email and URI"
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000828\"]",
+        "text_sha256": "845ff134cd3ec60b0c8b1648cb8c5db82ed27f43b6f9f50d4393f5b25f45cc28",
+        "reason": "Repeated author and print page footer"
+      }
+    ],
+    "joins": [
+      {
+        "selectors": [
+          "[data-wt-preformatted-block=\"block-000164\"]",
+          "[data-wt-preformatted-block=\"block-000169\"]"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-wt-preformatted-block=\"block-000246\"]",
+          "[data-wt-preformatted-block=\"block-000251\"]"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-wt-preformatted-block=\"block-000520\"]",
+          "[data-wt-preformatted-block=\"block-000525\"]"
+        ]
+      }
+    ],
+    "heading_levels": {},
+    "list_items": []
+  },
+  "text_edits": [],
+  "presentation": {
+    "toc_selectors": [
+      "[data-wt-preformatted-block=\"block-000026\"]"
+    ],
+    "metadata_selectors": [],
+    "title_selectors": [
+      "[data-wt-preformatted-block=\"block-000003\"]"
+    ],
+    "navigation": true
+  },
+  "structure": {
+    "definitions": [
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000070\"]",
+        "term_end": 18,
+        "evidence": "RFC §2 puts this term on a separate physical line before its indented definition."
+      },
+      {
+        "selector": "[data-wt-preformatted-block=\"block-000072\"]",
+        "term_end": 7,
+        "evidence": "RFC §2 puts this term on a separate physical line before its indented definition."
+      }
+    ],
+    "lists": [
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000112\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000113\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000130\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000131\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000132\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000133\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000134\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000135\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000136\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000137\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000265\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000266\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000267\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000268\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000269\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000270\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000272\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000273\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000274\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000275\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000276\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000277\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000282\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000283\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000284\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000285\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000286\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000287\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000289\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000290\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000291\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000292\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000293\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000294\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000296\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000297\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000298\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000299\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000300\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000301\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000303\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000304\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000305\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000306\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000307\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000308\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000310\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000311\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000312\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000313\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000314\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000315\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000317\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000318\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000319\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000320\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000321\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000322\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000324\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000325\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000326\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000327\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000328\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000329\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000350\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000351\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000352\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000353\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000355\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000356\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000357\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000358\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000379\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000380\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000381\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000382\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000384\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000385\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000386\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000387\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000440\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000441\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000442\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000443\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000392\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000393\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000394\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000395\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000397\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000398\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000399\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000400\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000402\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000403\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000404\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000405\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000407\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000408\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000409\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000410\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000412\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000413\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000414\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000415\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000416\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000417\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000418\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000419\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000451\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000452\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000453\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000454\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000455\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000456\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000457\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000458\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000459\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000460\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000465\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000467\"]",
+            "depth": 1
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000469\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000470\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000471\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000472\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000473\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000474\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000476\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000477\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000478\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000479\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000480\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000481\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000482\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000483\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000484\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000485\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000486\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000488\"]",
+            "depth": 1
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000490\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000491\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000492\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000493\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000494\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000495\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      },
+      {
+        "items": [
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000690\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000692\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000694\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000696\"]",
+            "depth": 0
+          },
+          {
+            "selector": "[data-wt-preformatted-block=\"block-000698\"]",
+            "depth": 0
+          }
+        ],
+        "evidence": "Continuous author list fields, marked with the legacy RFC 'o' bullet; the indented Additional Information continuation keeps its nested level."
+      }
+    ]
+  },
+  "render_input_sha256": "1988a8dbf15f1c9a38040ea5211f4faad8bbdb8fead86be0a0f75eddb5e79046",
+  "browser_qa_sha256": "2a9aeec7c4066a2890f3500852d8b437173a1b427a60fc2d4109fccdf9463fef"
+}

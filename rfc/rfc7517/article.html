@@ -1,0 +1,789 @@
+<article class="st-reader" lang="ko"><header class="st-title-block"><h1 class="st-document-title">                           JSON Web Key (JWK)
+</h1></header><details class="st-toc"><summary>목차</summary><nav aria-label="문서 목차"><ol><li><a href="#st-heading-0001">초록</a></li><li><a href="#st-heading-0002">이 문서의 상태</a></li><li><a href="#st-heading-0003">저작권 고지</a></li><li><a href="#st-heading-0004">1.  서론</a><ol><li><a href="#st-heading-0005">1.1.  표기 규칙</a></li></ol></li><li><a href="#st-heading-0006">2. 용어</a></li><li><a href="#st-heading-0007">3. JWK 예시</a></li><li><a href="#st-heading-0008">4. JSON Web Key (JWK) 형식</a><ol><li><a href="#st-heading-0009">4.1. “kty” (Key Type) 파라미터</a></li><li><a href="#st-heading-0010">4.2. “use” (Public Key Use) 파라미터</a></li><li><a href="#st-heading-0011">4.3. “key_ops” (Key Operations) 파라미터</a></li><li><a href="#st-heading-0012">4.4. “alg” (Algorithm) 파라미터</a></li><li><a href="#st-heading-0013">4.5. “kid” (Key ID) 파라미터</a></li><li><a href="#st-heading-0014">4.6. “x5u” (X.509 URL) 파라미터</a></li><li><a href="#st-heading-0015">4.7. “x5c” (X.509 Certificate Chain) 파라미터</a></li><li><a href="#st-heading-0016">4.8. “x5t” (X.509 Certificate SHA-1 Thumbprint) 파라미터</a></li><li><a href="#st-heading-0017">4.9.  "x5t#S256" (X.509 인증서 SHA-256 thumbprint) 매개변수</a></li></ol></li><li><a href="#st-heading-0018">5.  JWK Set 형식</a><ol><li><a href="#st-heading-0019">5.1.  "keys" 매개변수</a></li></ol></li><li><a href="#st-heading-0020">6.  문자열 비교 규칙</a></li><li><a href="#st-heading-0021">7.  암호화된 JWK와 암호화된 JWK Set 형식</a></li><li><a href="#st-heading-0022">8.  IANA 고려 사항</a><ol><li><a href="#st-heading-0023">8.1.  JSON Web Key 매개변수 레지스트리</a><ol><li><a href="#st-heading-0024">8.1.1.  등록 양식</a></li><li><a href="#st-heading-0025">8.1.2.  초기 레지스트리 항목</a></li></ol></li><li><a href="#st-heading-0026">8.2.  JSON Web Key 용도 레지스트리</a><ol><li><a href="#st-heading-0027">8.2.1.  등록 양식</a></li><li><a href="#st-heading-0028">8.2.2.  레지스트리 초기 내용</a></li></ol></li><li><a href="#st-heading-0029">8.3.  JSON Web Key Operations 레지스트리</a><ol><li><a href="#st-heading-0030">8.3.1.  등록 양식</a></li><li><a href="#st-heading-0031">8.3.2.  레지스트리 초기 내용</a></li></ol></li><li><a href="#st-heading-0032">8.4.  JSON Web Key Set Parameters 레지스트리</a><ol><li><a href="#st-heading-0033">8.4.1.  등록 양식</a></li><li><a href="#st-heading-0034">8.4.2.  레지스트리 초기 내용</a></li></ol></li><li><a href="#st-heading-0035">8.5.  Media Type 등록</a><ol><li><a href="#st-heading-0036">8.5.1.  레지스트리 내용</a></li></ol></li></ol></li><li><a href="#st-heading-0037">9.  보안 고려 사항</a><ol><li><a href="#st-heading-0038">9.1.  Key의 출처와 신뢰</a></li><li><a href="#st-heading-0039">9.2. 비공개 key 정보의 노출 방지</a></li><li><a href="#st-heading-0040">9.3. RSA private key의 표현과 blinding</a></li><li><a href="#st-heading-0041">9.4. key entropy와 난수</a></li></ol></li><li><a href="#st-heading-0042">10. 참고 문헌</a><ol><li><a href="#st-heading-0043">10.1. 규범 참고 문헌</a></li><li><a href="#st-heading-0044">10.2. 참고용 문헌</a></li></ol></li><li><a href="#st-heading-0045">부록 A. JSON Web Key Set 예시</a><ol><li><a href="#st-heading-0046">A.1. public key 예시</a></li><li><a href="#st-heading-0047">A.2. private key 예시</a></li><li><a href="#st-heading-0048">A.3. symmetric key 예시</a></li></ol></li><li><a href="#st-heading-0049">부록 B. "x5c" (X.509 Certificate Chain) 매개변수 사용 예시</a></li><li><a href="#st-heading-0050">부록 C. 암호화된 RSA private key 예시</a><ol><li><a href="#st-heading-0051">C.1. plaintext RSA private key</a></li><li><a href="#st-heading-0052">C.2. JOSE Header</a></li><li><a href="#st-heading-0053">C.3. Content Encryption Key (CEK)</a></li><li><a href="#st-heading-0054">C.4. key 파생</a></li><li><a href="#st-heading-0055">C.5. key 암호화</a></li><li><a href="#st-heading-0056">C.6. Initialization Vector</a></li><li><a href="#st-heading-0057">C.7. Additional Authenticated Data</a></li><li><a href="#st-heading-0058">C.8. 콘텐츠 암호화</a></li><li><a href="#st-heading-0059">C.9. 전체 표현</a></li></ol></li><li><a href="#st-heading-0060">감사의 말</a></li><li><a href="#st-heading-0061">저자 연락처</a></li></ol></nav></details><div><span></span><span></span><h2 id="st-heading-0001"><span>초록</span>
+</h2><span></span><p>   JSON Web Key (JWK)는 암호학적 키를 나타내는 JavaScript Object Notation (JSON) 자료 구조입니다. 이 명세는 JWK의 집합을 나타내는 JSON 자료 구조인 JWK Set(JWK 집합)도 정의합니다. 이 명세와 함께 사용하는 암호 알고리즘과 식별자는 별도의 JSON Web Algorithms (JWA) 명세와 그 명세에서 마련한 IANA 등록부에 설명되어 있습니다.
+</p><span></span><h2 id="st-heading-0002"><span>이 문서의 상태</span>
+</h2><span></span><p>   이 문서는 인터넷 표준 트랙 문서입니다.
+</p><span></span><p>   이 문서는 Internet Engineering Task Force (IETF)가 작성했으며, IETF 커뮤니티의 합의를 반영합니다. 공개 검토를 거쳐 Internet Engineering Steering Group (IESG)의 발행 승인을 받았습니다. 인터넷 표준에 관한 자세한 내용은 RFC 5741의 2절에 있습니다.
+</p><span></span><p>   이 문서의 현재 상태, 정오표, 의견 제출 방법은 http://www.rfc-editor.org/info/rfc7517에서 확인할 수 있습니다.
+</p><span></span><h2 id="st-heading-0003"><span>저작권 고지</span>
+</h2><span></span><p>   Copyright (c) 2015 IETF Trust 및 이 문서의 작성자로 명시된 사람들. 모든 권리를 보유합니다.
+</p><span></span><p>   이 문서에는 발행일에 유효한 BCP 78 및 IETF Trust의 IETF 문서 관련 법률 조항이 적용됩니다(http://trustee.ietf.org/license-info). 이 문서에 관한 권리와 제한 사항이 명시되어 있으므로 해당 문서들을 주의 깊게 검토하시기 바랍니다. 이 문서에서 발췌한 코드 구성 요소에는 Trust 법률 조항의 4.e절에 명시된 대로 Simplified BSD License 문구를 포함해야 하며, 해당 라이선스에 명시된 대로 어떠한 보증도 없이 제공됩니다.
+</p><span></span><span></span><span></span><span></span><span></span><span></span><h2 id="st-heading-0004">1.  서론
+</h2><span></span><p>   JSON Web Key (JWK)는 암호학적 키를 나타내는 JavaScript Object Notation (JSON) [RFC7159] 자료 구조입니다. 이 명세는 JWK의 집합을 나타내는 JSON 자료 구조인 JWK Set도 정의합니다. 이 명세와 함께 사용하는 암호 알고리즘과 식별자는 별도의 JSON Web Algorithms (JWA) [JWA] 명세와 그 명세에서 마련한 IANA 등록부에 설명되어 있습니다.
+</p><span></span><p>   새로운 종류의 인증서 체인이나 인증된 키를 표현하는 것, 또는 X.509 인증서를 대체하는 것은 이 명세의 목표에 포함되지 않습니다.
+</p><span></span><p>   JWK와 JWK Set은 JSON Web Signature(JSON 웹 서명) [JWS] 및 JSON Web Encryption(JSON 웹 암호화) [JWE] 명세에서 사용됩니다.
+</p><span></span><p>   이 명세의 핵심 목표 중 하나는 결과 표현을 간결하게 유지하는 것이므로, 명세에서 정의하는 이름은 짧습니다.
+</p><span></span><h3 id="st-heading-0005">1.1.  표기 규칙
+</h3><span></span><p>   이 문서의 핵심 단어 "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", "OPTIONAL"은 [RFC2119]의 「Key words for use in RFCs to Indicate Requirement Levels」에 설명된 대로 해석합니다. 이 해석은 해당 용어가 모두 대문자로 표기된 경우에만 적용해야 합니다.
+</p><span></span><p>   BASE64URL(OCTETS)는 [JWS]의 2절에 따른 OCTETS의 base64url 인코딩을 나타냅니다.
+</p><span></span><span></span><p>   UTF8(STRING)은 STRING을 UTF-8 [RFC3629]로 표현했을 때의 옥텟을 나타냅니다. 여기서 STRING은 0개 이상의 Unicode [UNICODE] 문자로 이루어진 시퀀스입니다.
+</p><span></span><p>ASCII(STRING)은 STRING을 ASCII [RFC20]로 표현한 octet의 열을 나타냅니다. 여기서 STRING은 0개 이상의 ASCII 문자로 이루어진 열입니다.</p><span></span><p>두 값 A와 B를 이어 붙인 결과는 A || B로 표기합니다.</p><span></span><h2 id="st-heading-0006">2. 용어</h2><span></span><p>“JSON Web Signature (JWS)”, “Base64url Encoding”, “Collision-Resistant Name”, “Header Parameter”, “JOSE Header(JOSE 헤더)”는 JWS 명세 [JWS]에서 정의합니다.</p><span></span><p>“JSON Web Encryption (JWE)”, “Additional Authenticated Data(추가 인증 데이터) (AAD)”, “JWE Authentication Tag(인증 태그)”, “JWE Ciphertext”, “JWE Compact Serialization”, “JWE Encrypted Key”, “JWE Initialization Vector(초기화 벡터)”, “JWE Protected Header”는 JWE 명세 [JWE]에서 정의합니다.</p><span></span><p>“Ciphertext”, “Digital Signature”, “Message Authentication Code (MAC)”, “Plaintext”는 “Internet Security Glossary, Version 2” [RFC4949]에서 정의합니다.</p><span></span><p>이 명세에서는 다음 용어를 정의합니다.</p><span></span><div><dl class="st-definition"><dt class="st-definition-term">JSON Web Key (JWK)</dt><dd class="st-definition-description">
+암호학적 키를 표현하는 JSON 객체입니다. 객체의 멤버는 키의 값과 그 밖의 속성을 나타냅니다.</dd></dl></div><span></span><div><dl class="st-definition"><dt class="st-definition-term">JWK Set</dt><dd class="st-definition-description">
+JWK의 집합을 표현하는 JSON 객체입니다. 이 JSON 객체에는 JWK 배열인 “keys” 멤버가 있어야 합니다(MUST).</dd></dl></div><span></span><span></span><h2 id="st-heading-0007">3. JWK 예시</h2><span></span><p>이 절에서는 JWK의 예를 보여 줍니다. 아래의 JWK는 키가 Elliptic Curve [DSS] 키이며 P-256 Elliptic Curve와 함께 사용되고, x와 y 좌표가 예에 표시된 base64url 인코딩 값임을 명시합니다. 이 키의 식별자도 함께 제시합니다.</p><span></span><pre>     {"kty":"EC",
+      "crv":"P-256",
+      "x":"f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU",
+      "y":"x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0",
+      "kid":"Public key used in JWS spec Appendix A.3 example"
+     }
+</pre><span></span><p>JWK 값의 다른 예는 부록 A에서 볼 수 있습니다.</p><span></span><h2 id="st-heading-0008">4. JSON Web Key (JWK) 형식</h2><span></span><p>JWK는 암호학적 키를 표현하는 JSON 객체입니다. 객체의 멤버는 키의 값과 그 밖의 속성을 나타냅니다. RFC 7159 [RFC7159]의 2절에 따라, 이 JSON 객체의 모든 JSON 값이나 구조 문자의 앞뒤에는 공백 문자나 줄바꿈 또는 둘 다 들어갈 수 있습니다(MAY). 이 문서에서는 특정 알고리즘에 종속되지 않아 여러 키에 공통으로 쓰이는 키 파라미터를 정의합니다.</p><span></span><p>공통 파라미터 외에, 각 JWK에는 해당 key type(키 유형)에 고유한 멤버가 있습니다. 이 멤버들은 키의 파라미터를 나타냅니다. JSON Web Algorithms (JWA) [JWA] 명세의 6절에서는 여러 종류의 암호학적 키와 그에 해당하는 멤버를 정의합니다.</p><span></span><p>JWK 내의 멤버 이름은 서로 달라야 합니다(MUST). JWK 파서는 멤버 이름이 중복된 JWK를 거부하거나, ECMAScript 5.1 [ECMAScript]의 15.12절(The JSON Object)에 명시된 대로 중복된 이름 중 입력에서 마지막에 나오는 항목만 반환하는 JSON 파서를 사용해야 합니다(MUST).</p><span></span><p>JWK에는 추가 멤버가 들어갈 수 있습니다. 구현체가 해당 멤버를 인식하지 못하면 무시해야 합니다(MUST). 서로 다른 key type의 키 파라미터를 나타내는 데 사용하는 멤버 이름은 서로 다를 필요가 없습니다. 새 멤버 이름은 8.1절에서 마련한 IANA “JSON Web Key Parameters” 레지스트리에 등록하거나 Collision-Resistant Name을 포함하는 값으로 정하는 것이 좋습니다.</p><span></span><span></span><h3 id="st-heading-0009">4.1. “kty” (Key Type) 파라미터</h3><span></span><p>“kty”(key type) 파라미터는 “RSA”나 “EC”처럼 해당 키에 사용되는 암호 알고리즘 계열을 식별합니다. “kty” 값은 [JWA]에서 마련한 IANA “JSON Web Key Types” 레지스트리에 등록하거나 Collision-Resistant Name을 포함하는 값으로 정하는 것이 좋습니다. “kty” 값은 대소문자를 구분하는 문자열입니다. JWK에는 이 멤버가 반드시 있어야 합니다(MUST).</p><span></span><p>정의된 “kty” 값의 목록은 [JWA]에서 마련한 IANA “JSON Web Key Types” 레지스트리에서 볼 수 있습니다. 이 레지스트리의 초기 항목은 [JWA]의 6.1절에서 정의한 값입니다.</p><span></span><p>각 key type의 정의에는 해당 key type에 사용할 멤버도 명시되어 있습니다. 특정 “kty” 값과 함께 사용하는 멤버는 8.1절에서 마련한 IANA “JSON Web Key Parameters” 레지스트리에서 확인할 수 있습니다.</p><span></span><h3 id="st-heading-0010">4.2. “use” (Public Key Use) 파라미터</h3><span></span><p>“use”(public key(공개 키) 용도) 파라미터는 public key의 의도된 용도를 나타냅니다. “use” 파라미터는 public key가 데이터를 암호화하는 데 쓰이는지, 데이터에 대한 서명을 검증하는 데 쓰이는지를 나타내는 데 사용합니다.</p><span></span><p>이 명세에서 정의하는 값은 다음과 같습니다.</p><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  “sig” (서명)</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  “enc” (암호화)</p></div></div><span></span><p>다른 값도 사용할 수 있습니다(MAY). “use” 값은 대소문자를 구분하는 문자열입니다. 애플리케이션에서 요구하지 않는 한 “use” 멤버의 사용은 선택 사항입니다(OPTIONAL).</p><span></span><p>어떤 키로 다른 키를 wrapping하고 첫 번째 키의 public key 용도를 지정하려면, 키 용도 값으로 “enc”(암호화)를 사용합니다. key wrapping이 암호화의 한 종류이기 때문입니다. key agreement 연산에 사용하는 public key에도 “enc” 값을 사용합니다.</p><span></span><p>“use”(public key 용도)의 추가 값은 8.2절에서 마련한 IANA “JSON Web Key Use” 레지스트리에 등록할 수 있습니다. 이 명세를 개방 환경에서 사용하면 여러 조직이 사용 중인 확장을 동일한 의미로 이해해야 하므로, 사용하는 확장 값은 모두 등록할 것을 강력히 권장합니다. 다만 생성하는 조직과 사용하는 조직이 항상 같은 폐쇄 환경에서는 등록되지 않은 확장 값을 사용할 수 있습니다.</p><span></span><span></span><h3 id="st-heading-0011">4.3. “key_ops” (Key Operations) 파라미터</h3><span></span><p>“key_ops”(키 연산) 파라미터는 해당 키를 어떤 연산에 사용하도록 정했는지 나타냅니다. “key_ops” 파라미터는 public key, private key(개인 키) 또는 symmetric key(대칭 키)가 포함될 수 있는 사용 사례를 위한 것입니다.</p><span></span><p>이 파라미터의 값은 키 연산을 나타내는 값들의 배열입니다. 이 명세에서 정의하는 값은 다음과 같습니다.</p><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  “sign” (Digital Signature 또는 MAC 계산)</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  “verify” (Digital Signature 또는 MAC 검증)</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  “encrypt” (콘텐츠 암호화)</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  “decrypt” (콘텐츠 복호화 및 해당하는 경우 복호화 검증)</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  “wrapKey” (키 암호화)</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  “unwrapKey” (키 복호화 및 해당하는 경우 복호화 검증)</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  “deriveKey” (키 도출)</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  “deriveBits” (키로 사용하지 않을 비트 도출)</p></div></div><span></span><p>(“key_ops” 값은 Web Cryptography API [W3C.CR-WebCryptoAPI-20141211] 명세에서 정의한 “KeyUsage” 값과 의도적으로 일치시켰습니다.)</p><span></span><p>다른 값도 사용할 수 있습니다(MAY). 키 연산 값은 대소문자를 구분하는 문자열입니다. 배열에는 같은 키 연산 값이 중복되어서는 안 됩니다(MUST NOT). 애플리케이션에서 요구하지 않는 한 “key_ops” 멤버의 사용은 선택 사항입니다(OPTIONAL).</p><span></span><p>같은 키를 여러 알고리즘에 사용하면 취약점이 생길 수 있으므로, 하나의 키에 서로 관련 없는 여러 키 연산을 지정하지 않는 것이 좋습니다(SHOULD NOT). 따라서 “sign”과 “verify”, “encrypt”와 “decrypt”, “wrapKey”와 “unwrapKey”의 조합은 허용되지만, 그 밖의 조합은 사용하지 않는 것이 좋습니다(SHOULD NOT).</p><span></span><p>“key_ops”(키 연산)의 추가 값은 8.3절에서 마련한 IANA “JSON Web Key Operations” 레지스트리에 등록할 수 있습니다. 확장 값을 등록할 때의 고려 사항은 “use” 멤버와 “key_ops” 멤버에 동일하게 적용됩니다.</p><span></span><p>JWK의 “use”와 “key_ops” 멤버는 함께 사용하지 않는 것이 좋습니다(SHOULD NOT). 다만 둘 다 사용한다면 두 멤버가 전달하는 정보는 서로 일치해야 합니다(MUST). 애플리케이션에서는 이들 멤버를 사용할 경우 어느 멤버를 사용하는지 명시하는 것이 좋습니다.</p><span></span><span></span><h3 id="st-heading-0012">4.4. “alg” (Algorithm) 파라미터</h3><span></span><p>“alg”(알고리즘) 파라미터는 해당 키와 함께 사용하도록 지정된 알고리즘을 식별합니다. 사용할 값은 [JWA]에서 마련한 IANA “JSON Web Signature and Encryption Algorithms” 레지스트리에 등록하거나 Collision-Resistant Name을 포함하는 값으로 정하는 것이 좋습니다. “alg” 값은 대소문자를 구분하는 ASCII 문자열입니다. 이 멤버의 사용은 선택 사항입니다(OPTIONAL).</p><span></span><h3 id="st-heading-0013">4.5. “kid” (Key ID) 파라미터</h3><span></span><p>“kid”(키 ID) 파라미터는 특정 키를 찾아 대응시키는 데 사용합니다. 예를 들어 key rollover(키 교체) 중에 JWK Set 안의 여러 키 중 하나를 선택할 때 사용합니다. “kid” 값의 구조는 정해져 있지 않습니다. JWK Set 안에서 “kid” 값을 사용할 때는 서로 다른 키에 서로 다른 “kid” 값을 사용하는 것이 좋습니다(SHOULD). (서로 다른 키에 같은 “kid” 값을 사용할 수 있는 한 가지 예로, “kty”(key type) 값은 서로 다르지만 해당 키를 사용하는 애플리케이션이 이들을 동등한 대안으로 보는 경우가 있습니다.) “kid” 값은 대소문자를 구분하는 문자열입니다. 이 멤버의 사용은 선택 사항입니다(OPTIONAL). JWS 또는 JWE와 함께 사용할 때는 “kid” 값을 JWS 또는 JWE의 “kid” Header Parameter 값과 대조하는 데 사용합니다.</p><span></span><h3 id="st-heading-0014">4.6. “x5u” (X.509 URL) 파라미터</h3><span></span><p>“x5u”(X.509 URL) 파라미터는 X.509 public key 인증서 또는 인증서 체인 [RFC5280]을 제공하는 리소스를 가리키는 URI [RFC3986]입니다. 해당 리소스는 RFC 5280 [RFC5280]을 준수하는 인증서 또는 인증서 체인을 PEM 인코딩 형식으로 제공해야 하며(MUST), 각 인증서는 RFC 4945 [RFC4945]의 6.1절에 명시된 방식으로 구분되어야 합니다. 첫 번째 인증서에 들어 있는 키는 JWK의 다른 멤버가 표현하는 public key와 일치해야 합니다(MUST). 리소스를 가져오는 데 사용하는 프로토콜은 무결성을 보호해야 하고(MUST), 인증서를 가져오는 HTTP GET 요청에서는 TLS [RFC2818] [RFC5246]를 사용해야 하며(MUST), RFC 6125 [RFC6125]의 6절에 따라 서버의 신원을 검증해야 합니다(MUST). 이 멤버의 사용은 선택 사항입니다(OPTIONAL).</p><span></span><p>“x5u” 멤버를 사용할 때 키 용도, 알고리즘 또는 그 밖의 정보를 제공하는 선택적 JWK 멤버를 함께 넣을 필요는 없지만, 함께 넣으면 PKIX 인증서 [RFC5280]를 처리하지 않는 애플리케이션의 상호운용성이 향상될 수 있습니다. 다른 멤버가 있다면 그 내용은 첫 번째 인증서의 관련 필드와 의미상 일치해야 합니다(MUST). 예를 들어 “use” 멤버가 있다면 그 값은 인증서에 명시된 용도에 부합해야 합니다(MUST). <span></span>단, 이는 인증서에 해당 용도 정보가 있는 경우에 적용됩니다. 마찬가지로 “alg” 멤버가 있다면 그 값은 인증서에 명시된 알고리즘에 부합해야 합니다(MUST).</p><span></span><span></span><span></span><h3 id="st-heading-0015">4.7. “x5c” (X.509 Certificate Chain) 파라미터</h3><span></span><p>“x5c”(X.509 인증서 체인) 파라미터에는 하나 이상의 PKIX 인증서 [RFC5280]로 이루어진 체인이 들어 있습니다. 인증서 체인은 인증서 값 문자열의 JSON 배열로 표현합니다. 배열의 각 문자열은 DER [ITU.X690.1994] 형식의 PKIX 인증서 값을 base64([RFC4648]의 4절)로 인코딩한 것입니다. base64url을 사용하지 않습니다. 키 값을 담은 PKIX 인증서는 첫 번째 인증서여야 합니다(MUST). 그 뒤에 인증서를 더 추가할 수 있으며(MAY), 뒤따르는 각 인증서는 바로 앞 인증서를 인증하는 데 사용된 것이어야 합니다. 첫 번째 인증서에 들어 있는 키는 JWK의 다른 멤버가 표현하는 public key와 일치해야 합니다(MUST). 이 멤버의 사용은 선택 사항입니다(OPTIONAL).</p><span></span><p>“x5u” 멤버와 마찬가지로, “x5c” 멤버를 사용할 때 키 용도, 알고리즘 또는 그 밖의 정보를 제공하는 선택적 JWK 멤버를 함께 넣을 수 있습니다(MAY). 다른 멤버가 있다면 그 내용은 첫 번째 인증서의 관련 필드와 의미상 일치해야 합니다(MUST). 자세한 지침은 4.6절의 마지막 문단을 참조하십시오.</p><span></span><h3 id="st-heading-0016">4.8. “x5t” (X.509 Certificate SHA-1 Thumbprint) 파라미터</h3><span></span><p>“x5t”(X.509 인증서 SHA-1 thumbprint(지문)) 파라미터는 X.509 인증서 [RFC5280]의 DER 인코딩에서 구한 SHA-1 thumbprint(digest라고도 함)를 base64url로 인코딩한 값입니다. 인증서 thumbprint를 인증서 fingerprint라고 부르는 경우도 있습니다. 인증서에 들어 있는 키는 JWK의 다른 멤버가 표현하는 public key와 일치해야 합니다(MUST). 이 멤버의 사용은 선택 사항입니다(OPTIONAL).</p><span></span><p>"x5u" 멤버와 마찬가지로, "x5t" 멤버를 사용할 때도 키 용도, 알고리즘 또는 그 밖의 정보를 제공하는 선택적 JWK 멤버를 함께 포함할 수 있습니다(MAY). 다른 멤버가 있다면 그 내용은 참조된 인증서의 관련 필드와 의미상 일치해야 합니다(MUST). 이에 관한 추가 지침은 4.6절의 마지막 문단을 참조하세요.</p><span></span><span></span><h3 id="st-heading-0017">4.9.  "x5t#S256" (X.509 인증서 SHA-256 thumbprint) 매개변수</h3><span></span><p>"x5t#S256"(X.509 인증서 SHA-256 thumbprint) 매개변수는 X.509 인증서 [RFC5280]의 DER 인코딩에 대한 SHA-256 thumbprint(즉, digest)를 base64url로 인코딩한 값입니다. 인증서의 thumbprint를 fingerprint라고 부르기도 합니다. 인증서에 담긴 키는 JWK의 다른 멤버가 나타내는 public key와 일치해야 합니다(MUST). 이 멤버의 사용은 선택 사항입니다(OPTIONAL).</p><span></span><p>"x5u" 멤버와 마찬가지로, "x5t#S256" 멤버를 사용할 때도 키 용도, 알고리즘 또는 그 밖의 정보를 제공하는 선택적 JWK 멤버를 함께 포함할 수 있습니다(MAY). 다른 멤버가 있다면 그 내용은 참조된 인증서의 관련 필드와 의미상 일치해야 합니다(MUST). 이에 관한 추가 지침은 4.6절의 마지막 문단을 참조하세요.</p><span></span><h2 id="st-heading-0018">5.  JWK Set 형식</h2><span></span><p>JWK Set은 JWK의 집합을 나타내는 JSON 객체입니다. 이 JSON 객체에는 JWK 배열을 값으로 갖는 "keys" 멤버가 있어야 합니다(MUST). 이 JSON 객체에는 공백이나 줄바꿈 또는 둘 다 포함될 수 있습니다(MAY).</p><span></span><p>JWK Set 안의 멤버 이름은 서로 달라야 합니다(MUST). JWK Set 파서는 멤버 이름이 중복된 JWK Set을 거부하거나, ECMAScript 5.1 [ECMAScript]의 15.12절("The JSON Object")에 명시된 대로 중복된 이름마다 입력에서 그 이름이 마지막으로 나타난 항목만 반환하는 JSON 파서를 사용해야 합니다(MUST).</p><span></span><p>JWK Set에는 추가 멤버가 들어 있을 수 있습니다. 구현체가 이러한 멤버를 만났을 때 이를 인식하지 못하면 무시해야 합니다(MUST). JWK Set의 추가 속성을 나타내는 매개변수는 8.4절에서 신설하는 IANA "JSON Web Key Set Parameters" 레지스트리에 등록하거나 Collision-Resistant Name을 포함하는 값을 사용하는 것이 좋습니다.</p><span></span><p>구현체는 JWK Set에 속한 JWK가 구현체에서 인식하지 못하는 "kty"(key type) 값을 사용하거나, 필수 멤버가 누락되었거나, 값이 지원 범위를 벗어나면 해당 JWK를 무시하는 것이 좋습니다(SHOULD).</p><span></span><h3 id="st-heading-0019">5.1.  "keys" 매개변수</h3><span></span><p>"keys" 매개변수의 값은 JWK 값의 배열입니다. 기본적으로 배열 안에서 JWK 값의 순서는 선호 순위를 나타내지 않습니다. 다만 JWK Set을 사용하는 애플리케이션은 필요에 따라 자체 목적에 맞는 의미를 이 순서에 부여할 수 있습니다.</p><span></span><span></span><h2 id="st-heading-0020">6.  문자열 비교 규칙</h2><span></span><p>이 명세의 문자열 비교 규칙은 [JWS]의 5.3절에서 정의하는 규칙과 같습니다.</p><span></span><h2 id="st-heading-0021">7.  암호화된 JWK와 암호화된 JWK Set 형식</h2><span></span><p>비공개 키 정보에 대한 정당한 접근 권한이 없는 당사자가 그 정보를 담은 JWK에 접근하지 못하도록 해야 합니다(MUST). 그러한 당사자가 JWK를 볼 가능성이 있다면 JWK를 암호화하여 private key 또는 symmetric key 값이 노출되지 않도록 할 수 있습니다. 이를 위해 JWK를 UTF-8로 인코딩한 값을 평문으로 사용하는 JWE, 즉 암호화된 JWK를 사용하는 것이 좋습니다. 암호화된 JWK의 처리 방식은 다른 JWE와 동일합니다. JWE의 내용이 JWK임을 나타내려면 "cty"(content type) 헤더 매개변수의 값으로 "jwk+json"을 사용해야 합니다(MUST). 단, 애플리케이션이 다른 방법이나 관례로 암호화된 내용이 JWK임을 아는 경우에는 보통 "cty" 값을 생략합니다.</p><span></span><p>같은 상황에서는 비공개 키 정보를 담은 JWK Set도 암호화해야 합니다. 이를 위해 JWK Set을 UTF-8로 인코딩한 값을 평문으로 사용하는 JWE, 즉 암호화된 JWK Set을 사용하는 것이 좋습니다. 암호화된 JWK Set의 처리 방식은 다른 JWE와 동일합니다. JWE의 내용이 JWK Set임을 나타내려면 "cty"(content type) 헤더 매개변수의 값으로 "jwk-set+json"을 사용해야 합니다(MUST). 단, 애플리케이션이 다른 방법이나 관례로 암호화된 내용이 JWK Set임을 아는 경우에는 보통 "cty" 값을 생략합니다.</p><span></span><p>암호화된 JWK의 예는 부록 C를 참조하세요.</p><span></span><h2 id="st-heading-0022">8.  IANA 고려 사항</h2><span></span><p>이 명세에서 신설하는 모든 레지스트리에는 다음 등록 절차를 적용합니다.</p><span></span><p>값을 등록할 때는 jose-reg-review@ietf.org 메일링 리스트에서 3주간 검토한 뒤 한 명 이상의 Designated Experts(지정 전문가)의 자문에 따라 Specification Required [RFC5226] 절차를 적용합니다. 다만 명세가 발행되기 전에 값을 할당할 수 있도록, Designated Experts는 해당 명세가 발행될 것이라고 판단하면 등록을 승인할 수 있습니다.</p><span></span><p>검토를 위해 메일링 리스트에 등록 요청을 보낼 때는 적절한 제목(예: "Request to register JWK parameter: example")을 사용하는 것이 좋습니다.</p><span></span><span></span><p>Designated Experts는 검토 기간 내에 등록 요청을 승인하거나 거부하고, 그 결정을 검토 메일링 리스트와 IANA에 알립니다. 거부할 때는 그 이유를 설명하고, 해당되는 경우 요청이 승인될 수 있도록 개선 방안을 제안하는 것이 좋습니다. 21일이 넘도록 결정이 나지 않은 등록 요청은 해결을 위해 iesg@ietf.org 메일링 리스트를 통해 IESG에 알릴 수 있습니다.</p><span></span><p>Designated Experts가 적용할 검토 기준에는 등록 제안이 기존 기능과 중복되는지, 폭넓게 적용될 가능성이 있는지 아니면 특정 애플리케이션 하나에만 유용한지, 등록 설명이 명확한지가 포함됩니다.</p><span></span><p>IANA는 Designated Experts가 보내는 레지스트리 업데이트만 받아들여야 하며, 모든 등록 요청을 검토 메일링 리스트로 안내하는 것이 좋습니다.</p><span></span><p>등록 결정을 폭넓은 관점에서 검토할 수 있도록, 이 명세를 사용하는 여러 애플리케이션의 관점을 대변할 수 있는 복수의 Designated Experts를 임명할 것을 제안합니다. 등록 결정과 관련해 특정 전문가에게 이해 충돌이 있다고 비칠 수 있는 경우, 해당 전문가는 다른 전문가들의 판단에 맡기는 것이 좋습니다.</p><span></span><h3 id="st-heading-0023">8.1.  JSON Web Key 매개변수 레지스트리</h3><span></span><p>이 절에서는 JWK 매개변수 이름을 등록하는 IANA "JSON Web Key Parameters" 레지스트리를 신설합니다. 레지스트리에는 매개변수 이름, 해당 매개변수와 함께 사용하는 key type, 이를 정의하는 명세에 대한 참조를 기록합니다. 또한 매개변수가 공개 정보를 전달하는지 비공개 정보를 전달하는지도 기록합니다. 이 절에서는 4절에서 정의한 매개변수 이름을 등록합니다. 같은 JWK 매개변수 이름은 특정 key type에만 적용되는 JWK 매개변수에 한해 중복 등록할 수 있습니다. 이 경우 같은 이름의 매개변수는 이를 포함하는 JWK의 "kty" 값으로 의미를 구분합니다.</p><span></span><h4 id="st-heading-0024">8.1.1.  등록 양식</h4><span></span><p>매개변수 이름:
+등록을 요청하는 이름입니다(예: "kid"). 이 명세의 핵심 목표 중 하나는 결과 표현을 간결하게 유지하는 것이므로, 이름은 짧게 정하고 충분히 설득력 있는 이유가 없는 한 8자를 넘지 않는 것이 권장됩니다(RECOMMENDED). 이 이름은 대소문자를 구분합니다. 다른 등록 이름과 대소문자를 구분하지 않고 비교했을 때 일치하는 이름은 Designated Experts가 <span></span>예외를 허용할 충분히 설득력 있는 이유가 있다고 밝히지 않는 한 허용되지 않습니다. 다만 해당 매개변수 이름과 함께 사용하는 "kty" 값의 집합이 서로 겹치지 않으면 일치하는 이름을 등록할 수 있습니다. "kty" 값의 일치 여부를 판단할 때 "*"는 모든 값과 일치합니다.</p><span></span><span></span><span></span><p>매개변수 설명:
+매개변수에 대한 간단한 설명입니다(예: "Key ID").</p><span></span><p>함께 사용하는 "kty" 값:
+해당 매개변수 이름과 함께 사용할 key type 매개변수 값입니다. 해당 매개변수 값을 모든 key type과 함께 사용한다면 "*"를 지정합니다. 등록된 매개변수 이름이 같은 경우(대소문자를 구분하지 않고 비교했을 때 일치하는 경우도 포함), Designated Experts가 예외를 허용할 충분히 설득력 있는 이유가 있다고 밝히지 않는 한 다른 등록 "kty" 값과 대소문자를 구분하지 않고 비교했을 때 일치하는 값을 사용할 수 없습니다.</p><span></span><p>매개변수 정보 분류:
+매개변수가 공개 정보를 전달하는지 비공개 정보를 전달하는지 등록합니다. 값은 Public 또는 Private이어야 합니다.</p><span></span><p>변경 관리 주체:
+Standards Track RFC의 경우 "IESG"를 기재합니다. 그 밖의 경우에는 책임을 맡는 당사자의 이름을 기재합니다. 우편 주소, 이메일 주소, 홈페이지 URI 등 다른 세부 정보도 포함할 수 있습니다.</p><span></span><p>명세 문서:
+매개변수를 명시한 하나 이상의 문서에 대한 참조입니다. 가급적 해당 문서의 사본을 가져올 수 있는 URI를 포함합니다. 관련 절을 표시해도 되지만 필수는 아닙니다.</p><span></span><h4 id="st-heading-0025">8.1.2.  초기 레지스트리 항목</h4><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 이름: "kty"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 설명: Key Type</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  함께 사용하는 "kty" 값: *</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 정보 분류: Public</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 4.1절</p></div></div><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 이름: "use"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 설명: Public Key 용도</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  함께 사용하는 "kty" 값: *</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 정보 분류: Public</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 4.2절</p></div></div><span></span><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 이름: "key_ops"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 설명: 키 연산</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  함께 사용하는 "kty" 값: *</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 정보 분류: Public</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 4.3절</p></div></div><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 이름: "alg"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 설명: 알고리즘</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  함께 사용하는 "kty" 값: *</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 정보 분류: Public</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 4.4절</p></div></div><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 이름: "kid"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 설명: Key ID</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  함께 사용하는 "kty" 값: *</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 정보 분류: Public</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 4.5절</p></div></div><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 이름: "x5u"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 설명: X.509 URL</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  함께 사용하는 "kty" 값: *</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 정보 분류: Public</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 4.6절</p></div></div><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 이름: "x5c"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 설명: X.509 인증서 체인</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  함께 사용하는 "kty" 값: *</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 정보 분류: Public</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 4.7절</p></div></div><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 이름: "x5t"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 설명: X.509 인증서 SHA-1 thumbprint</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  함께 사용하는 "kty" 값: *</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 정보 분류: Public</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 4.8절</p></div></div><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 이름: "x5t#S256"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 설명: X.509 인증서 SHA-256 thumbprint</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  함께 사용하는 "kty" 값: *</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  매개변수 정보 분류: Public</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 4.9절</p></div></div><span></span><span></span><h3 id="st-heading-0026">8.2.  JSON Web Key 용도 레지스트리</h3><span></span><p>이 절에서는 JWK의 "use"(public key의 용도) member 값에 대한 IANA "JSON Web Key Use" 레지스트리를 신설합니다. 이 레지스트리에는 public key의 용도 값과 이를 정의하는 명세에 대한 참조를 기록합니다. 이 절에서는 4.2절에 정의된 parameter 이름을 등록합니다.</p><span></span><h4 id="st-heading-0027">8.2.1.  등록 양식</h4><span></span><p>use member 값:
+요청하는 이름(예: "sig")을 적습니다. 이 명세의 핵심 목표 중 하나는 결과 표현의 크기를 줄이는 것이므로, 이름은 짧게 짓고 충분히 설득력 있는 이유가 없으면 8자를 넘기지 않는 것을 권장합니다(RECOMMENDED). 이 이름은 대소문자를 구분합니다. Designated Experts가 예외를 허용할 만한 충분히 설득력 있는 이유가 있다고 판단해 밝히지 않는 한, 대소문자를 무시했을 때 다른 등록 이름과 일치해서는 안 됩니다.</p><span></span><p>용도 설명:
+용도를 간략히 설명합니다(예: "digital signature 또는 MAC").</p><span></span><p>변경 관리 주체:
+Standards Track RFC의 경우 "IESG"를 적습니다. 그 밖의 경우에는 책임 주체의 이름을 적습니다. 우편 주소, 이메일 주소, 홈페이지 URI 등의 세부 정보도 포함할 수 있습니다.</p><span></span><p>명세 문서:
+해당 parameter를 명시하는 하나 이상의 문서에 대한 참조를 적습니다. 가능하면 문서의 사본을 가져올 수 있는 URI를 함께 적습니다. 관련 절을 명시할 수도 있지만 필수는 아닙니다.</p><span></span><h4 id="st-heading-0028">8.2.2.  레지스트리 초기 내용</h4><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  use member 값: "sig"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  용도 설명: digital signature 또는 MAC</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 4.2절</p></div></div><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  use member 값: "enc"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  용도 설명: 암호화</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 4.2절</p></div></div><span></span><span></span><h3 id="st-heading-0029">8.3.  JSON Web Key Operations 레지스트리</h3><span></span><p>이 절에서는 JWK의 "key_ops" 배열 요소 값에 대한 IANA "JSON Web Key Operations" 레지스트리를 신설합니다. 이 레지스트리에는 key operation 값과 이를 정의하는 명세에 대한 참조를 기록합니다. 이 절에서는 4.3절에 정의된 parameter 이름을 등록합니다.</p><span></span><h4 id="st-heading-0030">8.3.1.  등록 양식</h4><span></span><p>key operation 값:
+요청하는 이름(예: "sign")을 적습니다. 이 명세의 핵심 목표 중 하나는 결과 표현의 크기를 줄이는 것이므로, 이름은 짧게 짓고 충분히 설득력 있는 이유가 없으면 8자를 넘기지 않는 것을 권장합니다(RECOMMENDED). 이 이름은 대소문자를 구분합니다. Designated Experts가 예외를 허용할 만한 충분히 설득력 있는 이유가 있다고 판단해 밝히지 않는 한, 대소문자를 무시했을 때 다른 등록 이름과 일치해서는 안 됩니다.</p><span></span><p>key operation 설명:
+key operation을 간략히 설명합니다(예: "digital signature 또는 MAC 계산").</p><span></span><p>변경 관리 주체:
+Standards Track RFC의 경우 "IESG"를 적습니다. 그 밖의 경우에는 책임 주체의 이름을 적습니다. 우편 주소, 이메일 주소, 홈페이지 URI 등의 세부 정보도 포함할 수 있습니다.</p><span></span><p>명세 문서:
+해당 parameter를 명시하는 하나 이상의 문서에 대한 참조를 적습니다. 가능하면 문서의 사본을 가져올 수 있는 URI를 함께 적습니다. 관련 절을 명시할 수도 있지만 필수는 아닙니다.</p><span></span><h4 id="st-heading-0031">8.3.2.  레지스트리 초기 내용</h4><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  key operation 값: "sign"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  key operation 설명: digital signature 또는 MAC 계산</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 4.3절</p></div></div><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  key operation 값: "verify"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  key operation 설명: digital signature 또는 MAC 검증</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 4.3절</p></div></div><span></span><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  key operation 값: "encrypt"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  key operation 설명: 콘텐츠 암호화</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 4.3절</p></div></div><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  key operation 값: "decrypt"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  key operation 설명: 콘텐츠를 복호화하고, 해당하는 경우 복호화의 유효성 확인</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 4.3절</p></div></div><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  key operation 값: "wrapKey"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  key operation 설명: key 암호화</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 4.3절</p></div></div><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  key operation 값: "unwrapKey"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  key operation 설명: key를 복호화하고, 해당하는 경우 복호화의 유효성 확인</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 4.3절</p></div></div><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  key operation 값: "deriveKey"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  key operation 설명: key 파생</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 4.3절</p></div></div><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  key operation 값: "deriveBits"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  key operation 설명: key로 사용하지 않을 bit 파생</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 4.3절</p></div></div><span></span><h3 id="st-heading-0032">8.4.  JSON Web Key Set Parameters 레지스트리</h3><span></span><p>이 절에서는 JWK Set의 parameter 이름에 대한 IANA "JSON Web Key Set Parameters" 레지스트리를 신설합니다. 이 레지스트리에는 parameter 이름과 이를 정의하는 명세에 대한 참조를 기록합니다. 이 절에서는 5절에 정의된 parameter 이름을 등록합니다.</p><span></span><h4 id="st-heading-0033">8.4.1.  등록 양식</h4><span></span><p>parameter 이름:
+요청하는 이름(예: "keys")을 적습니다. 이 명세의 핵심 목표 중 하나는 결과 표현의 크기를 줄이는 것이므로, 이름은 짧게 짓고 충분히 설득력 있는 이유가 없으면 8자를 넘기지 않는 것을 권장합니다(RECOMMENDED). 이 이름은 대소문자를 구분합니다. Designated Experts가 예외를 허용할 만한 충분히 설득력 있는 이유가 있다고 판단해 밝히지 않는 한, 대소문자를 무시했을 때 다른 등록 이름과 일치해서는 안 됩니다.</p><span></span><span></span><p>parameter 설명:
+parameter를 간략히 설명합니다(예: "JWK 값의 배열").</p><span></span><p>변경 관리 주체:
+Standards Track RFC의 경우 "IESG"를 적습니다. 그 밖의 경우에는 책임 주체의 이름을 적습니다. 우편 주소, 이메일 주소, 홈페이지 URI 등의 세부 정보도 포함할 수 있습니다.</p><span></span><p>명세 문서:
+해당 parameter를 명시하는 하나 이상의 문서에 대한 참조를 적습니다. 가능하면 문서의 사본을 가져올 수 있는 URI를 함께 적습니다. 관련 절을 명시할 수도 있지만 필수는 아닙니다.</p><span></span><h4 id="st-heading-0034">8.4.2.  레지스트리 초기 내용</h4><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  parameter 이름: "keys"</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  parameter 설명: JWK 값의 배열</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  명세 문서: RFC 7517의 5.1절</p></div></div><span></span><h3 id="st-heading-0035">8.5.  Media Type 등록</h3><span></span><h4 id="st-heading-0036">8.5.1.  레지스트리 내용</h4><span></span><p>이 절에서는 RFC 6838 [RFC6838]에 설명된 방식에 따라 "application/jwk+json"과 "application/jwk-set+json" media type [RFC2046]을 "Media Types" 레지스트리 [IANA.MediaTypes]에 등록합니다. 두 media type은 콘텐츠가 각각 JWK와 JWK Set임을 나타내는 데 사용할 수 있습니다.</p><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  유형 이름: application</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  하위 유형 이름: jwk+json</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  필수 parameter: 해당 없음</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  선택 parameter: 해당 없음</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  인코딩 고려 사항: 8bit. application/jwk+json 값은 JSON object로 표현하며, 이 JSON object에는 UTF-8 encoding을 사용하는 것이 권장됩니다(SHOULD).</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  보안 고려 사항: RFC 7517의 보안 고려 사항 절을 참조합니다.</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  상호운용성 고려 사항: 해당 없음</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  발행된 명세: RFC 7517</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  이 media type을 사용하는 애플리케이션: OpenID Connect, Salesforce, Google, Android, Windows Azure, W3C WebCrypto API 외 다수</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  fragment identifier 고려 사항: 해당 없음</p></div><span></span><span></span><div class="st-structured-item" role="listitem"><p><code>   o</code>  추가 정보:</p><div class="st-structured-list" role="list"><span></span><div class="st-structured-item" role="listitem"><p>magic number: 해당 없음; 파일 확장자: 해당 없음; Macintosh 파일 유형 코드: 해당 없음</p></div></div></div><span></span><div class="st-structured-item" role="listitem"><p><code>   o</code>  추가 정보 문의 담당자 및 이메일 주소: Michael B. Jones, mbj@microsoft.com</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  사용 용도: COMMON</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  사용 제한: 없음</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  저자: Michael B. Jones, mbj@microsoft.com</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  임시 등록 여부: 아니요</p></div></div><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  유형 이름: application</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  하위 유형 이름: jwk-set+json</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  필수 parameter: 해당 없음</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  선택 parameter: 해당 없음</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  인코딩 고려 사항: 8bit. application/jwk-set+json 값은 JSON Object로 표현하며, 이 JSON object에는 UTF-8 encoding을 사용하는 것이 권장됩니다(SHOULD).</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  보안 고려 사항: RFC 7517의 보안 고려 사항 절을 참조합니다.</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  상호운용성 고려 사항: 해당 없음</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  발행된 명세: RFC 7517</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  이 media type을 사용하는 애플리케이션: OpenID Connect, Salesforce, Google, Android, Windows Azure, W3C WebCrypto API 외 다수</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  fragment identifier 고려 사항: 해당 없음</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  추가 정보:</p><div class="st-structured-list" role="list"><span></span><div class="st-structured-item" role="listitem"><p>magic number: 해당 없음; 파일 확장자: 해당 없음; Macintosh 파일 유형 코드: 해당 없음</p></div></div></div><span></span><div class="st-structured-item" role="listitem"><p><code>   o</code>  추가 정보 문의 담당자 및 이메일 주소: Michael B. Jones, mbj@microsoft.com</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  사용 용도: COMMON</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  사용 제한: 없음</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  저자: Michael B. Jones, mbj@microsoft.com</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p><code>   o</code>  임시 등록 여부: 아니요</p></div></div><span></span><h2 id="st-heading-0037">9.  보안 고려 사항</h2><span></span><p>JWS/JWE/JWK agent는 암호 기술을 사용하는 모든 애플리케이션에 해당하는 보안 문제를 빠짐없이 다뤄야 합니다. 여기에는 사용자의 비대칭 private key와 대칭 secret key를 보호하고 다양한 공격에 대비한 대응책을 적용하는 일이 포함됩니다.</p><span></span><span></span><h3 id="st-heading-0038">9.1.  Key의 출처와 신뢰</h3><span></span><p>key로 암호학적으로 보호되는 데이터를 신뢰하는 정도가 그 key의 획득 방식을 신뢰하는 정도나 자신이 해당 key와 관련 있다고 주장하는 주체의 신뢰도를 넘어서는 안 됩니다. 신뢰할 수 없는 방식으로 얻은 key에 연결된 데이터는 의심을 갖고 다루어야 합니다. key 출처 인증에 관한 보안 고려 사항은 [JWS]의 10.3절을 참조합니다.</p><span></span><p>거의 모든 경우에 애플리케이션은 key 자체가 아니라 이름, 역할, 출처 등 key에 연결된 속성을 토대로 해당 key를 신뢰할지 판단합니다. 애플리케이션이 key의 신뢰 여부를 판단할 때 속성을 JWK에 연결하는 방법은 여러 가지가 있습니다. 그 예로 PKIX [RFC5280]와 JSON Web Token (JWT) [JWT]가 있습니다.</p><span></span><p>예를 들어, JWK를 생성하는 쪽은 JWK의 "x5c" member에 PKIX 인증서를 포함할 수 있습니다. 애플리케이션이 인증서의 유효성을 확인하고 JWK가 인증서의 subject public key와 일치함을 검증하면, subject name, subject alternative name, extended key usage, 인증서의 signature chain 등 인증서에 있는 속성을 JWK에 연결할 수 있습니다.</p><span></span><p>또 다른 예로, JWT에서 JWK를 claim으로 참조하는 방식으로 JWK에 속성을 연결할 수 있습니다. JWK를 claim 값으로 직접 포함하거나, JWK 값을 가져올 수 있도록 TLS로 보호된 URI를 JWT에 포함할 수 있습니다. 어느 방식이든 JWT claim을 통해 JWK를 얻은 애플리케이션은 이 JWK를 해당 JWT의 암호학적 속성과 연결하고, key를 신뢰할지 판단하는 데 이 속성과 필요에 따라 추가 claim을 활용할 수 있습니다.</p><span></span><p>XML DSIG 2.0 [W3C.NOTE-xmldsig-core2-20130411]의 12.3절에는 digital signature의 강도가 보안 체인의 모든 연결 고리에 달려 있다는 보안 고려 사항이 나와 있으며, 이는 이 명세에도 적용됩니다.</p><span></span><p>[JWS]의 8절에 나오는 TLS 요구 사항도 이 명세에 적용됩니다. 다만 이 명세에 정의된 기능 중 TLS를 사용하는 것은 JWK의 "x5u" member뿐입니다.</p><span></span><h3 id="st-heading-0039">9.2. 비공개 key 정보의 노출 방지</h3><span></span><p>private key와 symmetric key는 의도하지 않은 당사자에게 노출되지 않도록 보호해야 합니다(MUST). 권장하는 방법 중 하나는 이러한 key를 담은 JWK나 JWK Set의 값을 JWE의 plaintext로 사용해 암호화하는 것입니다. 물론 이를 위해서는 <span></span>비공개 key 정보를 의도한 당사자에게 암호화해 전달하는 데 쓰는 key를 안전하게 얻을 방법과, 그 당사자가 이에 대응하는 복호화 key를 안전하게 얻을 방법이 있어야 합니다.</p><span></span><span></span><span></span><p>private key와 symmetric key의 보호, key 사용, 정보 유출에 관한 RFC 3447 [RFC3447] 및 RFC 6030 [RFC6030]의 보안 고려 사항은 이 명세에도 적용됩니다.</p><span></span><h3 id="st-heading-0040">9.3. RSA private key의 표현과 blinding</h3><span></span><p>일부 timing attack에 대한 방어책인 RSA key blinding 연산 [Kocher]에는 RSA key 값 "n", "e", "d"가 모두 필요합니다. 그러나 RSA private key를 표현하는 방식 중에는 public exponent "e"를 포함하지 않고 modulus "n"과 private exponent "d"만 포함하는 것도 있습니다. 예를 들어 Java RSAPrivateKeySpec API는 public exponent "e"를 매개변수로 받지 않습니다. RSA key blinding을 사용할 수 있도록 이런 표현 방식은 피하는 것이 좋습니다. Java에서는 대신 RSAPrivateCrtKeySpec API를 사용할 수 있습니다. "Handbook of Applied Cryptography" [HAC]의 8.2.2(i)절에서는 필요한 경우 "n", "e", "d"만으로 나머지 RSA private key 매개변수를 계산하는 방법을 설명합니다.</p><span></span><h3 id="st-heading-0041">9.4. key entropy와 난수</h3><span></span><p>key entropy와 난수에 관한 보안 고려 사항은 [JWS]의 10.1절을 참조합니다.</p><span></span><h2 id="st-heading-0042">10. 참고 문헌</h2><span></span><h3 id="st-heading-0043">10.1. 규범 참고 문헌</h3><span></span><pre>   [ECMAScript]
+              Ecma International, "ECMAScript Language Specification,
+              5.1 Edition", ECMA Standard 262, June 2011,
+              &lt;<code>http://www.ecma-international.org/ecma-262/5.1/
+              ECMA-262.pdf</code>&gt;.
+</pre><span></span><pre>   [IANA.MediaTypes]
+              Internet Assigned Numbers Authority (IANA), "Media Types",
+              &lt;http://www.iana.org/assignments/media-types&gt;.
+</pre><span></span><pre>   [ITU.X690.1994]
+              International Telecommunications Union, "Information
+              Technology - ASN.1 encoding rules: Specification of Basic
+              Encoding Rules (BER), Canonical Encoding Rules (CER) and
+              Distinguished Encoding Rules (DER)", ITU-T Recommendation
+              X.690, 1994.
+</pre><span></span><span></span><pre>   [JWA]      Jones, M., "JSON Web Algorithms (JWA)", RFC 7518,
+              DOI 10.17487/RFC7518, May 2015,
+              &lt;http://www.rfc-editor.org/info/rfc7518&gt;.
+</pre><span></span><pre>   [JWE]      Jones, M. and J. Hildebrand, "JSON Web Encryption (JWE)",
+              RFC 7516, DOI 10.17487/RFC7516, May 2015,
+              &lt;http://www.rfc-editor.org/info/rfc7516&gt;.
+</pre><span></span><pre>   [JWS]      Jones, M., Bradley, J., and N. Sakimura, "JSON Web
+              Signature (JWS)", RFC 7515, DOI 10.17487/RFC7515, May
+              2015, &lt;http://www.rfc-editor.org/info/rfc7515&gt;.
+</pre><span></span><pre>   [RFC20]    Cerf, V., "ASCII format for Network Interchange", STD 80,
+              RFC 20, DOI 10.17487/RFC0020, October 1969,
+              &lt;http://www.rfc-editor.org/info/rfc20&gt;.
+</pre><span></span><pre>   [RFC2046]  Freed, N. and N. Borenstein, "Multipurpose Internet Mail
+              Extensions (MIME) Part Two: Media Types", RFC 2046,
+              DOI 10.17487/RFC2046, November 1996,
+              &lt;http://www.rfc-editor.org/info/rfc2046&gt;.
+</pre><span></span><pre>   [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
+              Requirement Levels", BCP 14, RFC 2119,
+              DOI 10.17487/RFC2119, March 1997,
+              &lt;http://www.rfc-editor.org/info/rfc2119&gt;.
+</pre><span></span><pre>   [RFC2818]  Rescorla, E., "HTTP Over TLS", RFC 2818,
+              DOI 10.17487/RFC2818, May 2000,
+              &lt;http://www.rfc-editor.org/info/rfc2818&gt;.
+</pre><span></span><pre>   [RFC3629]  Yergeau, F., "UTF-8, a transformation format of ISO
+              10646", STD 63, RFC 3629, DOI 10.17487/RFC3629, November
+              2003, &lt;http://www.rfc-editor.org/info/rfc3629&gt;.
+</pre><span></span><pre>   [RFC3986]  Berners-Lee, T., Fielding, R., and L. Masinter, "Uniform
+              Resource Identifier (URI): Generic Syntax", STD 66,
+              RFC 3986, DOI 10.17487/RFC3986, January 2005,
+              &lt;http://www.rfc-editor.org/info/rfc3986&gt;.
+</pre><span></span><pre>   [RFC4648]  Josefsson, S., "The Base16, Base32, and Base64 Data
+              Encodings", RFC 4648, DOI 10.17487/RFC4648, October 2006,
+              &lt;http://www.rfc-editor.org/info/rfc4648&gt;.
+</pre><span></span><pre>   [RFC4945]  Korver, B., "The Internet IP Security PKI Profile of
+              IKEv1/ISAKMP, IKEv2, and PKIX", RFC 4945,
+              DOI 10.17487/RFC4945, August 2007,
+              &lt;http://www.rfc-editor.org/info/rfc4945&gt;.
+</pre><span></span><span></span><pre>   [RFC4949]  Shirey, R., "Internet Security Glossary, Version 2",
+              FYI 36, RFC 4949, DOI 10.17487/RFC4949, August 2007,
+              &lt;http://www.rfc-editor.org/info/rfc4949&gt;.
+</pre><span></span><pre>   [RFC5246]  Dierks, T. and E. Rescorla, "The Transport Layer Security
+              (TLS) Protocol Version 1.2", RFC 5246,
+              DOI 10.17487/RFC5246, August 2008,
+              &lt;http://www.rfc-editor.org/info/rfc5246&gt;.
+</pre><span></span><pre>   [RFC5280]  Cooper, D., Santesson, S., Farrell, S., Boeyen, S.,
+              Housley, R., and W. Polk, "Internet X.509 Public Key
+              Infrastructure Certificate and Certificate Revocation List
+              (CRL) Profile", RFC 5280, DOI 10.17487/RFC5280, May 2008,
+              &lt;http://www.rfc-editor.org/info/rfc5280&gt;.
+</pre><span></span><pre>   [RFC6125]  Saint-Andre, P. and J. Hodges, "Representation and
+              Verification of Domain-Based Application Service Identity
+              within Internet Public Key Infrastructure Using X.509
+              (PKIX) Certificates in the Context of Transport Layer
+              Security (TLS)", RFC 6125, DOI 10.17487/RFC6125, March
+              2011, &lt;http://www.rfc-editor.org/info/rfc6125&gt;.
+</pre><span></span><pre>   [RFC7159]  Bray, T., Ed., "The JavaScript Object Notation (JSON) Data
+              Interchange Format", RFC 7159, DOI 10.17487/RFC7159, March
+              2014, &lt;http://www.rfc-editor.org/info/rfc7159&gt;.
+</pre><span></span><pre>   [UNICODE]  The Unicode Consortium, "The Unicode Standard",
+              &lt;http://www.unicode.org/versions/latest/&gt;.
+</pre><span></span><h3 id="st-heading-0044">10.2. 참고용 문헌</h3><span></span><pre>   [DSS]      National Institute of Standards and Technology (NIST),
+              "Digital Signature Standard (DSS)", FIPS PUB 186-4, July
+              2013, &lt;<code>http://nvlpubs.nist.gov/nistpubs/FIPS/
+              NIST.FIPS.186-4.pdf</code>&gt;.
+</pre><span></span><pre>   [HAC]      Menezes, A., van Oorschot, P., and S. Vanstone, "Handbook
+              of Applied Cryptography", CRC Press, October 1996,
+              &lt;http://cacr.uwaterloo.ca/hac/&gt;.
+</pre><span></span><pre>   [JWT]      Jones, M., Bradley, J., and N. Sakimura, "JSON Web Token
+              (JWT)", RFC 7519, DOI 10.17487/RFC7519, May 2015,
+              &lt;http://www.rfc-editor.org/info/rfc7519&gt;.
+</pre><span></span><span></span><pre>   [Kocher]   Kocher, P., "Timing Attacks on Implementations of
+              Diffe-Hellman, RSA, DSS, and Other Systems", In
+              Proceedings of the 16th Annual International Cryptology
+              Conference Advances in Cryptology, Springer-Verlag, pp.
+              104-113, 1996.
+</pre><span></span><pre>   [MagicSignatures]
+              Panzer, J., Ed., Laurie, B., and D. Balfanz, "Magic
+              Signatures", January 2011,
+              &lt;<code>http://salmon-protocol.googlecode.com/svn/trunk/
+              draft-panzer-magicsig-01.html</code>&gt;.
+</pre><span></span><pre>   [RFC3447]  Jonsson, J. and B. Kaliski, "Public-Key Cryptography
+              Standards (PKCS) #1: RSA Cryptography Specifications
+              Version 2.1", RFC 3447, DOI 10.17487/RFC3447, February
+              2003, &lt;http://www.rfc-editor.org/info/rfc3447&gt;.
+</pre><span></span><pre>   [RFC5226]  Narten, T. and H. Alvestrand, "Guidelines for Writing an
+              IANA Considerations Section in RFCs", BCP 26, RFC 5226,
+              DOI 10.17487/RFC5226, May 2008,
+              &lt;http://www.rfc-editor.org/info/rfc5226&gt;.
+</pre><span></span><pre>   [RFC6030]  Hoyer, P., Pei, M., and S. Machani, "Portable Symmetric
+              Key Container (PSKC)", RFC 6030, DOI 10.17487/RFC6030,
+              October 2010, &lt;http://www.rfc-editor.org/info/rfc6030&gt;.
+</pre><span></span><pre>   [RFC6838]  Freed, N., Klensin, J., and T. Hansen, "Media Type
+              Specifications and Registration Procedures", BCP 13,
+              RFC 6838, DOI 10.17487/RFC6838, January 2013,
+              &lt;http://www.rfc-editor.org/info/rfc6838&gt;.
+</pre><span></span><pre>   [W3C.CR-WebCryptoAPI-20141211]
+              Sleevi, R. and M. Watson, "Web Cryptography API", World
+              Wide Web Consortium Candidate Recommendation
+              CR-WebCryptoAPI-20141211, December 2014,
+              &lt;http://www.w3.org/TR/2014/CR-WebCryptoAPI-20141211/&gt;.
+</pre><span></span><pre>   [W3C.NOTE-xmldsig-core2-20130411]
+              Eastlake, D., Reagle, J., Solo, D., Hirsch, F., Roessler,
+              T., Yiu, K., Datta, P., and S. Cantor, "XML Signature
+              Syntax and Processing Version 2.0", World Wide Web
+              Consortium Note NOTE-xmldsig-core2-20130411, April 2013,
+              &lt;http://www.w3.org/TR/2013/NOTE-xmldsig-core2-20130411/&gt;.
+</pre><span></span><span></span><h2 id="st-heading-0045"><span>부록 A. JSON Web Key Set 예시</span></h2><span></span><h3 id="st-heading-0046">A.1. public key 예시</h3><span></span><p>아래 JWK Set 예시에는 JWK로 표현한 public key 두 개가 들어 있습니다. 하나는 Elliptic Curve 알고리즘을, 다른 하나는 RSA 알고리즘을 사용합니다. 첫 번째 JWK는 해당 key를 암호화에 사용하도록 지정하고, 두 번째 JWK는 해당 key를 "RS256" 알고리즘과 함께 사용하도록 지정합니다. 두 JWK 모두 해당 key를 찾을 때 사용할 key ID를 제공합니다. 두 경우 모두 정수는 big-endian 표현을 base64url로 인코딩한 값으로 나타냅니다. (값 안의 줄바꿈은 표시를 위해서만 넣었습니다.)</p><span></span><pre>     {"keys":
+       [
+         {"kty":"EC",
+          "crv":"P-256",
+          "x":"MKBCTNIcKUSDii11ySs3526iDZ8AiTo7Tu6KPAqv7D4",
+          "y":"4Etl6SRW2YiLUrN5vfvVHuhp7x8PxltmWWlbbM4IFyM",
+          "use":"enc",
+          "kid":"1"},
+
+         {"kty":"RSA",
+          "n": "0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx
+     4cbbfAAtVT86zwu1RK7aPFFxuhDR1L6tSoc_BJECPebWKRXjBZCiFV4n3oknjhMs
+     tn64tZ_2W-5JsGY4Hc5n9yBXArwl93lqt7_RN5w6Cf0h4QyQ5v-65YGjQR0_FDW2
+     QvzqY368QQMicAtaSqzs8KJZgnYb9c7d0zgdAZHzu6qMQvRL5hajrn1n91CbOpbI
+     SD08qNLyrdkt-bFTWhAI4vMQFh6WeZu0fM4lFd2NcRwr3XPksINHaQ-G_xBniIqb
+     w0Ls1jF44-csFCur-kEgU8awapJzKnqDKgw",
+          "e":"AQAB",
+          "alg":"RS256",
+          "kid":"2011-04-29"}
+       ]
+     }
+</pre><span></span><h3 id="st-heading-0047">A.2. private key 예시</h3><span></span><p>아래 JWK Set 예시에는 public key 값과 private key 값을 모두 담은 JWK 두 개가 들어 있습니다. 하나는 Elliptic Curve 알고리즘을, 다른 하나는 RSA 알고리즘을 사용합니다. 이 예시는 앞 절의 예시에 private key 값을 추가한 것입니다. (값 안의 줄바꿈은 표시를 위해서만 넣었습니다.)</p><span></span><span></span><pre>     {"keys":
+       [
+         {"kty":"EC",
+          "crv":"P-256",
+          "x":"MKBCTNIcKUSDii11ySs3526iDZ8AiTo7Tu6KPAqv7D4",
+          "y":"4Etl6SRW2YiLUrN5vfvVHuhp7x8PxltmWWlbbM4IFyM",
+          "d":"870MB6gfuTJ4HtUnUvYMyJpr5eUZNP4Bk43bVdj3eAE",
+          "use":"enc",
+          "kid":"1"},
+
+         {"kty":"RSA",
+          "n":"0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx4
+     cbbfAAtVT86zwu1RK7aPFFxuhDR1L6tSoc_BJECPebWKRXjBZCiFV4n3oknjhMst
+     n64tZ_2W-5JsGY4Hc5n9yBXArwl93lqt7_RN5w6Cf0h4QyQ5v-65YGjQR0_FDW2Q
+     vzqY368QQMicAtaSqzs8KJZgnYb9c7d0zgdAZHzu6qMQvRL5hajrn1n91CbOpbIS
+     D08qNLyrdkt-bFTWhAI4vMQFh6WeZu0fM4lFd2NcRwr3XPksINHaQ-G_xBniIqbw
+     0Ls1jF44-csFCur-kEgU8awapJzKnqDKgw",
+          "e":"AQAB",
+          "d":"X4cTteJY_gn4FYPsXB8rdXix5vwsg1FLN5E3EaG6RJoVH-HLLKD9
+     M7dx5oo7GURknchnrRweUkC7hT5fJLM0WbFAKNLWY2vv7B6NqXSzUvxT0_YSfqij
+     wp3RTzlBaCxWp4doFk5N2o8Gy_nHNKroADIkJ46pRUohsXywbReAdYaMwFs9tv8d
+     _cPVY3i07a3t8MN6TNwm0dSawm9v47UiCl3Sk5ZiG7xojPLu4sbg1U2jx4IBTNBz
+     nbJSzFHK66jT8bgkuqsk0GjskDJk19Z4qwjwbsnn4j2WBii3RL-Us2lGVkY8fkFz
+     me1z0HbIkfz0Y6mqnOYtqc0X4jfcKoAC8Q",
+          "p":"83i-7IvMGXoMXCskv73TKr8637FiO7Z27zv8oj6pbWUQyLPQBQxtPV
+     nwD20R-60eTDmD2ujnMt5PoqMrm8RfmNhVWDtjjMmCMjOpSXicFHj7XOuVIYQyqV
+     WlWEh6dN36GVZYk93N8Bc9vY41xy8B9RzzOGVQzXvNEvn7O0nVbfs",
+          "q":"3dfOR9cuYq-0S-mkFLzgItgMEfFzB2q3hWehMuG0oCuqnb3vobLyum
+     qjVZQO1dIrdwgTnCdpYzBcOfW5r370AFXjiWft_NGEiovonizhKpo9VVS78TzFgx
+     kIdrecRezsZ-1kYd_s1qDbxtkDEgfAITAG9LUnADun4vIcb6yelxk",
+          "dp":"G4sPXkc6Ya9y8oJW9_ILj4xuppu0lzi_H7VTkS8xj5SdX3coE0oim
+     YwxIi2emTAue0UOa5dpgFGyBJ4c8tQ2VF402XRugKDTP8akYhFo5tAA77Qe_Nmtu
+     YZc3C3m3I24G2GvR5sSDxUyAN2zq8Lfn9EUms6rY3Ob8YeiKkTiBj0",
+          "dq":"s9lAH9fggBsoFR8Oac2R_E2gw282rT2kGOAhvIllETE1efrA6huUU
+     vMfBcMpn8lqeW6vzznYY5SSQF7pMdC_agI3nG8Ibp1BUb0JUiraRNqUfLhcQb_d9
+     GF4Dh7e74WbRsobRonujTYN1xCaP6TO61jvWrX-L18txXw494Q_cgk",
+          "qi":"GyM_p6JrXySiz1toFgKbWV-JdI3jQ4ypu9rbMWx3rQJBfmt0FoYzg
+     UIZEVFEcOqwemRN81zoDAaa-Bk0KWNGDjJHZDdDmFhW3AN7lI-puxk_mHZGJ11rx
+     yR8O55XLSe3SPmRfKwZI6yU24ZxvQKFYItdldUKGzO6Ia6zTKhAVRU",
+          "alg":"RS256",
+          "kid":"2011-04-29"}
+       ]
+     }
+</pre><span></span><span></span><h3 id="st-heading-0048">A.3. symmetric key 예시</h3><span></span><p>아래 JWK Set 예시에는 JWK로 표현한 symmetric key 두 개가 들어 있습니다. 하나는 AES Key Wrap 알고리즘과 함께 쓰도록 지정된 key이고, 다른 하나는 HMAC key입니다. (값 안의 줄바꿈은 표시를 위해서만 넣었습니다.)</p><span></span><pre>     {"keys":
+       [
+         {"kty":"oct",
+          "alg":"A128KW",
+          "k":"GawgguFyGrWKav7AX4VKUg"},
+
+         {"kty":"oct",
+          "k":"AyM1SysPpbyDfgZld3umj1qzKObwVMkoqQ-EstJQLr_T-1qS0gZH75
+     aKtMN3Yj0iPS4hcgUuTwjAzZr1Z9CAow",
+          "kid":"HMAC key used in JWS spec Appendix A.1 example"}
+       ]
+     }
+</pre><span></span><span></span><h2 id="st-heading-0049"><span>부록 B. "x5c" (X.509 Certificate Chain) 매개변수 사용 예시</span></h2><span></span><p>아래 JWK 예시는 같은 RSA signing key를 RSA public key로도 표현하고 "x5c" 매개변수를 사용한 X.509 certificate로도 표현합니다. (값 안의 줄바꿈은 표시를 위해서만 넣었습니다.)</p><span></span><pre>     {"kty":"RSA",
+      "use":"sig",
+      "kid":"1b94c",
+      "n":"vrjOfz9Ccdgx5nQudyhdoR17V-IubWMeOZCwX_jj0hgAsz2J_pqYW08
+      PLbK_PdiVGKPrqzmDIsLI7sA25VEnHU1uCLNwBuUiCO11_-7dYbsr4iJmG0Q
+      u2j8DsVyT1azpJC_NG84Ty5KKthuCaPod7iI7w0LK9orSMhBEwwZDCxTWq4a
+      YWAchc8t-emd9qOvWtVMDC2BXksRngh6X5bUYLy6AyHKvj-nUy1wgzjYQDwH
+      MTplCoLtU-o-8SNnZ1tmRoGE9uJkBLdh5gFENabWnU5m1ZqZPdwS-qo-meMv
+      VfJb6jJVWRpl2SUtCnYG2C32qvbWbjZ_jBPD5eunqsIo1vQ",
+      "e":"AQAB",
+      "x5c":
+       ["MIIDQjCCAiqgAwIBAgIGATz/FuLiMA0GCSqGSIb3DQEBBQUAMGIxCzAJB
+       gNVBAYTAlVTMQswCQYDVQQIEwJDTzEPMA0GA1UEBxMGRGVudmVyMRwwGgYD
+       VQQKExNQaW5nIElkZW50aXR5IENvcnAuMRcwFQYDVQQDEw5CcmlhbiBDYW1
+       wYmVsbDAeFw0xMzAyMjEyMzI5MTVaFw0xODA4MTQyMjI5MTVaMGIxCzAJBg
+       NVBAYTAlVTMQswCQYDVQQIEwJDTzEPMA0GA1UEBxMGRGVudmVyMRwwGgYDV
+       QQKExNQaW5nIElkZW50aXR5IENvcnAuMRcwFQYDVQQDEw5CcmlhbiBDYW1w
+       YmVsbDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL64zn8/QnH
+       YMeZ0LncoXaEde1fiLm1jHjmQsF/449IYALM9if6amFtPDy2yvz3YlRij66
+       s5gyLCyO7ANuVRJx1NbgizcAblIgjtdf/u3WG7K+IiZhtELto/A7Fck9Ws6
+       SQvzRvOE8uSirYbgmj6He4iO8NCyvaK0jIQRMMGQwsU1quGmFgHIXPLfnpn
+       fajr1rVTAwtgV5LEZ4Iel+W1GC8ugMhyr4/p1MtcIM42EA8BzE6ZQqC7VPq
+       PvEjZ2dbZkaBhPbiZAS3YeYBRDWm1p1OZtWamT3cEvqqPpnjL1XyW+oyVVk
+       aZdklLQp2Btgt9qr21m42f4wTw+Xrp6rCKNb0CAwEAATANBgkqhkiG9w0BA
+       QUFAAOCAQEAh8zGlfSlcI0o3rYDPBB07aXNswb4ECNIKG0CETTUxmXl9KUL
+       +9gGlqCz5iWLOgWsnrcKcY0vXPG9J1r9AqBNTqNgHq2G03X09266X5CpOe1
+       zFo+Owb1zxtp3PehFdfQJ610CDLEaS9V9Rqp17hCyybEpOGVwe8fnk+fbEL
+       2Bo3UPGrpsHzUoaGpDftmWssZkhpBJKVMJyf/RuP2SmmaIzmnw9JiSlYhzo
+       4tpzd5rFXhjRbg4zW9C+2qok+2+qDM1iJ684gPHMIY8aLWrdgQTxkumGmTq
+       gawR+N5MDtdPTEQ0XfIBc2cJEUyMTY5MPvACWpkA6SdS4xSvdXK3IVfOWA=="]
+     }
+</pre><span></span><h2 id="st-heading-0050"><span>부록 C. 암호화된 RSA private key 예시</span></h2><span></span><p>이 예시에서는 key 암호화에 "PBES2-HS256+A128KW"를, 콘텐츠 암호화에 "A128CBC+HS256"를 사용해 수신자에게 전달할 RSA private key를 암호화합니다.</p><span></span><p>참고: 별도로 표시하지 않는 한, 모든 줄바꿈은 읽기 쉽도록 넣은 것입니다.</p><span></span><span></span><h3 id="st-heading-0051">C.1. plaintext RSA private key</h3><span></span><p>아래는 authenticated encryption 연산에서 plaintext로 사용하는 RSA key를 JWK 형식으로 나타낸 것입니다. (값 안의 줄바꿈은 표시를 위해서만 넣었습니다.)</p><span></span><pre>     {
+      "kty":"RSA",
+      "kid":"juliet@capulet.lit",
+      "use":"enc",
+      "n":"t6Q8PWSi1dkJj9hTP8hNYFlvadM7DflW9mWepOJhJ66w7nyoK1gPNqFMSQRy
+           O125Gp-TEkodhWr0iujjHVx7BcV0llS4w5ACGgPrcAd6ZcSR0-Iqom-QFcNP
+           8Sjg086MwoqQU_LYywlAGZ21WSdS_PERyGFiNnj3QQlO8Yns5jCtLCRwLHL0
+           Pb1fEv45AuRIuUfVcPySBWYnDyGxvjYGDSM-AqWS9zIQ2ZilgT-GqUmipg0X
+           OC0Cc20rgLe2ymLHjpHciCKVAbY5-L32-lSeZO-Os6U15_aXrk9Gw8cPUaX1
+           _I8sLGuSiVdt3C_Fn2PZ3Z8i744FPFGGcG1qs2Wz-Q",
+      "e":"AQAB",
+      "d":"GRtbIQmhOZtyszfgKdg4u_N-R_mZGU_9k7JQ_jn1DnfTuMdSNprTeaSTyWfS
+           NkuaAwnOEbIQVy1IQbWVV25NY3ybc_IhUJtfri7bAXYEReWaCl3hdlPKXy9U
+           vqPYGR0kIXTQRqns-dVJ7jahlI7LyckrpTmrM8dWBo4_PMaenNnPiQgO0xnu
+           ToxutRZJfJvG4Ox4ka3GORQd9CsCZ2vsUDmsXOfUENOyMqADC6p1M3h33tsu
+           rY15k9qMSpG9OX_IJAXmxzAh_tWiZOwk2K4yxH9tS3Lq1yX8C1EWmeRDkK2a
+           hecG85-oLKQt5VEpWHKmjOi_gJSdSgqcN96X52esAQ",
+      "p":"2rnSOV4hKSN8sS4CgcQHFbs08XboFDqKum3sc4h3GRxrTmQdl1ZK9uw-PIHf
+           QP0FkxXVrx-WE-ZEbrqivH_2iCLUS7wAl6XvARt1KkIaUxPPSYB9yk31s0Q8
+           UK96E3_OrADAYtAJs-M3JxCLfNgqh56HDnETTQhH3rCT5T3yJws",
+      "q":"1u_RiFDP7LBYh3N4GXLT9OpSKYP0uQZyiaZwBtOCBNJgQxaj10RWjsZu0c6I
+           edis4S7B_coSKB0Kj9PaPaBzg-IySRvvcQuPamQu66riMhjVtG6TlV8CLCYK
+           rYl52ziqK0E_ym2QnkwsUX7eYTB7LbAHRK9GqocDE5B0f808I4s",
+      "dp":"KkMTWqBUefVwZ2_Dbj1pPQqyHSHjj90L5x_MOzqYAJMcLMZtbUtwKqvVDq3
+           tbEo3ZIcohbDtt6SbfmWzggabpQxNxuBpoOOf_a_HgMXK_lhqigI4y_kqS1w
+           Y52IwjUn5rgRrJ-yYo1h41KR-vz2pYhEAeYrhttWtxVqLCRViD6c",
+      "dq":"AvfS0-gRxvn0bwJoMSnFxYcK1WnuEjQFluMGfwGitQBWtfZ1Er7t1xDkbN9
+           GQTB9yqpDoYaN06H7CFtrkxhJIBQaj6nkF5KKS3TQtQ5qCzkOkmxIe3KRbBy
+           mXxkb5qwUpX5ELD5xFc6FeiafWYY63TmmEAu_lRFCOJ3xDea-ots",
+      "qi":"lSQi-w9CpyUReMErP1RsBLk7wNtOvs5EQpPqmuMvqW57NBUczScEoPwmUqq
+           abu9V0-Py4dQ57_bapoKRu1R90bvuFnU63SHWEFglZQvJDMeAvmj4sm-Fp0o
+           Yu_neotgQ0hzbI5gry7ajdYy9-2lNx_76aBZoOUu9HCJ-UsfSOI8"
+     }
+</pre><span></span><p>이 예시에서 사용한 plaintext를 나타내는 octet을 JSON 배열 표기법으로 쓰면 다음과 같습니다.</p><span></span><pre>   [123, 34, 107, 116, 121, 34, 58, 34, 82, 83, 65, 34, 44, 34, 107,
+   105, 100, 34, 58, 34, 106, 117, 108, 105, 101, 116, 64, 99, 97, 112,
+   117, 108, 101, 116, 46, 108, 105, 116, 34, 44, 34, 117, 115, 101, 34,
+   58, 34, 101, 110, 99, 34, 44, 34, 110, 34, 58, 34, 116, 54, 81, 56,
+   80, 87, 83, 105, 49, 100, 107, 74, 106, 57, 104, 84, 80, 56, 104, 78,
+</pre><span></span><span></span><pre>   89, 70, 108, 118, 97, 100, 77, 55, 68, 102, 108, 87, 57, 109, 87,
+   101, 112, 79, 74, 104, 74, 54, 54, 119, 55, 110, 121, 111, 75, 49,
+   103, 80, 78, 113, 70, 77, 83, 81, 82, 121, 79, 49, 50, 53, 71, 112,
+   45, 84, 69, 107, 111, 100, 104, 87, 114, 48, 105, 117, 106, 106, 72,
+   86, 120, 55, 66, 99, 86, 48, 108, 108, 83, 52, 119, 53, 65, 67, 71,
+   103, 80, 114, 99, 65, 100, 54, 90, 99, 83, 82, 48, 45, 73, 113, 111,
+   109, 45, 81, 70, 99, 78, 80, 56, 83, 106, 103, 48, 56, 54, 77, 119,
+   111, 113, 81, 85, 95, 76, 89, 121, 119, 108, 65, 71, 90, 50, 49, 87,
+   83, 100, 83, 95, 80, 69, 82, 121, 71, 70, 105, 78, 110, 106, 51, 81,
+   81, 108, 79, 56, 89, 110, 115, 53, 106, 67, 116, 76, 67, 82, 119, 76,
+   72, 76, 48, 80, 98, 49, 102, 69, 118, 52, 53, 65, 117, 82, 73, 117,
+   85, 102, 86, 99, 80, 121, 83, 66, 87, 89, 110, 68, 121, 71, 120, 118,
+   106, 89, 71, 68, 83, 77, 45, 65, 113, 87, 83, 57, 122, 73, 81, 50,
+   90, 105, 108, 103, 84, 45, 71, 113, 85, 109, 105, 112, 103, 48, 88,
+   79, 67, 48, 67, 99, 50, 48, 114, 103, 76, 101, 50, 121, 109, 76, 72,
+   106, 112, 72, 99, 105, 67, 75, 86, 65, 98, 89, 53, 45, 76, 51, 50,
+   45, 108, 83, 101, 90, 79, 45, 79, 115, 54, 85, 49, 53, 95, 97, 88,
+   114, 107, 57, 71, 119, 56, 99, 80, 85, 97, 88, 49, 95, 73, 56, 115,
+   76, 71, 117, 83, 105, 86, 100, 116, 51, 67, 95, 70, 110, 50, 80, 90,
+   51, 90, 56, 105, 55, 52, 52, 70, 80, 70, 71, 71, 99, 71, 49, 113,
+   115, 50, 87, 122, 45, 81, 34, 44, 34, 101, 34, 58, 34, 65, 81, 65,
+   66, 34, 44, 34, 100, 34, 58, 34, 71, 82, 116, 98, 73, 81, 109, 104,
+   79, 90, 116, 121, 115, 122, 102, 103, 75, 100, 103, 52, 117, 95, 78,
+   45, 82, 95, 109, 90, 71, 85, 95, 57, 107, 55, 74, 81, 95, 106, 110,
+   49, 68, 110, 102, 84, 117, 77, 100, 83, 78, 112, 114, 84, 101, 97,
+   83, 84, 121, 87, 102, 83, 78, 107, 117, 97, 65, 119, 110, 79, 69, 98,
+   73, 81, 86, 121, 49, 73, 81, 98, 87, 86, 86, 50, 53, 78, 89, 51, 121,
+   98, 99, 95, 73, 104, 85, 74, 116, 102, 114, 105, 55, 98, 65, 88, 89,
+   69, 82, 101, 87, 97, 67, 108, 51, 104, 100, 108, 80, 75, 88, 121, 57,
+   85, 118, 113, 80, 89, 71, 82, 48, 107, 73, 88, 84, 81, 82, 113, 110,
+   115, 45, 100, 86, 74, 55, 106, 97, 104, 108, 73, 55, 76, 121, 99,
+   107, 114, 112, 84, 109, 114, 77, 56, 100, 87, 66, 111, 52, 95, 80,
+   77, 97, 101, 110, 78, 110, 80, 105, 81, 103, 79, 48, 120, 110, 117,
+   84, 111, 120, 117, 116, 82, 90, 74, 102, 74, 118, 71, 52, 79, 120,
+   52, 107, 97, 51, 71, 79, 82, 81, 100, 57, 67, 115, 67, 90, 50, 118,
+   115, 85, 68, 109, 115, 88, 79, 102, 85, 69, 78, 79, 121, 77, 113, 65,
+   68, 67, 54, 112, 49, 77, 51, 104, 51, 51, 116, 115, 117, 114, 89, 49,
+   53, 107, 57, 113, 77, 83, 112, 71, 57, 79, 88, 95, 73, 74, 65, 88,
+   109, 120, 122, 65, 104, 95, 116, 87, 105, 90, 79, 119, 107, 50, 75,
+   52, 121, 120, 72, 57, 116, 83, 51, 76, 113, 49, 121, 88, 56, 67, 49,
+   69, 87, 109, 101, 82, 68, 107, 75, 50, 97, 104, 101, 99, 71, 56, 53,
+   45, 111, 76, 75, 81, 116, 53, 86, 69, 112, 87, 72, 75, 109, 106, 79,
+   105, 95, 103, 74, 83, 100, 83, 103, 113, 99, 78, 57, 54, 88, 53, 50,
+   101, 115, 65, 81, 34, 44, 34, 112, 34, 58, 34, 50, 114, 110, 83, 79,
+   86, 52, 104, 75, 83, 78, 56, 115, 83, 52, 67, 103, 99, 81, 72, 70,
+   98, 115, 48, 56, 88, 98, 111, 70, 68, 113, 75, 117, 109, 51, 115, 99,
+   52, 104, 51, 71, 82, 120, 114, 84, 109, 81, 100, 108, 49, 90, 75, 57,
+   117, 119, 45, 80, 73, 72, 102, 81, 80, 48, 70, 107, 120, 88, 86, 114,
+</pre><span></span><span></span><pre>   120, 45, 87, 69, 45, 90, 69, 98, 114, 113, 105, 118, 72, 95, 50, 105,
+   67, 76, 85, 83, 55, 119, 65, 108, 54, 88, 118, 65, 82, 116, 49, 75,
+   107, 73, 97, 85, 120, 80, 80, 83, 89, 66, 57, 121, 107, 51, 49, 115,
+   48, 81, 56, 85, 75, 57, 54, 69, 51, 95, 79, 114, 65, 68, 65, 89, 116,
+   65, 74, 115, 45, 77, 51, 74, 120, 67, 76, 102, 78, 103, 113, 104, 53,
+   54, 72, 68, 110, 69, 84, 84, 81, 104, 72, 51, 114, 67, 84, 53, 84,
+   51, 121, 74, 119, 115, 34, 44, 34, 113, 34, 58, 34, 49, 117, 95, 82,
+   105, 70, 68, 80, 55, 76, 66, 89, 104, 51, 78, 52, 71, 88, 76, 84, 57,
+   79, 112, 83, 75, 89, 80, 48, 117, 81, 90, 121, 105, 97, 90, 119, 66,
+   116, 79, 67, 66, 78, 74, 103, 81, 120, 97, 106, 49, 48, 82, 87, 106,
+   115, 90, 117, 48, 99, 54, 73, 101, 100, 105, 115, 52, 83, 55, 66, 95,
+   99, 111, 83, 75, 66, 48, 75, 106, 57, 80, 97, 80, 97, 66, 122, 103,
+   45, 73, 121, 83, 82, 118, 118, 99, 81, 117, 80, 97, 109, 81, 117, 54,
+   54, 114, 105, 77, 104, 106, 86, 116, 71, 54, 84, 108, 86, 56, 67, 76,
+   67, 89, 75, 114, 89, 108, 53, 50, 122, 105, 113, 75, 48, 69, 95, 121,
+   109, 50, 81, 110, 107, 119, 115, 85, 88, 55, 101, 89, 84, 66, 55, 76,
+   98, 65, 72, 82, 75, 57, 71, 113, 111, 99, 68, 69, 53, 66, 48, 102,
+   56, 48, 56, 73, 52, 115, 34, 44, 34, 100, 112, 34, 58, 34, 75, 107,
+   77, 84, 87, 113, 66, 85, 101, 102, 86, 119, 90, 50, 95, 68, 98, 106,
+   49, 112, 80, 81, 113, 121, 72, 83, 72, 106, 106, 57, 48, 76, 53, 120,
+   95, 77, 79, 122, 113, 89, 65, 74, 77, 99, 76, 77, 90, 116, 98, 85,
+   116, 119, 75, 113, 118, 86, 68, 113, 51, 116, 98, 69, 111, 51, 90,
+   73, 99, 111, 104, 98, 68, 116, 116, 54, 83, 98, 102, 109, 87, 122,
+   103, 103, 97, 98, 112, 81, 120, 78, 120, 117, 66, 112, 111, 79, 79,
+   102, 95, 97, 95, 72, 103, 77, 88, 75, 95, 108, 104, 113, 105, 103,
+   73, 52, 121, 95, 107, 113, 83, 49, 119, 89, 53, 50, 73, 119, 106, 85,
+   110, 53, 114, 103, 82, 114, 74, 45, 121, 89, 111, 49, 104, 52, 49,
+   75, 82, 45, 118, 122, 50, 112, 89, 104, 69, 65, 101, 89, 114, 104,
+   116, 116, 87, 116, 120, 86, 113, 76, 67, 82, 86, 105, 68, 54, 99, 34,
+   44, 34, 100, 113, 34, 58, 34, 65, 118, 102, 83, 48, 45, 103, 82, 120,
+   118, 110, 48, 98, 119, 74, 111, 77, 83, 110, 70, 120, 89, 99, 75, 49,
+   87, 110, 117, 69, 106, 81, 70, 108, 117, 77, 71, 102, 119, 71, 105,
+   116, 81, 66, 87, 116, 102, 90, 49, 69, 114, 55, 116, 49, 120, 68,
+   107, 98, 78, 57, 71, 81, 84, 66, 57, 121, 113, 112, 68, 111, 89, 97,
+   78, 48, 54, 72, 55, 67, 70, 116, 114, 107, 120, 104, 74, 73, 66, 81,
+   97, 106, 54, 110, 107, 70, 53, 75, 75, 83, 51, 84, 81, 116, 81, 53,
+   113, 67, 122, 107, 79, 107, 109, 120, 73, 101, 51, 75, 82, 98, 66,
+   121, 109, 88, 120, 107, 98, 53, 113, 119, 85, 112, 88, 53, 69, 76,
+   68, 53, 120, 70, 99, 54, 70, 101, 105, 97, 102, 87, 89, 89, 54, 51,
+   84, 109, 109, 69, 65, 117, 95, 108, 82, 70, 67, 79, 74, 51, 120, 68,
+   101, 97, 45, 111, 116, 115, 34, 44, 34, 113, 105, 34, 58, 34, 108,
+   83, 81, 105, 45, 119, 57, 67, 112, 121, 85, 82, 101, 77, 69, 114, 80,
+   49, 82, 115, 66, 76, 107, 55, 119, 78, 116, 79, 118, 115, 53, 69, 81,
+   112, 80, 113, 109, 117, 77, 118, 113, 87, 53, 55, 78, 66, 85, 99,
+   122, 83, 99, 69, 111, 80, 119, 109, 85, 113, 113, 97, 98, 117, 57,
+   86, 48, 45, 80, 121, 52, 100, 81, 53, 55, 95, 98, 97, 112, 111, 75,
+   82, 117, 49, 82, 57, 48, 98, 118, 117, 70, 110, 85, 54, 51, 83, 72,
+   87, 69, 70, 103, 108, 90, 81, 118, 74, 68, 77, 101, 65, 118, 109,
+</pre><span></span><span></span><pre>   106, 52, 115, 109, 45, 70, 112, 48, 111, 89, 117, 95, 110, 101, 111,
+   116, 103, 81, 48, 104, 122, 98, 73, 53, 103, 114, 121, 55, 97, 106,
+   100, 89, 121, 57, 45, 50, 108, 78, 120, 95, 55, 54, 97, 66, 90, 111,
+   79, 85, 117, 57, 72, 67, 74, 45, 85, 115, 102, 83, 79, 73, 56, 34,
+   125]
+</pre><span></span><h3 id="st-heading-0052">C.2. JOSE Header</h3><span></span><p>아래 JWE Protected Header 예시는 다음 사항을 명시합니다.</p><span></span><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><code>   o</code>  PSE2-HS256+A128KW 알고리즘을 사용해 수신자에게 전달할 Content Encryption Key(콘텐츠 암호화 키)를 암호화하여 JWE Encrypted Key를 생성합니다.</p></div><span></span><div class="st-structured-item" role="listitem"><p><code>   o</code>  Salt Input ("p2s") 값은 <code>[217, 96, 147, 112, 150, 117, 70,
+      247, 127, 8, 155, 137, 174, 42, 80, 215]</code>입니다.</p></div><span></span><div class="st-structured-item" role="listitem"><p><code>   o</code>  Iteration Count ("p2c") 값은 4096입니다.</p></div><span></span><div class="st-structured-item" role="listitem"><p><code>   o</code>  AES_128_CBC_HMAC_SHA_256 알고리즘으로 plaintext에 authenticated encryption을 수행하여 ciphertext와 Authentication Tag를 생성합니다.</p></div><span></span><div class="st-structured-item" role="listitem"><p><code>   o</code>  콘텐츠 유형은 application/jwk+json입니다.</p></div></div><span></span><pre>     {
+      "alg":"PBES2-HS256+A128KW",
+      "p2s":"2WCTcJZ1Rvd_CJuJripQ1w",
+      "p2c":4096,
+      "enc":"A128CBC-HS256",
+      "cty":"jwk+json"
+     }
+</pre><span></span><p>이 JWE Protected Header를 BASE64URL(UTF8(JWE Protected Header))로 인코딩하면 다음 값을 얻습니다. (줄바꿈은 표시를 위해서만 넣었습니다.)</p><span></span><pre>     eyJhbGciOiJQQkVTMi1IUzI1NitBMTI4S1ciLCJwMnMiOiIyV0NUY0paMVJ2ZF9DSn
+     VKcmlwUTF3IiwicDJjIjo0MDk2LCJlbmMiOiJBMTI4Q0JDLUhTMjU2IiwiY3R5Ijoi
+     andrK2pzb24ifQ
+</pre><span></span><h3 id="st-heading-0053">C.3. Content Encryption Key (CEK)</h3><span></span><p>무작위 256비트 Content Encryption Key (CEK)를 생성합니다. 이 예시의 값을 JSON 배열 표기법으로 쓰면 다음과 같습니다.</p><span></span><pre>   [111, 27, 25, 52, 66, 29, 20, 78, 92, 176, 56, 240, 65, 208, 82, 112,
+   161, 131, 36, 55, 202, 236, 185, 172, 129, 23, 153, 194, 195, 48,
+   253, 182]
+</pre><span></span><span></span><h3 id="st-heading-0054">C.4. key 파생</h3><span></span><p>PBKDF2 알고리즘에 HMAC SHA-256 및 지정된 Salt와 Iteration Count 값을 사용하고, 출력 key 길이를 128비트로 요청하여 공유 passphrase에서 PBKDF2 Derived Key를 얻습니다. 이 예시에서는 다음 passphrase를 사용합니다.</p><span></span><pre>     Thus from my lips, by yours, my sin is purged.
+</pre><span></span><p>passphrase를 나타내는 octet은 다음과 같습니다.</p><span></span><pre>   [84, 104, 117, 115, 32, 102, 114, 111, 109, 32, 109, 121, 32, 108,
+   105, 112, 115, 44, 32, 98, 121, 32, 121, 111, 117, 114, 115, 44, 32,
+   109, 121, 32, 115, 105, 110, 32, 105, 115, 32, 112, 117, 114, 103,
+   101, 100, 46]
+</pre><span></span><p>Salt 값(<code>UTF8(Alg) || 0x00 || Salt Input</code>)은 다음과 같습니다.</p><span></span><pre>   [80, 66, 69, 83, 50, 45, 72, 83, 50, 53, 54, 43, 65, 49, 50, 56, 75,
+   87, 0, 217, 96, 147, 112, 150, 117, 70, 247, 127, 8, 155, 137, 174,
+   42, 80, 215].
+</pre><span></span><p>이렇게 얻은 PBKDF2 Derived Key 값은 다음과 같습니다.</p><span></span><pre>   [110, 171, 169, 92, 129, 92, 109, 117, 233, 242, 116, 233, 170, 14,
+   24, 75]
+</pre><span></span><h3 id="st-heading-0055">C.5. key 암호화</h3><span></span><p>PBKDF2 Derived Key를 이용해 "A128KW" 알고리즘으로 CEK를 암호화합니다. 이렇게 얻은 JWE Encrypted Key 값은 다음과 같습니다.</p><span></span><pre>   [78, 186, 151, 59, 11, 141, 81, 240, 213, 245, 83, 211, 53, 188, 134,
+   188, 66, 125, 36, 200, 222, 124, 5, 103, 249, 52, 117, 184, 140, 81,
+   246, 158, 161, 177, 20, 33, 245, 57, 59, 4]
+</pre><span></span><p>이 JWE Encrypted Key를 BASE64URL(JWE Encrypted Key)로 인코딩하면 다음 값을 얻습니다.</p><span></span><pre>     TrqXOwuNUfDV9VPTNbyGvEJ9JMjefAVn-TR1uIxR9p6hsRQh9Tk7BA
+</pre><span></span><h3 id="st-heading-0056">C.6. Initialization Vector</h3><span></span><p>무작위 128비트 JWE Initialization Vector를 생성합니다. 이 예시의 값은 다음과 같습니다.</p><span></span><pre>   [97, 239, 99, 214, 171, 54, 216, 57, 145, 72, 7, 93, 34, 31, 149,
+   156]
+</pre><span></span><span></span><p>이 JWE Initialization Vector를 BASE64URL(JWE Initialization Vector)로 인코딩하면 다음 값을 얻습니다.</p><span></span><pre>     Ye9j1qs22DmRSAddIh-VnA
+</pre><span></span><h3 id="st-heading-0057">C.7. Additional Authenticated Data</h3><span></span><p>암호화 매개변수인 Additional Authenticated Data를 <code>ASCII(BASE64URL(UTF8(JWE Protected Header)))</code>로 설정합니다. 그 값은 다음과 같습니다.</p><span></span><pre>   [123, 34, 97, 108, 103, 34, 58, 34, 80, 66, 69, 83, 50, 45, 72, 83,
+   50, 53, 54, 43, 65, 49, 50, 56, 75, 87, 34, 44, 34, 112, 50, 115, 34,
+   58, 34, 50, 87, 67, 84, 99, 74, 90, 49, 82, 118, 100, 95, 67, 74,
+   117, 74, 114, 105, 112, 81, 49, 119, 34, 44, 34, 112, 50, 99, 34, 58,
+   52, 48, 57, 54, 44, 34, 101, 110, 99, 34, 58, 34, 65, 49, 50, 56, 67,
+   66, 67, 45, 72, 83, 50, 53, 54, 34, 44, 34, 99, 116, 121, 34, 58, 34,
+   106, 119, 107, 43, 106, 115, 111, 110, 34, 125]
+</pre><span></span><h3 id="st-heading-0058">C.8. 콘텐츠 암호화</h3><span></span><p>CEK를 암호화 key로 삼고 위의 JWE Initialization Vector와 Additional Authenticated Data 값을 사용하여, AES_128_CBC_HMAC_SHA_256 알고리즘으로 plaintext에 authenticated encryption을 수행합니다. 이렇게 얻은 ciphertext는 다음과 같습니다.</p><span></span><pre>   [3, 8, 65, 242, 92, 107, 148, 168, 197, 159, 77, 139, 25, 97, 42,
+   131, 110, 199, 225, 56, 61, 127, 38, 64, 108, 91, 247, 167, 150, 98,
+   112, 122, 99, 235, 132, 50, 28, 46, 56, 170, 169, 89, 220, 145, 38,
+   157, 148, 224, 66, 140, 8, 169, 146, 117, 222, 54, 242, 28, 31, 11,
+   129, 227, 226, 169, 66, 117, 133, 254, 140, 216, 115, 203, 131, 60,
+   60, 47, 233, 132, 121, 13, 35, 188, 53, 19, 172, 77, 59, 54, 211,
+   158, 172, 25, 60, 111, 0, 80, 201, 158, 160, 210, 68, 55, 12, 67,
+   136, 130, 87, 216, 197, 95, 62, 20, 155, 205, 5, 140, 27, 168, 221,
+   65, 114, 78, 157, 254, 46, 206, 182, 52, 135, 87, 239, 3, 34, 186,
+   126, 220, 151, 17, 33, 237, 57, 96, 172, 183, 58, 45, 248, 103, 241,
+   142, 136, 7, 53, 16, 173, 181, 7, 93, 92, 252, 1, 53, 212, 242, 8,
+   255, 11, 239, 181, 24, 148, 136, 111, 24, 161, 244, 23, 106, 69, 157,
+   215, 243, 189, 240, 166, 169, 249, 72, 38, 201, 99, 223, 173, 229, 9,
+   222, 82, 79, 157, 176, 248, 85, 239, 121, 163, 1, 31, 48, 98, 206,
+   61, 249, 104, 216, 201, 227, 105, 48, 194, 193, 10, 36, 160, 159,
+   241, 166, 84, 54, 188, 211, 243, 242, 40, 46, 45, 193, 193, 160, 169,
+   101, 201, 1, 73, 47, 105, 142, 88, 28, 42, 132, 26, 61, 58, 63, 142,
+   243, 77, 26, 179, 153, 166, 46, 203, 208, 49, 55, 229, 34, 178, 4,
+   109, 180, 204, 204, 115, 1, 103, 193, 5, 91, 215, 214, 195, 1, 110,
+   208, 53, 144, 36, 105, 12, 54, 25, 129, 101, 15, 183, 150, 250, 147,
+   115, 227, 58, 250, 5, 128, 232, 63, 15, 14, 19, 141, 124, 253, 142,
+   137, 189, 135, 26, 44, 240, 27, 88, 132, 105, 127, 6, 71, 37, 41,
+   124, 187, 165, 140, 34, 200, 123, 80, 228, 24, 231, 176, 132, 171,
+</pre><span></span><span></span><pre>   138, 145, 152, 116, 224, 50, 141, 51, 147, 91, 186, 7, 246, 106, 217,
+   148, 244, 227, 244, 45, 220, 121, 165, 224, 148, 181, 17, 181, 128,
+   197, 101, 237, 11, 169, 229, 149, 199, 78, 56, 15, 14, 190, 91, 216,
+   222, 247, 213, 74, 40, 8, 96, 20, 168, 119, 96, 26, 24, 52, 37, 82,
+   127, 57, 176, 147, 118, 59, 7, 224, 33, 117, 72, 155, 29, 82, 26,
+   215, 189, 140, 119, 28, 152, 118, 93, 222, 194, 192, 148, 115, 83,
+   253, 216, 212, 108, 88, 83, 175, 172, 220, 97, 79, 110, 42, 223, 170,
+   161, 34, 164, 144, 193, 76, 122, 92, 160, 41, 178, 175, 6, 35, 96,
+   113, 96, 158, 90, 129, 101, 26, 45, 70, 180, 189, 230, 15, 5, 247,
+   150, 209, 94, 171, 26, 13, 142, 212, 129, 1, 176, 5, 0, 112, 203,
+   174, 185, 119, 76, 233, 189, 54, 172, 189, 245, 223, 253, 205, 12,
+   88, 9, 126, 157, 225, 90, 40, 229, 191, 63, 30, 160, 224, 69, 3, 140,
+   109, 70, 89, 37, 213, 245, 194, 210, 180, 188, 63, 210, 139, 221, 2,
+   144, 200, 20, 177, 216, 29, 227, 242, 106, 12, 135, 142, 139, 144,
+   82, 225, 162, 171, 176, 108, 99, 6, 43, 193, 161, 116, 234, 216, 1,
+   242, 21, 124, 162, 98, 205, 124, 193, 38, 12, 242, 90, 101, 76, 204,
+   184, 124, 58, 180, 16, 240, 26, 76, 195, 250, 212, 191, 185, 191, 97,
+   198, 186, 73, 225, 75, 14, 90, 123, 121, 172, 101, 50, 160, 221, 141,
+   253, 205, 126, 77, 9, 87, 198, 110, 104, 182, 141, 120, 51, 25, 232,
+   3, 32, 80, 6, 156, 8, 18, 4, 135, 221, 142, 25, 135, 2, 129, 132,
+   115, 227, 74, 141, 28, 119, 11, 141, 117, 134, 198, 62, 150, 254, 97,
+   75, 197, 251, 99, 89, 204, 224, 226, 67, 83, 175, 89, 0, 81, 29, 38,
+   207, 89, 140, 255, 197, 177, 164, 128, 62, 116, 224, 180, 109, 169,
+   28, 2, 59, 176, 130, 252, 44, 178, 81, 24, 181, 176, 75, 44, 61, 91,
+   12, 37, 21, 255, 83, 130, 197, 16, 231, 60, 217, 56, 131, 118, 168,
+   202, 58, 52, 84, 124, 162, 185, 174, 162, 226, 242, 112, 68, 246,
+   202, 16, 208, 52, 154, 58, 129, 80, 102, 33, 171, 6, 186, 177, 14,
+   195, 88, 136, 6, 0, 155, 28, 100, 162, 207, 162, 222, 117, 248, 170,
+   208, 114, 87, 31, 57, 176, 33, 57, 83, 253, 12, 168, 110, 194, 59,
+   22, 86, 48, 227, 196, 22, 176, 218, 122, 149, 21, 249, 195, 178, 174,
+   250, 20, 34, 120, 60, 139, 201, 99, 40, 18, 177, 17, 54, 54, 6, 3,
+   222, 128, 160, 88, 11, 27, 0, 81, 192, 36, 41, 169, 146, 8, 47, 64,
+   136, 28, 64, 209, 67, 135, 202, 20, 234, 182, 91, 204, 146, 195, 187,
+   0, 72, 77, 11, 111, 152, 204, 252, 177, 212, 89, 33, 50, 132, 184,
+   44, 183, 186, 19, 250, 69, 176, 201, 102, 140, 14, 143, 212, 212,
+   160, 123, 208, 185, 27, 155, 68, 77, 133, 198, 2, 126, 155, 215, 22,
+   91, 30, 217, 176, 172, 244, 156, 174, 143, 75, 90, 21, 102, 1, 160,
+   59, 253, 188, 88, 57, 185, 197, 83, 24, 22, 180, 174, 47, 207, 52, 1,
+   141, 146, 119, 233, 68, 228, 224, 228, 193, 248, 155, 202, 90, 7,
+   213, 88, 33, 108, 107, 14, 86, 8, 120, 250, 58, 142, 35, 164, 238,
+   221, 219, 35, 123, 88, 199, 192, 143, 104, 83, 17, 166, 243, 247, 11,
+   166, 67, 68, 204, 132, 23, 110, 103, 228, 14, 55, 122, 88, 57, 180,
+   178, 237, 52, 130, 214, 245, 102, 123, 67, 73, 175, 1, 127, 112, 148,
+   94, 132, 164, 197, 153, 217, 87, 25, 89, 93, 63, 22, 66, 166, 90,
+   251, 101, 10, 145, 66, 17, 124, 36, 255, 165, 226, 97, 16, 86, 112,
+   154, 88, 105, 253, 56, 209, 229, 122, 103, 51, 24, 228, 190, 3, 236,
+   48, 182, 121, 176, 140, 128, 117, 87, 251, 224, 37, 23, 248, 21, 218,
+   85, 251, 136, 84, 147, 143, 144, 46, 155, 183, 251, 89, 86, 23, 26,
+</pre><span></span><span></span><pre>   237, 100, 167, 32, 130, 173, 237, 89, 55, 110, 70, 142, 127, 65, 230,
+   208, 109, 69, 19, 253, 84, 130, 130, 193, 92, 58, 108, 150, 42, 136,
+   249, 234, 86, 241, 182, 19, 117, 246, 26, 181, 92, 101, 155, 44, 103,
+   235, 173, 30, 140, 90, 29, 183, 190, 77, 53, 206, 127, 5, 87, 8, 187,
+   184, 92, 4, 157, 22, 18, 105, 251, 39, 88, 182, 181, 103, 148, 233,
+   6, 63, 70, 188, 7, 101, 216, 127, 77, 31, 12, 233, 7, 147, 106, 30,
+   150, 77, 145, 13, 205, 48, 56, 245, 220, 89, 252, 127, 51, 180, 36,
+   31, 55, 18, 214, 230, 254, 217, 197, 65, 247, 27, 215, 117, 247, 108,
+   157, 121, 11, 63, 150, 195, 83, 6, 134, 242, 41, 24, 105, 204, 5, 63,
+   192, 14, 159, 113, 72, 140, 128, 51, 215, 80, 215, 39, 149, 94, 79,
+   128, 34, 5, 129, 82, 83, 121, 187, 37, 146, 27, 32, 177, 167, 71, 9,
+   195, 30, 199, 196, 205, 252, 207, 69, 8, 120, 27, 190, 51, 43, 75,
+   249, 234, 167, 116, 206, 203, 199, 43, 108, 87, 48, 155, 140, 228,
+   210, 85, 25, 161, 96, 67, 8, 205, 64, 39, 75, 88, 44, 238, 227, 16,
+   0, 100, 93, 129, 18, 4, 149, 50, 68, 72, 99, 35, 111, 254, 27, 102,
+   175, 108, 233, 87, 181, 44, 169, 18, 139, 79, 208, 14, 202, 192, 5,
+   162, 222, 231, 149, 24, 211, 49, 120, 101, 39, 206, 87, 147, 204,
+   200, 251, 104, 115, 5, 127, 117, 195, 79, 151, 18, 224, 52, 0, 245,
+   4, 85, 255, 103, 217, 0, 116, 198, 80, 91, 167, 192, 154, 199, 197,
+   149, 237, 51, 2, 131, 30, 226, 95, 105, 48, 68, 135, 208, 144, 120,
+   176, 145, 157, 8, 171, 80, 94, 61, 92, 92, 220, 157, 13, 138, 51, 23,
+   185, 124, 31, 77, 1, 87, 241, 43, 239, 55, 122, 86, 210, 48, 208,
+   204, 112, 144, 80, 147, 106, 219, 47, 253, 31, 134, 176, 16, 135,
+   219, 95, 17, 129, 83, 236, 125, 136, 112, 86, 228, 252, 71, 129, 218,
+   174, 156, 236, 12, 27, 159, 11, 138, 252, 253, 207, 31, 115, 214,
+   118, 239, 203, 16, 211, 205, 99, 22, 51, 163, 107, 162, 246, 199, 67,
+   127, 34, 108, 197, 53, 117, 58, 199, 3, 190, 74, 70, 190, 65, 235,
+   175, 97, 157, 215, 252, 189, 245, 100, 229, 248, 46, 90, 126, 237, 4,
+   159, 128, 58, 7, 156, 236, 69, 191, 85, 240, 179, 224, 249, 152, 49,
+   195, 223, 60, 78, 186, 157, 155, 217, 58, 105, 116, 164, 217, 111,
+   215, 150, 218, 252, 84, 86, 248, 140, 240, 226, 61, 106, 208, 95, 60,
+   163, 6, 0, 235, 253, 162, 96, 62, 234, 251, 249, 35, 21, 7, 211, 233,
+   86, 50, 33, 203, 67, 248, 60, 190, 123, 48, 167, 226, 90, 191, 71,
+   56, 183, 165, 17, 85, 76, 238, 140, 211, 168, 53, 223, 194, 4, 97,
+   149, 156, 120, 137, 76, 33, 229, 243, 194, 208, 198, 202, 139, 28,
+   114, 46, 224, 92, 254, 83, 100, 134, 158, 92, 70, 78, 61, 62, 138,
+   24, 173, 216, 66, 198, 70, 254, 47, 59, 193, 53, 6, 139, 19, 153,
+   253, 28, 199, 122, 160, 27, 67, 234, 209, 227, 139, 4, 50, 7, 178,
+   183, 89, 252, 32, 128, 137, 55, 52, 29, 89, 12, 111, 42, 181, 51,
+   170, 132, 132, 207, 170, 228, 254, 178, 213, 0, 136, 175, 8]
+</pre><span></span><p>이렇게 얻은 Authentication Tag 값은 다음과 같습니다.</p><span></span><pre>   [208, 113, 102, 132, 236, 236, 67, 223, 39, 53, 98, 99, 32, 121, 17,
+   236]
+</pre><span></span><span></span><p>이 JWE Ciphertext를 BASE64URL(JWE Ciphertext)로 인코딩하면 다음 값을 얻습니다. (줄바꿈은 표시를 위해서만 넣었습니다.)</p><span></span><pre>     AwhB8lxrlKjFn02LGWEqg27H4Tg9fyZAbFv3p5ZicHpj64QyHC44qqlZ3JEmnZTgQo
+     wIqZJ13jbyHB8LgePiqUJ1hf6M2HPLgzw8L-mEeQ0jvDUTrE07NtOerBk8bwBQyZ6g
+     0kQ3DEOIglfYxV8-FJvNBYwbqN1Bck6d_i7OtjSHV-8DIrp-3JcRIe05YKy3Oi34Z_
+     GOiAc1EK21B11c_AE11PII_wvvtRiUiG8YofQXakWd1_O98Kap-UgmyWPfreUJ3lJP
+     nbD4Ve95owEfMGLOPflo2MnjaTDCwQokoJ_xplQ2vNPz8iguLcHBoKllyQFJL2mOWB
+     wqhBo9Oj-O800as5mmLsvQMTflIrIEbbTMzHMBZ8EFW9fWwwFu0DWQJGkMNhmBZQ-3
+     lvqTc-M6-gWA6D8PDhONfP2Oib2HGizwG1iEaX8GRyUpfLuljCLIe1DkGOewhKuKkZ
+     h04DKNM5Nbugf2atmU9OP0Ldx5peCUtRG1gMVl7Qup5ZXHTjgPDr5b2N731UooCGAU
+     qHdgGhg0JVJ_ObCTdjsH4CF1SJsdUhrXvYx3HJh2Xd7CwJRzU_3Y1GxYU6-s3GFPbi
+     rfqqEipJDBTHpcoCmyrwYjYHFgnlqBZRotRrS95g8F95bRXqsaDY7UgQGwBQBwy665
+     d0zpvTasvfXf_c0MWAl-neFaKOW_Px6g4EUDjG1GWSXV9cLStLw_0ovdApDIFLHYHe
+     PyagyHjouQUuGiq7BsYwYrwaF06tgB8hV8omLNfMEmDPJaZUzMuHw6tBDwGkzD-tS_
+     ub9hxrpJ4UsOWnt5rGUyoN2N_c1-TQlXxm5oto14MxnoAyBQBpwIEgSH3Y4ZhwKBhH
+     PjSo0cdwuNdYbGPpb-YUvF-2NZzODiQ1OvWQBRHSbPWYz_xbGkgD504LRtqRwCO7CC
+     _CyyURi1sEssPVsMJRX_U4LFEOc82TiDdqjKOjRUfKK5rqLi8nBE9soQ0DSaOoFQZi
+     GrBrqxDsNYiAYAmxxkos-i3nX4qtByVx85sCE5U_0MqG7COxZWMOPEFrDaepUV-cOy
+     rvoUIng8i8ljKBKxETY2BgPegKBYCxsAUcAkKamSCC9AiBxA0UOHyhTqtlvMksO7AE
+     hNC2-YzPyx1FkhMoS4LLe6E_pFsMlmjA6P1NSge9C5G5tETYXGAn6b1xZbHtmwrPSc
+     ro9LWhVmAaA7_bxYObnFUxgWtK4vzzQBjZJ36UTk4OTB-JvKWgfVWCFsaw5WCHj6Oo
+     4jpO7d2yN7WMfAj2hTEabz9wumQ0TMhBduZ-QON3pYObSy7TSC1vVme0NJrwF_cJRe
+     hKTFmdlXGVldPxZCplr7ZQqRQhF8JP-l4mEQVnCaWGn9ONHlemczGOS-A-wwtnmwjI
+     B1V_vgJRf4FdpV-4hUk4-QLpu3-1lWFxrtZKcggq3tWTduRo5_QebQbUUT_VSCgsFc
+     OmyWKoj56lbxthN19hq1XGWbLGfrrR6MWh23vk01zn8FVwi7uFwEnRYSafsnWLa1Z5
+     TpBj9GvAdl2H9NHwzpB5NqHpZNkQ3NMDj13Fn8fzO0JB83Etbm_tnFQfcb13X3bJ15
+     Cz-Ww1MGhvIpGGnMBT_ADp9xSIyAM9dQ1yeVXk-AIgWBUlN5uyWSGyCxp0cJwx7HxM
+     38z0UIeBu-MytL-eqndM7LxytsVzCbjOTSVRmhYEMIzUAnS1gs7uMQAGRdgRIElTJE
+     SGMjb_4bZq9s6Ve1LKkSi0_QDsrABaLe55UY0zF4ZSfOV5PMyPtocwV_dcNPlxLgNA
+     D1BFX_Z9kAdMZQW6fAmsfFle0zAoMe4l9pMESH0JB4sJGdCKtQXj1cXNydDYozF7l8
+     H00BV_Er7zd6VtIw0MxwkFCTatsv_R-GsBCH218RgVPsfYhwVuT8R4HarpzsDBufC4
+     r8_c8fc9Z278sQ081jFjOja6L2x0N_ImzFNXU6xwO-Ska-QeuvYZ3X_L31ZOX4Llp-
+     7QSfgDoHnOxFv1Xws-D5mDHD3zxOup2b2TppdKTZb9eW2vxUVviM8OI9atBfPKMGAO
+     v9omA-6vv5IxUH0-lWMiHLQ_g8vnswp-Jav0c4t6URVUzujNOoNd_CBGGVnHiJTCHl
+     88LQxsqLHHIu4Fz-U2SGnlxGTj0-ihit2ELGRv4vO8E1BosTmf0cx3qgG0Pq0eOLBD
+     IHsrdZ_CCAiTc0HVkMbyq1M6qEhM-q5P6y1QCIrwg
+</pre><span></span><p>이 JWE Authentication Tag를 BASE64URL(JWE Authentication Tag)로 인코딩하면 다음 값을 얻습니다.</p><span></span><pre>     0HFmhOzsQ98nNWJjIHkR7A
+</pre><span></span><span></span><h3 id="st-heading-0059">C.9. 전체 표현</h3><span></span><p>이제 최종 표현을 조합합니다. [JWE]의 7.1절에서 정의한 바에 따른 이 결과의 JWE Compact Serialization은 문자열 <code>BASE64URL(UTF8(JWE Protected Header)) || '.' || BASE64URL(JWE
+   Encrypted Key) || '.' || BASE64URL(JWE Initialization Vector) || '.'
+   || BASE64URL(JWE Ciphertext) || '.' || BASE64URL(JWE Authentication
+   Tag)</code>입니다.</p><span></span><span></span><p>이 예시의 최종 결과는 다음과 같습니다. (줄바꿈은 표시를 위해서만 넣었습니다.)</p><span></span><pre>     eyJhbGciOiJQQkVTMi1IUzI1NitBMTI4S1ciLCJwMnMiOiIyV0NUY0paMVJ2ZF9DSn
+     VKcmlwUTF3IiwicDJjIjo0MDk2LCJlbmMiOiJBMTI4Q0JDLUhTMjU2IiwiY3R5Ijoi
+     andrK2pzb24ifQ.
+     TrqXOwuNUfDV9VPTNbyGvEJ9JMjefAVn-TR1uIxR9p6hsRQh9Tk7BA.
+     Ye9j1qs22DmRSAddIh-VnA.
+     AwhB8lxrlKjFn02LGWEqg27H4Tg9fyZAbFv3p5ZicHpj64QyHC44qqlZ3JEmnZTgQo
+     wIqZJ13jbyHB8LgePiqUJ1hf6M2HPLgzw8L-mEeQ0jvDUTrE07NtOerBk8bwBQyZ6g
+     0kQ3DEOIglfYxV8-FJvNBYwbqN1Bck6d_i7OtjSHV-8DIrp-3JcRIe05YKy3Oi34Z_
+     GOiAc1EK21B11c_AE11PII_wvvtRiUiG8YofQXakWd1_O98Kap-UgmyWPfreUJ3lJP
+     nbD4Ve95owEfMGLOPflo2MnjaTDCwQokoJ_xplQ2vNPz8iguLcHBoKllyQFJL2mOWB
+     wqhBo9Oj-O800as5mmLsvQMTflIrIEbbTMzHMBZ8EFW9fWwwFu0DWQJGkMNhmBZQ-3
+     lvqTc-M6-gWA6D8PDhONfP2Oib2HGizwG1iEaX8GRyUpfLuljCLIe1DkGOewhKuKkZ
+     h04DKNM5Nbugf2atmU9OP0Ldx5peCUtRG1gMVl7Qup5ZXHTjgPDr5b2N731UooCGAU
+     qHdgGhg0JVJ_ObCTdjsH4CF1SJsdUhrXvYx3HJh2Xd7CwJRzU_3Y1GxYU6-s3GFPbi
+     rfqqEipJDBTHpcoCmyrwYjYHFgnlqBZRotRrS95g8F95bRXqsaDY7UgQGwBQBwy665
+     d0zpvTasvfXf_c0MWAl-neFaKOW_Px6g4EUDjG1GWSXV9cLStLw_0ovdApDIFLHYHe
+     PyagyHjouQUuGiq7BsYwYrwaF06tgB8hV8omLNfMEmDPJaZUzMuHw6tBDwGkzD-tS_
+     ub9hxrpJ4UsOWnt5rGUyoN2N_c1-TQlXxm5oto14MxnoAyBQBpwIEgSH3Y4ZhwKBhH
+     PjSo0cdwuNdYbGPpb-YUvF-2NZzODiQ1OvWQBRHSbPWYz_xbGkgD504LRtqRwCO7CC
+     _CyyURi1sEssPVsMJRX_U4LFEOc82TiDdqjKOjRUfKK5rqLi8nBE9soQ0DSaOoFQZi
+     GrBrqxDsNYiAYAmxxkos-i3nX4qtByVx85sCE5U_0MqG7COxZWMOPEFrDaepUV-cOy
+     rvoUIng8i8ljKBKxETY2BgPegKBYCxsAUcAkKamSCC9AiBxA0UOHyhTqtlvMksO7AE
+     hNC2-YzPyx1FkhMoS4LLe6E_pFsMlmjA6P1NSge9C5G5tETYXGAn6b1xZbHtmwrPSc
+     ro9LWhVmAaA7_bxYObnFUxgWtK4vzzQBjZJ36UTk4OTB-JvKWgfVWCFsaw5WCHj6Oo
+     4jpO7d2yN7WMfAj2hTEabz9wumQ0TMhBduZ-QON3pYObSy7TSC1vVme0NJrwF_cJRe
+     hKTFmdlXGVldPxZCplr7ZQqRQhF8JP-l4mEQVnCaWGn9ONHlemczGOS-A-wwtnmwjI
+     B1V_vgJRf4FdpV-4hUk4-QLpu3-1lWFxrtZKcggq3tWTduRo5_QebQbUUT_VSCgsFc
+     OmyWKoj56lbxthN19hq1XGWbLGfrrR6MWh23vk01zn8FVwi7uFwEnRYSafsnWLa1Z5
+     TpBj9GvAdl2H9NHwzpB5NqHpZNkQ3NMDj13Fn8fzO0JB83Etbm_tnFQfcb13X3bJ15
+     Cz-Ww1MGhvIpGGnMBT_ADp9xSIyAM9dQ1yeVXk-AIgWBUlN5uyWSGyCxp0cJwx7HxM
+     38z0UIeBu-MytL-eqndM7LxytsVzCbjOTSVRmhYEMIzUAnS1gs7uMQAGRdgRIElTJE
+     SGMjb_4bZq9s6Ve1LKkSi0_QDsrABaLe55UY0zF4ZSfOV5PMyPtocwV_dcNPlxLgNA
+     D1BFX_Z9kAdMZQW6fAmsfFle0zAoMe4l9pMESH0JB4sJGdCKtQXj1cXNydDYozF7l8
+     H00BV_Er7zd6VtIw0MxwkFCTatsv_R-GsBCH218RgVPsfYhwVuT8R4HarpzsDBufC4
+     r8_c8fc9Z278sQ081jFjOja6L2x0N_ImzFNXU6xwO-Ska-QeuvYZ3X_L31ZOX4Llp-
+     7QSfgDoHnOxFv1Xws-D5mDHD3zxOup2b2TppdKTZb9eW2vxUVviM8OI9atBfPKMGAO
+     v9omA-6vv5IxUH0-lWMiHLQ_g8vnswp-Jav0c4t6URVUzujNOoNd_CBGGVnHiJTCHl
+     88LQxsqLHHIu4Fz-U2SGnlxGTj0-ihit2ELGRv4vO8E1BosTmf0cx3qgG0Pq0eOLBD
+     IHsrdZ_CCAiTc0HVkMbyq1M6qEhM-q5P6y1QCIrwg.
+     0HFmhOzsQ98nNWJjIHkR7A
+</pre><span></span><span></span><h2 id="st-heading-0060"><span>감사의 말</span></h2><span></span><p>RSA public key를 JSON으로 표현하는 방식은 John Panzer, Ben Laurie, Dirk Balfanz가 Magic Signatures [MagicSignatures]에서 앞서 소개했습니다.</p><span></span><p>암호화된 key 예시를 만든 Matt Miller와 그 예시를 검증한 Edmund Jay 및 Brian Campbell에게 감사드립니다.</p><span></span><p>이 명세는 수십 명이 적극적으로 참여하고 헌신한 JOSE 작업반의 성과입니다. 특히 아래에 이름을 올린 분들이 아이디어와 의견, 문구를 제안해 이 명세에 영향을 주었습니다.</p><span></span><p>Dirk Balfanz, Richard Barnes, John Bradley, Brian Campbell, Breno de Medeiros, Stephen Farrell, Joe Hildebrand, Edmund Jay, Stephen Kent, Ben Laurie, James Manger, Matt Miller, Kathleen Moriarty, Chuck Mortimore, Tony Nadalin, Axel Nennker, John Panzer, Eric Rescorla, Pete Resnick, Nat Sakimura, Jim Schaad, Ryan Sleevi, Paul Tarjan, Hannes Tschofenig, Sean Turner.</p><span></span><p>이 명세를 작성하는 동안 Jim Schaad와 Karen O'Donoghue는 JOSE 작업반의 의장을 맡았으며, Sean Turner, Stephen Farrell, Kathleen Moriarty는 Security Area Director를 맡았습니다.</p><span></span><h2 id="st-heading-0061"><span>저자 연락처</span></h2><span></span><pre>   Michael B. Jones
+   Microsoft
+</pre><span></span><span></span><span></span></div><details class="st-source-notes"><summary>원문 페이지 표기</summary><pre>Internet Engineering Task Force (IETF)                          M. Jones
+Request for Comments: 7517                                     Microsoft
+Category: Standards Track                                       May 2015
+ISSN: 2070-1721
+</pre><pre><span>Jones                        Standards Track                    [Page 1]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre>   1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   3
+     1.1.  Notational Conventions  . . . . . . . . . . . . . . . . .   3
+   2.  Terminology . . . . . . . . . . . . . . . . . . . . . . . . .   4
+   3.  Example JWK . . . . . . . . . . . . . . . . . . . . . . . . .   5
+   4.  JSON Web Key (JWK) Format . . . . . . . . . . . . . . . . . .   5
+     4.1.  "kty" (Key Type) Parameter  . . . . . . . . . . . . . . .   6
+     4.2.  "use" (Public Key Use) Parameter  . . . . . . . . . . . .   6
+     4.3.  "key_ops" (Key Operations) Parameter  . . . . . . . . . .   7
+     4.4.  "alg" (Algorithm) Parameter . . . . . . . . . . . . . . .   8
+     4.5.  "kid" (Key ID) Parameter  . . . . . . . . . . . . . . . .   8
+     4.6.  "x5u" (X.509 URL) Parameter . . . . . . . . . . . . . . .   8
+     4.7.  "x5c" (X.509 Certificate Chain) Parameter . . . . . . . .   9
+     4.8.  "x5t" (X.509 Certificate SHA-1 Thumbprint) Parameter  . .   9
+     4.9.  "x5t#S256" (X.509 Certificate SHA-256 Thumbprint)
+           Parameter . . . . . . . . . . . . . . . . . . . . . . . .  10
+   5.  JWK Set Format  . . . . . . . . . . . . . . . . . . . . . . .  10
+     5.1.  "keys" Parameter  . . . . . . . . . . . . . . . . . . . .  10
+   6.  String Comparison Rules . . . . . . . . . . . . . . . . . . .  11
+   7.  Encrypted JWK and Encrypted JWK Set Formats . . . . . . . . .  11
+   8.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .  11
+     8.1.  JSON Web Key Parameters Registry  . . . . . . . . . . . .  12
+       8.1.1.  Registration Template . . . . . . . . . . . . . . . .  12
+       8.1.2.  Initial Registry Contents . . . . . . . . . . . . . .  13
+     8.2.  JSON Web Key Use Registry . . . . . . . . . . . . . . . .  15
+       8.2.1.  Registration Template . . . . . . . . . . . . . . . .  15
+       8.2.2.  Initial Registry Contents . . . . . . . . . . . . . .  15
+     8.3.  JSON Web Key Operations Registry  . . . . . . . . . . . .  16
+       8.3.1.  Registration Template . . . . . . . . . . . . . . . .  16
+       8.3.2.  Initial Registry Contents . . . . . . . . . . . . . .  16
+     8.4.  JSON Web Key Set Parameters Registry  . . . . . . . . . .  17
+       8.4.1.  Registration Template . . . . . . . . . . . . . . . .  17
+       8.4.2.  Initial Registry Contents . . . . . . . . . . . . . .  18
+     8.5.  Media Type Registration . . . . . . . . . . . . . . . . .  18
+       8.5.1.  Registry Contents . . . . . . . . . . . . . . . . . .  18
+   9.  Security Considerations . . . . . . . . . . . . . . . . . . .  19
+     9.1.  Key Provenance and Trust  . . . . . . . . . . . . . . . .  20
+     9.2.  Preventing Disclosure of Non-public Key Information . . .  20
+     9.3.  RSA Private Key Representations and Blinding  . . . . . .  21
+     9.4.  Key Entropy and Random Values . . . . . . . . . . . . . .  21
+   10. References  . . . . . . . . . . . . . . . . . . . . . . . . .  21
+     10.1.  Normative References . . . . . . . . . . . . . . . . . .  21
+     10.2.  Informative References . . . . . . . . . . . . . . . . .  23
+   Appendix A.  Example JSON Web Key Sets  . . . . . . . . . . . . .  25
+     A.1.  Example Public Keys . . . . . . . . . . . . . . . . . . .  25
+     A.2.  Example Private Keys  . . . . . . . . . . . . . . . . . .  25
+     A.3.  Example Symmetric Keys  . . . . . . . . . . . . . . . . .  27
+</pre><pre><span>Jones                        Standards Track                    [Page 2]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre>   Appendix B.  Example Use of "x5c" (X.509 Certificate Chain)
+                Parameter  . . . . . . . . . . . . . . . . . . . . .  28
+   Appendix C.  Example Encrypted RSA Private Key  . . . . . . . . .  28
+     C.1.  Plaintext RSA Private Key . . . . . . . . . . . . . . . .  29
+     C.2.  JOSE Header . . . . . . . . . . . . . . . . . . . . . . .  32
+     C.3.  Content Encryption Key (CEK)  . . . . . . . . . . . . . .  32
+     C.4.  Key Derivation  . . . . . . . . . . . . . . . . . . . . .  33
+     C.5.  Key Encryption  . . . . . . . . . . . . . . . . . . . . .  33
+     C.6.  Initialization Vector . . . . . . . . . . . . . . . . . .  33
+     C.7.  Additional Authenticated Data . . . . . . . . . . . . . .  34
+     C.8.  Content Encryption  . . . . . . . . . . . . . . . . . . .  34
+     C.9.  Complete Representation . . . . . . . . . . . . . . . . .  38
+   Acknowledgements  . . . . . . . . . . . . . . . . . . . . . . . .  40
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  40
+</pre><pre><span>Jones                        Standards Track                    [Page 3]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                    [Page 4]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                    [Page 5]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                    [Page 6]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                    [Page 7]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                    [Page 8]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                    [Page 9]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 10]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 11]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 12]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 13]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 14]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 15]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 16]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 17]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 18]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 19]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 20]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 21]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 22]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 23]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 24]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 25]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 26]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 27]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 28]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 29]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 30]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 31]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 32]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 33]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 34]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 35]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 36]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 37]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 38]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre><span>Jones                        Standards Track                   [Page 39]</span>
+</pre><pre><span>RFC 7517                   JSON Web Key (JWK)                   May 2015</span>
+</pre><pre>   EMail: mbj@microsoft.com
+   URI:   http://self-issued.info/
+</pre><pre><span>Jones                        Standards Track                   [Page 40]</span>
+</pre><h2><span>목차</span>
+</h2></details><footer class="st-attribution">비공식 AI 한국어 번역 · <a href="https://datatracker.ietf.org/doc/rfc7517/">공식 원문</a></footer></article>
