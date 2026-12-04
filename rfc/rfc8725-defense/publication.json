@@ -2,10 +2,10 @@
   "source_url": "https://datatracker.ietf.org/doc/html/rfc8725",
   "source_capture_sha256": "4bcc8eab894dbcd00bf7aa06d63b8d1486dcc42e4351a2a1c359c72efd25c3a0",
   "classification": "defensive excerpts and commentary; not a full translation",
-  "article_sha256": "ad43834c19828ceb275edf2adc8ec2d8967209672f47a194aff11427bc52271f",
-  "archive_html_sha256": "b9fdd499e7f6d5d7e68dc527f445e9738d5fce6368b3367f6ac2f415ccea7a82",
-  "stylesheet_sha256": "b1cfb63c9207900d2583642e1ec46ce668b6e0deb17b49593e630a0dbb089b8d",
-  "blog_post_sha256": "1c03d506482ed73b5270a11e10e6e73ff1aac87fc93394289a7f75b07efbb167",
+  "article_sha256": "044b998694cdc8b21d6e3d03df0898f78b453b489b1010b3ecce1404e6949e68",
+  "archive_html_sha256": "91cdb15a9cb55a0e874a116206862009377655a20e991338db142fd3663764a1",
+  "stylesheet_sha256": "00bdd45cf01db4574f7339648e7f0da59a050097b02d470a86588099a9617680",
+  "blog_post_sha256": "853cd8b148b3728094e2307a2749c50c839a95e7193a7fb62cdc6dbd9b18fe74",
   "recommended_practices": {
     "section-3.1": {
       "source_units": [
@@ -149,376 +149,367 @@
   },
   "verified_date_kst": "2026-12-04",
   "visual_comparison": {
-    "input_files_unchanged": 32,
-    "blog_build_sha256": "e29366c2db429238a7e085e097fed6569be7150cc4131d6629fd984f4fad082b",
+    "official_capture_unchanged": true,
+    "blog_build_sha256": "d2938c8f8fddc0e3af36b66e108998b33d16c64616a8b4bdd0f235590736cde6",
     "viewports": {
-      "source-1440": {
-        "width": 1440,
-        "viewport_height": 1750,
-        "state": "normal",
-        "font": 21.3333,
-        "line": 27.7333,
-        "scrollWidth": 1440,
-        "clientWidth": 1440,
-        "height": 19578,
-        "source_attack_section_visually_masked": true,
-        "tile_y_ranges": [
-          [
-            0,
-            1750
-          ],
-          [
-            1600,
-            3350
-          ],
-          [
-            3200,
-            4950
-          ],
-          [
-            4800,
-            6550
-          ],
-          [
-            6400,
-            8150
-          ],
-          [
-            8000,
-            9750
-          ],
-          [
-            9600,
-            11350
-          ],
-          [
-            11200,
-            12950
-          ],
-          [
-            12800,
-            14550
-          ],
-          [
-            14400,
-            16150
-          ],
-          [
-            16000,
-            17750
-          ],
-          [
-            17600,
-            19350
-          ],
-          [
-            17828,
-            19578
-          ]
-        ],
-        "overview_visual_review": "inspected"
-      },
-      "source-768": {
-        "width": 768,
-        "viewport_height": 1750,
-        "state": "normal",
-        "font": 12.288,
-        "line": 15.9744,
-        "scrollWidth": 768,
-        "clientWidth": 768,
-        "height": 11274,
-        "targets": {},
-        "source_attack_section_visually_masked": true,
-        "tile_y_ranges": [
-          [
-            0,
-            1750
-          ],
-          [
-            1600,
-            3350
-          ],
-          [
-            3200,
-            4950
-          ],
-          [
-            4800,
-            6550
-          ],
-          [
-            6400,
-            8150
-          ],
-          [
-            8000,
-            9750
-          ],
-          [
-            9524,
-            11274
-          ]
-        ],
-        "overview_visual_review": "inspected"
-      },
-      "source-390": {
-        "width": 390,
-        "viewport_height": 1750,
-        "state": "normal",
-        "font": 8.58,
-        "line": 11.154,
-        "scrollWidth": 390,
-        "clientWidth": 390,
-        "height": 7944,
-        "targets": {},
-        "source_attack_section_visually_masked": true,
-        "tile_y_ranges": [
-          [
-            0,
-            1750
-          ],
-          [
-            1600,
-            3350
-          ],
-          [
-            3200,
-            4950
-          ],
-          [
-            4800,
-            6550
-          ],
-          [
-            6194,
-            7944
-          ]
-        ],
-        "overview_visual_review": "inspected"
-      },
       "archive-1440": {
-        "width": 1440,
-        "viewport_height": 1750,
+        "viewport_height": 1700,
         "state": "normal",
-        "font": 18,
-        "line": 31.5,
-        "scrollWidth": 1440,
-        "clientWidth": 1440,
-        "height": 5566,
-        "targets": {
-          "section-3": true,
-          "section-3.12": true
+        "metrics": {
+          "height": 5597,
+          "width": 1440,
+          "scrollWidth": 1440,
+          "font": 18,
+          "line": 31.5,
+          "pWidth": 784,
+          "pMarginBottom": 18,
+          "headingFont": 41.6,
+          "tableWidth": 784,
+          "tableScroll": 784,
+          "tableCellWidth": 218,
+          "tableCellScroll": 218,
+          "tableCellFont": 18,
+          "disclosures": 0
         },
-        "source_attack_section_visually_masked": false,
+        "nav_targets": [
+          "section-3",
+          "section-3.12"
+        ],
+        "excluded_reproduction_section_visually_masked": false,
         "tile_y_ranges": [
           [
             0,
-            1750
+            1700
           ],
           [
-            1600,
-            3350
+            1540,
+            3240
           ],
           [
-            3200,
-            4950
+            3080,
+            4780
           ],
           [
-            3816,
-            5566
+            3897,
+            5597
           ]
         ],
-        "overview_visual_review": "inspected"
+        "detail_count": 0,
+        "overview_review": "directly inspected"
       },
       "archive-768": {
-        "width": 768,
-        "viewport_height": 1750,
+        "viewport_height": 1700,
         "state": "normal",
-        "font": 18,
-        "line": 31.5,
-        "scrollWidth": 768,
-        "clientWidth": 768,
-        "height": 5765,
-        "targets": {
-          "section-3": true,
-          "section-3.12": true
+        "metrics": {
+          "height": 5765,
+          "width": 768,
+          "scrollWidth": 768,
+          "font": 18,
+          "line": 31.5,
+          "pWidth": 720,
+          "pMarginBottom": 18,
+          "headingFont": 30.72,
+          "tableWidth": 720,
+          "tableScroll": 720,
+          "tableCellWidth": 200,
+          "tableCellScroll": 200,
+          "tableCellFont": 18,
+          "disclosures": 0
         },
-        "source_attack_section_visually_masked": false,
+        "nav_targets": [
+          "section-3",
+          "section-3.12"
+        ],
+        "excluded_reproduction_section_visually_masked": false,
         "tile_y_ranges": [
           [
             0,
-            1750
+            1700
           ],
           [
-            1600,
-            3350
+            1540,
+            3240
           ],
           [
-            3200,
-            4950
+            3080,
+            4780
           ],
           [
-            4015,
+            4065,
             5765
           ]
         ],
-        "overview_visual_review": "inspected"
+        "detail_count": 0,
+        "overview_review": "directly inspected"
       },
       "archive-390": {
-        "width": 390,
-        "viewport_height": 1750,
+        "viewport_height": 1700,
         "state": "normal",
-        "font": 16,
-        "line": 28,
-        "scrollWidth": 390,
-        "clientWidth": 390,
-        "height": 7525,
-        "targets": {
-          "section-3": true,
-          "section-3.12": true
+        "metrics": {
+          "height": 7581,
+          "width": 390,
+          "scrollWidth": 390,
+          "font": 16,
+          "line": 28,
+          "pWidth": 358,
+          "pMarginBottom": 16,
+          "headingFont": 28.8,
+          "tableWidth": 358,
+          "tableScroll": 358,
+          "tableCellWidth": 113,
+          "tableCellScroll": 113,
+          "tableCellFont": 16,
+          "disclosures": 0
         },
-        "source_attack_section_visually_masked": false,
+        "nav_targets": [
+          "section-3",
+          "section-3.12"
+        ],
+        "excluded_reproduction_section_visually_masked": false,
         "tile_y_ranges": [
           [
             0,
-            1750
+            1700
           ],
           [
-            1600,
-            3350
+            1540,
+            3240
           ],
           [
-            3200,
-            4950
+            3080,
+            4780
           ],
           [
-            4800,
-            6550
+            4620,
+            6320
           ],
           [
-            5775,
-            7525
+            5881,
+            7581
           ]
         ],
-        "overview_visual_review": "inspected"
+        "detail_count": 5,
+        "overview_review": "directly inspected"
       },
       "blog-1440": {
-        "width": 1440,
-        "viewport_height": 1750,
+        "viewport_height": 1700,
         "state": "normal",
-        "font": 18,
-        "line": 31.5,
-        "scrollWidth": 1440,
-        "clientWidth": 1440,
-        "height": 6391,
-        "targets": {
-          "section-3": true,
-          "section-3.12": true
+        "metrics": {
+          "height": 6423,
+          "width": 1440,
+          "scrollWidth": 1440,
+          "font": 18,
+          "line": 31.5,
+          "pWidth": 936,
+          "pMarginBottom": 18,
+          "headingFont": 34.386,
+          "tableWidth": 936,
+          "tableScroll": 936,
+          "tableCellWidth": 261,
+          "tableCellScroll": 261,
+          "tableCellFont": 18,
+          "disclosures": 0
         },
-        "source_attack_section_visually_masked": false,
+        "nav_targets": [
+          "section-3",
+          "section-3.12"
+        ],
+        "excluded_reproduction_section_visually_masked": false,
         "tile_y_ranges": [
           [
             0,
-            1750
+            1700
           ],
           [
-            1600,
-            3350
+            1540,
+            3240
           ],
           [
-            3200,
-            4950
+            3080,
+            4780
           ],
           [
-            4641,
-            6391
+            4620,
+            6320
+          ],
+          [
+            4723,
+            6423
           ]
         ],
-        "overview_visual_review": "inspected"
+        "detail_count": 0,
+        "overview_review": "directly inspected"
       },
       "blog-768": {
-        "width": 768,
-        "viewport_height": 1750,
+        "viewport_height": 1700,
         "state": "normal",
-        "font": 18,
-        "line": 31.5,
-        "scrollWidth": 768,
-        "clientWidth": 768,
-        "height": 6822,
-        "targets": {
-          "section-3": true,
-          "section-3.12": true
+        "metrics": {
+          "height": 6822,
+          "width": 768,
+          "scrollWidth": 768,
+          "font": 18,
+          "line": 31.5,
+          "pWidth": 732,
+          "pMarginBottom": 18,
+          "headingFont": 28.134,
+          "tableWidth": 732,
+          "tableScroll": 732,
+          "tableCellWidth": 204,
+          "tableCellScroll": 204,
+          "tableCellFont": 18,
+          "disclosures": 0
         },
-        "source_attack_section_visually_masked": false,
+        "nav_targets": [
+          "section-3",
+          "section-3.12"
+        ],
+        "excluded_reproduction_section_visually_masked": false,
         "tile_y_ranges": [
           [
             0,
-            1750
+            1700
           ],
           [
-            1600,
-            3350
+            1540,
+            3240
           ],
           [
-            3200,
-            4950
+            3080,
+            4780
           ],
           [
-            4800,
-            6550
+            4620,
+            6320
           ],
           [
-            5072,
+            5122,
             6822
           ]
         ],
-        "overview_visual_review": "inspected"
+        "detail_count": 0,
+        "overview_review": "directly inspected"
       },
       "blog-390": {
-        "width": 390,
-        "viewport_height": 1750,
+        "viewport_height": 1700,
         "state": "normal",
-        "font": 16,
-        "line": 28,
-        "scrollWidth": 390,
-        "clientWidth": 390,
-        "height": 8639,
-        "targets": {
-          "section-3": true,
-          "section-3.12": true
+        "metrics": {
+          "height": 8667,
+          "width": 390,
+          "scrollWidth": 390,
+          "font": 16,
+          "line": 28,
+          "pWidth": 358,
+          "pMarginBottom": 16,
+          "headingFont": 25.008,
+          "tableWidth": 358,
+          "tableScroll": 358,
+          "tableCellWidth": 113,
+          "tableCellScroll": 113,
+          "tableCellFont": 16,
+          "disclosures": 0
         },
-        "source_attack_section_visually_masked": false,
+        "nav_targets": [
+          "section-3",
+          "section-3.12"
+        ],
+        "excluded_reproduction_section_visually_masked": false,
         "tile_y_ranges": [
           [
             0,
-            1750
+            1700
           ],
           [
-            1600,
-            3350
+            1540,
+            3240
           ],
           [
-            3200,
-            4950
+            3080,
+            4780
           ],
           [
-            4800,
-            6550
+            4620,
+            6320
           ],
           [
-            6400,
-            8150
+            6160,
+            7860
           ],
           [
-            6889,
-            8639
+            6967,
+            8667
           ]
         ],
-        "overview_visual_review": "inspected"
+        "detail_count": 5,
+        "overview_review": "directly inspected"
+      }
+    },
+    "inline_wrap_check": {
+      "archive-320": {
+        "viewport": 320,
+        "rootScroll": 320,
+        "clauseCount": 35,
+        "linkCount": 12
+      },
+      "archive-390": {
+        "viewport": 390,
+        "rootScroll": 390,
+        "clauseCount": 35,
+        "linkCount": 12
+      },
+      "archive-768": {
+        "viewport": 768,
+        "rootScroll": 768,
+        "clauseCount": 35,
+        "linkCount": 12
+      },
+      "archive-1440": {
+        "viewport": 1440,
+        "rootScroll": 1440,
+        "clauseCount": 35,
+        "linkCount": 12
+      },
+      "blog-320": {
+        "viewport": 320,
+        "rootScroll": 320,
+        "clauseCount": 35,
+        "linkCount": 12
+      },
+      "blog-390": {
+        "viewport": 390,
+        "rootScroll": 390,
+        "clauseCount": 35,
+        "linkCount": 12
+      },
+      "blog-768": {
+        "viewport": 768,
+        "rootScroll": 768,
+        "clauseCount": 35,
+        "linkCount": 12
+      },
+      "blog-1440": {
+        "viewport": 1440,
+        "rootScroll": 1440,
+        "clauseCount": 35,
+        "linkCount": 12
       }
     }
   },
   "normative_marker_count": 35,
   "scope": "section 3 defensive guidance; section 2 defensive summary; not a full translation",
-  "review_report_sha256": "ba9309e0c6d0b0ebd462c25e230b8ffe37aec49d460b968f340463b6f9c26561"
+  "review_report_sha256": "d141624bc70840da1c41611cccfa4b646c5ab795fccdd04420546ee691195cdd",
+  "review_report_path": "review-2026-12-04-r2.md",
+  "revision": 2,
+  "previous": {
+    "archive_commit": "48a4ad7b795eafb0816577d14188a2a4685f2c96",
+    "blog_commit": "f6f3c6147d14d69214f9226f686b8b6c937853d7",
+    "article_sha256": "ad43834c19828ceb275edf2adc8ec2d8967209672f47a194aff11427bc52271f",
+    "publication_sha256": "f82380fdc538630ed500b817e85ea1501e1ad5ebc9f48b352c2814f20815e751",
+    "review_report_sha256": "ba9309e0c6d0b0ebd462c25e230b8ffe37aec49d460b968f340463b6f9c26561"
+  },
+  "revised_prose_locations": [
+    "overview",
+    "section-3.6",
+    "section-3.10",
+    "section-3.12"
+  ]
 }

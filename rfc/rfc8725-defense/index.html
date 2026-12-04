@@ -23,7 +23,7 @@
   <section id="overview">
     <h2>범위와 독자</h2>
     <p>RFC 7519는 JWT가 어떤 형식인지 설명합니다. RFC 8725는 라이브러리와 애플리케이션이 이를 안전하게 구현하고 배포하기 위한 최소 기준을 제시합니다. JWT는 URL에서 사용할 수 있는 JSON 기반 토큰으로, claim을 담으며 서명하거나 암호화할 수 있습니다. OpenID Connect에서는 ID Token에, OAuth 2.0에서는 배포 방식에 따라 access token이나 refresh token에 쓰일 수 있습니다.</p>
-    <p>JWT와 기반 JWS·JWE 라이브러리의 구현자, 라이브러리의 검증 기능을 사용하는 애플리케이션 개발자, JWT를 채택하는 규격 작성자를 위한 문서입니다. 별도 규격이 더 엄격한 요구를 두면 그 요구를 따라야 합니다. 보안 권고는 발행 시점의 지식을 반영하므로, 적용할 때는 공식 정오표와 후속 문서도 확인하세요.</p>
+    <p>JWT와 기반 JWS·JWE 라이브러리의 구현자, 라이브러리의 검증 기능을 사용하는 애플리케이션 개발자, JWT를 채택하는 규격 작성자를 위한 문서입니다. 별도 규격이 더 엄격한 요구를 두면 그 요구를 따르는 것이 권고됩니다. 보안 권고는 발행 시점의 지식을 반영하므로, 적용할 때는 공식 정오표와 후속 문서도 확인하세요.</p>
     <p>괄호 안의 대문자 <code>MUST</code>, <code>MUST NOT</code>, <code>SHOULD</code>, <code>SHOULD NOT</code>, <code>RECOMMENDED</code>는 원문의 규범 강도를 나타냅니다. <a href="https://datatracker.ietf.org/doc/html/rfc8725#section-1.2">원문의 표기 규칙</a>에 따라 해석하며, 원문이 소문자로 설명한 권고를 대문자 의무로 바꾸지 않았습니다.</p>
   </section>
   <section id="risks">
@@ -59,58 +59,58 @@
       <li><a href="#section-3.12">토큰 종류별 검증</a></li>
     </ol></nav>
     <section id="section-3.1">
-      <h3>3.1. 허용 알고리즘을 지정해 검증하기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.1">원문</a></h3>
-      <p data-source="section-3.1-1">라이브러리는 호출자가 지원할 알고리즘 집합을 지정할 수 있게 해야 하며(<code>MUST</code>), 암호 연산에 그 밖의 알고리즘을 써서는 안 됩니다(<code>MUST NOT</code>). 해당 <code>alg</code> 또는 <code>enc</code> 헤더가 가리키는 알고리즘과 실제 연산에 사용한 알고리즘이 같아야 합니다(<code>MUST</code>). 각 키에는 정확히 하나의 알고리즘만 사용해야 하며(<code>MUST</code>), 이 대응 관계는 연산을 수행할 때 검사해야 합니다(<code>MUST</code>).</p>
+      <h3>3.1. 허용 알고리즘을 지정해 <span class="heading-end">검증하기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.1">원문</a></span></h3>
+      <p data-source="section-3.1-1">라이브러리는 호출자가 지원할 알고리즘 집합을 지정할 수 있게 해야 <span class="clause-end">하며(<code>MUST</code>),</span> 암호 연산에 그 밖의 알고리즘을 써서는 안 <span class="clause-end">됩니다(<code>MUST NOT</code>).</span> 해당 <code>alg</code> 또는 <code>enc</code> 헤더가 가리키는 알고리즘과 실제 연산에 사용한 알고리즘이 같아야 <span class="clause-end">합니다(<code>MUST</code>).</span> 각 키에는 정확히 하나의 알고리즘만 사용해야 <span class="clause-end">하며(<code>MUST</code>),</span> 이 대응 관계는 연산을 수행할 때 검사해야 <span class="clause-end">합니다(<code>MUST</code>).</span></p>
     </section>
     <section id="section-3.2">
-      <h3>3.2. 현재도 적절한 알고리즘 사용하기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.2">원문</a></h3>
-      <p data-source="section-3.2-1 section-3.2-2">JWS가 기술적으로 검증되더라도 그 알고리즘을 애플리케이션에서 허용하지 않는다면 유효하지 않은 것으로 보아야 합니다(<code>SHOULD</code>; <a href="https://www.rfc-editor.org/rfc/rfc7515.html#section-5.2">RFC 7515 §5.2</a>). 애플리케이션은 현재 보안상 적절하고 자체 요구 수준을 충족하는 알고리즘만 허용해야 합니다(<code>MUST</code>). 허용할 알고리즘은 시간이 지나며 바뀌므로 교체할 수 있는 설계가 필요합니다(<code>MUST</code>).</p>
-      <p data-source="section-3.2-3">JWT가 현대적인 암호 알고리즘을 쓰는 TLS 등 다른 수단으로 종단 간 보호된다면, 토큰 자체에 별도의 암호 보호를 적용할 필요가 없을 수 있습니다. 원문에서 <code>none</code>은 다른 수단으로 JWT가 암호학적으로 보호되는 경우에만 고려합니다. 이 전제 아래 서명이 선택 사항인 환경에서는 URL-safe claim의 표현과 처리 방식을 서명 유무에 관계없이 같게 유지할 수 있습니다. 호출자가 명시적으로 요청하지 않았다면 라이브러리가 <code>none</code>으로 토큰을 만들지 않는 것이 권고되며(<code>SHOULD NOT</code>), 받아들이는 쪽에도 같은 권고가 적용됩니다(<code>SHOULD NOT</code>).</p>
-      <p data-source="section-3.2-4 section-3.2-5.1 section-3.2-5.2">원문은 알고리즘별 권고도 둡니다(<code>SHOULD</code>): RSA-PKCS1 v1.5 <em>암호화</em>는 피하고 RSAES-OAEP를 우선합니다. ECDSA에서는 서명할 메시지마다 고유하고 예측할 수 없는 값이 필요합니다. JWT 라이브러리는 <a href="https://www.rfc-editor.org/info/rfc6979">RFC 6979</a>의 결정적 방식으로 ECDSA를 구현하는 것이 권고됩니다(<code>SHOULD</code>). 이 방식은 기존 ECDSA 검증기와 호환되며 새 알고리즘 식별자가 필요 없습니다.</p>
+      <h3>3.2. 현재도 적절한 알고리즘 <span class="heading-end">사용하기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.2">원문</a></span></h3>
+      <p data-source="section-3.2-1 section-3.2-2">JWS가 기술적으로 검증되더라도 그 알고리즘을 애플리케이션에서 허용하지 않는다면 유효하지 않은 것으로 보아야 <span class="clause-end">합니다(<code>SHOULD</code>;</span> <a href="https://www.rfc-editor.org/rfc/rfc7515.html#section-5.2">RFC 7515 §5.2</a>). 애플리케이션은 현재 보안상 적절하고 자체 요구 수준을 충족하는 알고리즘만 허용해야 <span class="clause-end">합니다(<code>MUST</code>).</span> 허용할 알고리즘은 시간이 지나며 바뀌므로 교체할 수 있는 설계가 <span class="clause-end">필요합니다(<code>MUST</code>).</span></p>
+      <p data-source="section-3.2-3">JWT가 현대적인 암호 알고리즘을 쓰는 TLS 등 다른 수단으로 종단 간 보호된다면, 토큰 자체에 별도의 암호 보호를 적용할 필요가 없을 수 있습니다. 원문에서 <code>none</code>은 다른 수단으로 JWT가 암호학적으로 보호되는 경우에만 고려합니다. 이 전제 아래 서명이 선택 사항인 환경에서는 URL-safe claim의 표현과 처리 방식을 서명 유무에 관계없이 같게 유지할 수 있습니다. 호출자가 명시적으로 요청하지 않았다면 라이브러리가 <code>none</code>으로 토큰을 만들지 않는 것이 <span class="clause-end">권고되며(<code>SHOULD NOT</code>),</span> 받아들이는 쪽에도 같은 권고가 <span class="clause-end">적용됩니다(<code>SHOULD NOT</code>).</span></p>
+      <p data-source="section-3.2-4 section-3.2-5.1 section-3.2-5.2">원문은 알고리즘별 권고도 <span class="clause-end">둡니다(<code>SHOULD</code>):</span> RSA-PKCS1 v1.5 <em>암호화</em>는 피하고 RSAES-OAEP를 우선합니다. ECDSA에서는 서명할 메시지마다 고유하고 예측할 수 없는 값이 필요합니다. JWT 라이브러리는 <a href="https://www.rfc-editor.org/info/rfc6979">RFC 6979</a>의 결정적 방식으로 ECDSA를 구현하는 것이 <span class="clause-end">권고됩니다(<code>SHOULD</code>).</span> 이 방식은 기존 ECDSA 검증기와 호환되며 새 알고리즘 식별자가 필요 없습니다.</p>
     </section>
     <section id="section-3.3">
-      <h3>3.3. 모든 암호 연산 검증하기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.3">원문</a></h3>
-      <p data-source="section-3.3-1">JWT에 사용된 암호 연산을 모두 검증해야 하며(<code>MUST</code>), 하나라도 검증에 실패하면 JWT 전체를 거부해야 합니다(<code>MUST</code>). Nested JWT도 예외가 아닙니다. 애플리케이션이 제공한 키와 알고리즘으로 바깥쪽과 안쪽 연산을 모두 검증해야 합니다(<code>MUST</code>).</p>
+      <h3>3.3. 모든 암호 연산 <span class="heading-end">검증하기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.3">원문</a></span></h3>
+      <p data-source="section-3.3-1">JWT에 사용된 암호 연산을 모두 검증해야 <span class="clause-end">하며(<code>MUST</code>),</span> 하나라도 검증에 실패하면 JWT 전체를 거부해야 <span class="clause-end">합니다(<code>MUST</code>).</span> Nested JWT도 예외가 아닙니다. 애플리케이션이 제공한 키와 알고리즘으로 바깥쪽과 안쪽 연산을 모두 검증해야 <span class="clause-end">합니다(<code>MUST</code>).</span></p>
     </section>
     <section id="section-3.4">
-      <h3>3.4. 암호 연산의 입력 검증하기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.4">원문</a></h3>
+      <h3>3.4. 암호 연산의 입력 <span class="heading-end">검증하기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.4">원문</a></span></h3>
       <p data-source="section-3.4-1">ECDH-ES 같은 연산에 들어오는 타원곡선 점이 잘못된 값일 수 있습니다. JWS/JWE 라이브러리는 입력을 사용하기 전에 검증해야 합니다. 자체 구현으로 검사하거나, 이를 보장하는 하위 암호 라이브러리를 사용하거나, 두 방법을 모두 적용할 수 있습니다.</p>
-      <p data-source="section-3.4-2">ECDH-ES의 임시 공개 키(<code>epk</code>)는 수신자가 선택한 곡선에 맞춰 검증합니다. NIST P-256, P-384, P-521에는 <a href="https://csrc.nist.gov/pubs/sp/800/56/a/r3/final">NIST SP 800-56A Rev. 3 §5.6.2.3.4</a>의 부분 공개 키 검증 절차를 적용해야 합니다(<code>MUST</code>). X25519나 X448을 사용할 때는 <a href="https://www.rfc-editor.org/info/rfc8037">RFC 8037</a>의 보안 고려 사항이 적용됩니다.</p>
+      <p data-source="section-3.4-2">ECDH-ES의 임시 공개 키(<code>epk</code>)는 수신자가 선택한 곡선에 맞춰 검증합니다. NIST P-256, P-384, P-521에는 <a href="https://csrc.nist.gov/pubs/sp/800/56/a/r3/final">NIST SP 800-56A Rev. 3 §5.6.2.3.4</a>의 부분 공개 키 검증 절차를 적용해야 <span class="clause-end">합니다(<code>MUST</code>).</span> X25519나 X448을 사용할 때는 <a href="https://www.rfc-editor.org/info/rfc8037">RFC 8037</a>의 보안 고려 사항이 적용됩니다.</p>
     </section>
     <section id="section-3.5">
-      <h3>3.5. 키에 충분한 엔트로피 확보하기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.5">원문</a></h3>
-      <p data-source="section-3.5-1"><a href="https://www.rfc-editor.org/rfc/rfc7515.html#section-10.1">RFC 7515 §10.1</a>의 키 엔트로피·난수 지침과 <a href="https://www.rfc-editor.org/rfc/rfc7518.html#section-8.8">RFC 7518 §8.8</a>의 비밀번호 지침을 따라야 합니다(<code>MUST</code>). 사람이 기억할 수 있는 비밀번호를 <code>HS256</code> 같은 keyed MAC의 키로 직접 써서는 안 됩니다(<code>MUST NOT</code>). 비밀번호를 쓰는 경우에도 <a href="https://www.rfc-editor.org/rfc/rfc7518.html#section-4.8">RFC 7518 §4.8</a>처럼 콘텐츠 자체가 아니라 키를 암호화하는 데에만 사용하도록 권고합니다. 그 경우에도 비밀번호를 추측하려는 시도로부터 안전하다고 가정할 수 없습니다.</p>
+      <h3>3.5. 키에 충분한 엔트로피 <span class="heading-end">확보하기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.5">원문</a></span></h3>
+      <p data-source="section-3.5-1"><a href="https://www.rfc-editor.org/rfc/rfc7515.html#section-10.1">RFC 7515 §10.1</a>의 키 엔트로피·난수 지침과 <a href="https://www.rfc-editor.org/rfc/rfc7518.html#section-8.8">RFC 7518 §8.8</a>의 비밀번호 지침을 따라야 <span class="clause-end">합니다(<code>MUST</code>).</span> 사람이 기억할 수 있는 비밀번호를 <code>HS256</code> 같은 keyed MAC의 키로 직접 써서는 안 <span class="clause-end">됩니다(<code>MUST NOT</code>).</span> 비밀번호를 쓰는 경우에도 <a href="https://www.rfc-editor.org/rfc/rfc7518.html#section-4.8">RFC 7518 §4.8</a>처럼 콘텐츠 자체가 아니라 키를 암호화하는 데에만 사용하도록 권고합니다. 그 경우에도 비밀번호를 추측하려는 시도로부터 안전하다고 가정할 수 없습니다.</p>
     </section>
     <section id="section-3.6">
-      <h3>3.6. 암호화 전에 압축하지 않기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.6">원문</a></h3>
-      <p data-source="section-3.6-1">압축한 데이터에서 평문에 관한 정보가 드러날 수 있으므로, 암호화하기 전에 데이터를 압축하지 않는 것이 권고됩니다(<code>SHOULD NOT</code>).</p>
+      <h3>3.6. 암호화 전에 압축하지 <span class="heading-end">않기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.6">원문</a></span></h3>
+      <p data-source="section-3.6-1">데이터를 압축한 뒤 암호화하면 암호문에서 평문에 관한 정보가 드러날 수 있습니다. 따라서 암호화 전에 데이터를 압축하지 않는 것이 <span class="clause-end">권고됩니다(<code>SHOULD NOT</code>).</span></p>
     </section>
     <section id="section-3.7">
-      <h3>3.7. UTF-8만 사용하기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.7">원문</a></h3>
-      <p data-source="section-3.7-1">JWT의 헤더 파라미터와 claim 집합에 사용하는 JSON의 인코딩·디코딩에는 UTF-8을 써야 합니다(<code>MUST</code>). 구현과 애플리케이션은 이 용도로 다른 Unicode 인코딩을 사용하거나 허용하지 않아야 합니다.</p>
+      <h3>3.7. UTF-8만 <span class="heading-end">사용하기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.7">원문</a></span></h3>
+      <p data-source="section-3.7-1">JWT의 헤더 파라미터와 claim 집합에 사용하는 JSON의 인코딩·디코딩에는 UTF-8을 써야 <span class="clause-end">합니다(<code>MUST</code>).</span> 구현과 애플리케이션은 이 용도로 다른 Unicode 인코딩을 사용하거나 허용하지 않아야 합니다.</p>
     </section>
     <section id="section-3.8">
-      <h3>3.8. 발급자와 주체 검증하기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.8">원문</a></h3>
-      <p data-source="section-3.8-1">JWT에 발급자 claim인 <code>iss</code>가 있다면, 암호 연산에 사용된 키가 그 발급자의 키인지 검증해야 합니다(<code>MUST</code>). 일치하지 않으면 JWT를 거부해야 합니다(<code>MUST</code>).</p>
+      <h3>3.8. 발급자와 주체 <span class="heading-end">검증하기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.8">원문</a></span></h3>
+      <p data-source="section-3.8-1">JWT에 발급자 claim인 <code>iss</code>가 있다면, 암호 연산에 사용된 키가 그 발급자의 키인지 검증해야 <span class="clause-end">합니다(<code>MUST</code>).</span> 일치하지 않으면 JWT를 거부해야 <span class="clause-end">합니다(<code>MUST</code>).</span></p>
       <p data-source="section-3.8-2">어떤 키가 발급자의 것인지 확인하는 방법은 애플리케이션마다 다릅니다. 예를 들어 OpenID Connect에서는 HTTPS 발급자 URL과 연결된 메타데이터의 HTTPS <code>jwks_uri</code>에서 발급자의 JWK Set을 가져옵니다. <a href="https://www.rfc-editor.org/info/rfc8414">RFC 8414</a>도 같은 방식을 사용합니다.</p>
-      <p data-source="section-3.8-3"><code>sub</code>가 있다면 애플리케이션에서 유효한 주체, 유효한 발급자·주체 조합, 또는 둘 다에 해당하는지 검증해야 합니다(<code>MUST</code>). 이 검사는 발급자를 신뢰할 수 있는지 확인하는 과정도 포함할 수 있습니다. 발급자, 주체, 또는 해당 조합이 유효하지 않다면 JWT를 거부해야 합니다(<code>MUST</code>).</p>
+      <p data-source="section-3.8-3"><code>sub</code>가 있다면 애플리케이션에서 유효한 주체, 유효한 발급자·주체 조합, 또는 둘 다에 해당하는지 검증해야 <span class="clause-end">합니다(<code>MUST</code>).</span> 이 검사는 발급자를 신뢰할 수 있는지 확인하는 과정도 포함할 수 있습니다. 발급자, 주체, 또는 해당 조합이 유효하지 않다면 JWT를 거부해야 <span class="clause-end">합니다(<code>MUST</code>).</span></p>
     </section>
     <section id="section-3.9">
-      <h3>3.9. 토큰을 받는 대상 검증하기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.9">원문</a></h3>
-      <p data-source="section-3.9-1 section-3.9-2">한 발급자가 둘 이상의 relying party나 애플리케이션에서 쓸 JWT를 발급할 수 있다면, JWT에는 의도한 대상을 구분하는 <code>aud</code> claim이 있어야 합니다(<code>MUST</code>). 이 경우 수신자는 해당 값을 검증해야 하며(<code>MUST</code>), 값이 없거나 자신에게 해당하지 않으면 JWT를 거부해야 합니다(<code>MUST</code>).</p>
+      <h3>3.9. 토큰을 받는 대상 <span class="heading-end">검증하기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.9">원문</a></span></h3>
+      <p data-source="section-3.9-1 section-3.9-2">한 발급자가 둘 이상의 relying party나 애플리케이션에서 쓸 JWT를 발급할 수 있다면, JWT에는 의도한 대상을 구분하는 <code>aud</code> claim이 있어야 <span class="clause-end">합니다(<code>MUST</code>).</span> 이 경우 수신자는 해당 값을 검증해야 <span class="clause-end">하며(<code>MUST</code>),</span> 값이 없거나 자신에게 해당하지 않으면 JWT를 거부해야 <span class="clause-end">합니다(<code>MUST</code>).</span></p>
     </section>
     <section id="section-3.10">
-      <h3>3.10. 토큰을 통해 받은 값을 신뢰하지 않기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.10">원문</a></h3>
-      <p data-source="section-3.10-1 section-3.10-2">키를 검색할 때 수신한 <code>kid</code>를 검증하거나 정제해 SQL·LDAP 쿼리의 신뢰 경계를 지킵니다. <code>jku</code>나 <code>x5u</code>의 URL로 서버가 무조건 요청을 보내지 않도록 보호해야 합니다(<code>SHOULD</code>). 예를 들어 허용된 목적지 목록과 대조하고, GET 요청에 쿠키를 전송하지 않는 방법이 있습니다.</p>
+      <h3>3.10. 토큰을 통해 받은 값을 신뢰하지 <span class="heading-end">않기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.10">원문</a></span></h3>
+      <p data-source="section-3.10-1 section-3.10-2">키를 조회할 때는 SQL·LDAP injection을 막기 위해 수신한 <code>kid</code>를 검증하거나 정제하는 것이 좋습니다. <code>jku</code>나 <code>x5u</code>의 URL을 따라 요청을 보낼 때는 SSRF를 방지해야 <span class="clause-end">합니다(<code>SHOULD</code>).</span> 예를 들어 URL을 허용된 목적지 목록과 대조하고, GET 요청에는 쿠키를 전송하지 않는 방법이 있습니다.</p>
     </section>
     <section id="section-3.11">
-      <h3>3.11. 토큰 타입을 명시하기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.11">원문</a></h3>
-      <p data-source="section-3.11-1 section-3.11-2">서로 다른 JWT가 혼동될 수 있다면 <code>typ</code> 헤더에 타입을 명시하고 검증 규칙에서 확인할 수 있습니다. <code>typ</code> 값에서는 <code>application/</code> 접두사를 생략하는 것이 권고됩니다(<code>RECOMMENDED</code>). 예를 들어 <a href="https://www.rfc-editor.org/info/rfc8417">RFC 8417</a>의 Security Event Token 미디어 유형은 <code>application/secevent+jwt</code>이고, <code>typ</code> 값으로는 <code>secevent+jwt</code>가 권고됩니다(<code>SHOULD</code>). 명시적 타입의 미디어 유형은 <code>application/example+jwt</code> 형태가 권고되며(<code>RECOMMENDED</code>), <code>example</code> 부분은 토큰 종류의 식별자로 바꿉니다.</p>
-      <p data-source="section-3.11-3 section-3.11-4">Nested JWT에 타입을 명시한다면 claim 집합을 payload로 담은 <em>안쪽 JWT</em>에 해당 <code>typ</code>이 있어야 합니다(<code>MUST</code>). 바깥쪽 JWT에도 같은 값을 둘 수 있지만, 바깥쪽만 확인하는 것으로 대신할 수는 없습니다. 기존 검증 규칙이 <code>typ</code>을 확인하지 않는다면 타입 표시만으로는 토큰을 구별하지 못할 수 있습니다. JWT의 새로운 용도에는 타입을 명시하는 것이 권고됩니다(<code>RECOMMENDED</code>).</p>
+      <h3>3.11. 토큰 타입을 <span class="heading-end">명시하기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.11">원문</a></span></h3>
+      <p data-source="section-3.11-1 section-3.11-2">서로 다른 JWT가 혼동될 수 있다면 <code>typ</code> 헤더에 타입을 명시하고 검증 규칙에서 확인할 수 있습니다. <code>typ</code> 값에서는 <code>application/</code> 접두사를 생략하는 것이 <span class="clause-end">권고됩니다(<code>RECOMMENDED</code>).</span> 예를 들어 <a href="https://www.rfc-editor.org/info/rfc8417">RFC 8417</a>의 Security Event Token 미디어 유형은 <code>application/secevent+jwt</code>이고, <code>typ</code> 값으로는 <code>secevent+jwt</code>가 <span class="clause-end">권고됩니다(<code>SHOULD</code>).</span> 명시적 타입의 미디어 유형은 <code>application/example+jwt</code> 형태가 <span class="clause-end">권고되며(<code>RECOMMENDED</code>),</span> <code>example</code> 부분은 토큰 종류의 식별자로 바꿉니다.</p>
+      <p data-source="section-3.11-3 section-3.11-4">Nested JWT에 타입을 명시한다면 claim 집합을 payload로 담은 <em>안쪽 JWT</em>에 해당 <code>typ</code>이 있어야 <span class="clause-end">합니다(<code>MUST</code>).</span> 바깥쪽 JWT에도 같은 값을 둘 수 있지만, 바깥쪽만 확인하는 것으로 대신할 수는 없습니다. 기존 검증 규칙이 <code>typ</code>을 확인하지 않는다면 타입 표시만으로는 토큰을 구별하지 못할 수 있습니다. JWT의 새로운 용도에는 타입을 명시하는 것이 <span class="clause-end">권고됩니다(<code>RECOMMENDED</code>).</span></p>
     </section>
     <section id="section-3.12">
-      <h3>3.12. 토큰 종류별로 서로 배타적인 검증 규칙 두기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.12">원문</a></h3>
-      <p data-source="section-3.12-1">JWT의 용도별 프로파일은 필수·선택 claim과 그 검증 규칙을 정의합니다. 한 발급자가 둘 이상의 종류로 JWT를 발급할 수 있다면, 기대하는 종류가 아닌 JWT를 거부하도록 규칙을 서로 배타적으로 만들어야 합니다(<code>MUST</code>).</p>
+      <h3>3.12. 토큰 종류별로 서로 배타적인 검증 규칙 <span class="heading-end">두기 <a class="ref" href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.12">원문</a></span></h3>
+      <p data-source="section-3.12-1">JWT의 용도별 프로파일은 필수·선택 claim과 그 검증 규칙을 정의합니다. 한 발급자가 둘 이상의 종류로 JWT를 발급할 수 있다면, 기대하는 종류가 아닌 JWT를 거부하도록 규칙을 서로 배타적으로 만들어야 <span class="clause-end">합니다(<code>MUST</code>).</span> 다음은 이 조건을 충족하기 위해 사용할 수 있는 방법입니다.</p>
       <ul data-source="section-3.12-2.1 section-3.12-2.2 section-3.12-2.3 section-3.12-2.4 section-3.12-2.5 section-3.12-2.6">
         <li>종류별로 다른 <code>typ</code> 값을 명시하고 확인합니다.</li>
         <li>서로 다른 필수 claim 집합이나 필수 claim 값을 사용합니다.</li>
@@ -119,7 +119,7 @@
         <li>같은 발급자의 JWT라도 용도에 따라 다른 <code>aud</code>를 사용합니다.</li>
         <li>종류에 따라 발급자를 나누고 <code>iss</code>를 구별합니다.</li>
       </ul>
-      <p data-source="section-3.12-3">이 방법들을 모두 사용해야 한다는 뜻은 아닙니다. 어떤 조합이 적절한지는 애플리케이션에 따라 다르며, 새로운 JWT 용도에는 명시적 타입이 권고됩니다(<code>RECOMMENDED</code>).</p>
+      <p data-source="section-3.12-3">이 방법들을 모두 사용해야 한다는 뜻은 아닙니다. 어떤 조합이 적절한지는 애플리케이션에 따라 다르며, 새로운 JWT 용도에는 명시적 타입이 <span class="clause-end">권고됩니다(<code>RECOMMENDED</code>).</span></p>
     </section>
   </section>
   <section id="checklist">

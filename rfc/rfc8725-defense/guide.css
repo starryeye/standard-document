@@ -30,3 +30,8 @@ body.rfc8725-standalone{margin:0;background:#fafbfd}
 .rfc8725-guide-embed .rfc8725-guide h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .rfc8725-guide-embed .rfc8725-guide h2{border-bottom:0;padding-bottom:0}
 .rfc8725-guide-embed .rfc8725-guide nav li{margin-bottom:0}
+
+/* Keep short references and force markers attached to the preceding word on narrow screens. */
+@media(max-width:600px){
+  .rfc8725-guide :is(.clause-end,.heading-end){display:inline-block;white-space:nowrap}
+}
