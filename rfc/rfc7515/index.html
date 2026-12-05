@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RbxseAiek01HnI4k0nFmpkl7beLdfHMdmeGFbwYtRRk='; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RFC 7515 — JSON Web Signature (JWS) — 완역 아님</title>
+<link rel="stylesheet" href="assets/reader.css?v=20261205">
+<link rel="stylesheet" href="assets/guide.css?v=20261205">
+<script src="assets/guide.js?v=20261205" integrity="sha256-RbxseAiek01HnI4k0nFmpkl7beLdfHMdmeGFbwYtRRk=" defer></script></head>
+<body class="st-reader-page"><main><article class="st-reader rfc7515-reader" lang="ko"><header class="st-title-block"><h1 class="st-document-title" data-rfc7515-block="block-000003" data-rfc7515-segment="seg-000124">                        JSON Web Signature(JSON 웹 서명) (JWS)
+</h1></header><aside aria-label="완역이 아닙니다." class="rfc7515-notice" id="rfc7515-scope"><p><strong>완역이 아닙니다. </strong>2015년 5월 IETF 발행본의 비공식 한국어 발췌 번역입니다. <a href="#rfc7515-note-1011">§10.11의 한 문단</a>은 싣지 않고 방어 요약을 따로 표시했습니다. 해석은 <a href="https://datatracker.ietf.org/doc/rfc7515/">공식 영문</a>을 기준으로 합니다. 예제의 키와 서명 값은 공개 테스트 값입니다.</p></aside><details class="st-toc"><summary>목차</summary><nav aria-label="RFC 7515 목차"><ol><li class="rfc7515-toc-depth-0"><a href="#abstract">초록</a></li><li class="rfc7515-toc-depth-0"><a href="#status-of-memo">이 문서의 상태</a></li><li class="rfc7515-toc-depth-0"><a href="#copyright-notice">저작권 고지</a></li><li class="rfc7515-toc-depth-0"><a href="#section-1">1. 서론</a></li><li class="rfc7515-toc-depth-1"><a href="#section-1.1">1.1. 표기 규칙</a></li><li class="rfc7515-toc-depth-0"><a href="#section-2">2. 용어</a></li><li class="rfc7515-toc-depth-0"><a href="#section-3">3. JSON Web Signature (JWS) 개요</a></li><li class="rfc7515-toc-depth-1"><a href="#section-3.1">3.1. JWS Compact Serialization 개요</a></li><li class="rfc7515-toc-depth-1"><a href="#section-3.2">3.2. JWS JSON Serialization 개요</a></li><li class="rfc7515-toc-depth-1"><a href="#section-3.3">3.3. JWS 예제</a></li><li class="rfc7515-toc-depth-0"><a href="#section-4">4. JOSE Header</a></li><li class="rfc7515-toc-depth-1"><a href="#section-4.1">4.1. 등록 Header Parameter 이름</a></li><li class="rfc7515-toc-depth-2"><a href="#section-4.1.1">4.1.1. "alg" (알고리즘) Header Parameter</a></li><li class="rfc7515-toc-depth-2"><a href="#section-4.1.2">4.1.2. "jku" (JWK Set(JWK 집합) URL) Header Parameter</a></li><li class="rfc7515-toc-depth-2"><a href="#section-4.1.3">4.1.3. "jwk"(JSON Web Key(JSON 웹 키)) Header Parameter</a></li><li class="rfc7515-toc-depth-2"><a href="#section-4.1.4">4.1.4. "kid"(키 ID) Header Parameter</a></li><li class="rfc7515-toc-depth-2"><a href="#section-4.1.5">4.1.5. "x5u"(X.509 URL) Header Parameter</a></li><li class="rfc7515-toc-depth-2"><a href="#section-4.1.6">4.1.6. "x5c"(X.509 인증서 체인) Header Parameter</a></li><li class="rfc7515-toc-depth-2"><a href="#section-4.1.7">4.1.7. "x5t"(X.509 인증서 SHA-1 thumbprint(지문)) Header Parameter</a></li><li class="rfc7515-toc-depth-2"><a href="#section-4.1.8">4.1.8. "x5t#S256"(X.509 인증서 SHA-256 thumbprint) Header Parameter</a></li><li class="rfc7515-toc-depth-2"><a href="#section-4.1.9">4.1.9. "typ"(타입) Header Parameter</a></li><li class="rfc7515-toc-depth-2"><a href="#section-4.1.10">4.1.10. "cty"(콘텐츠 타입) Header Parameter</a></li><li class="rfc7515-toc-depth-2"><a href="#section-4.1.11">4.1.11. "crit"(필수 처리 대상) Header Parameter</a></li><li class="rfc7515-toc-depth-1"><a href="#section-4.2">4.2. 공개 Header Parameter 이름</a></li><li class="rfc7515-toc-depth-1"><a href="#section-4.3">4.3. 비공개 Header Parameter 이름</a></li><li class="rfc7515-toc-depth-0"><a href="#section-5">5. JWS 생성과 소비</a></li><li class="rfc7515-toc-depth-1"><a href="#section-5.1">5.1. 메시지 서명 또는 MAC 계산</a></li><li class="rfc7515-toc-depth-1"><a href="#section-5.2">5.2. 메시지 서명 또는 MAC 검증</a></li><li class="rfc7515-toc-depth-1"><a href="#section-5.3">5.3. 문자열 비교 규칙</a></li><li class="rfc7515-toc-depth-0"><a href="#section-6">6. 키 식별</a></li><li class="rfc7515-toc-depth-0"><a href="#section-7">7. 직렬화 형식</a></li><li class="rfc7515-toc-depth-1"><a href="#section-7.1">7.1. JWS Compact Serialization</a></li><li class="rfc7515-toc-depth-1"><a href="#section-7.2">7.2. JWS JSON Serialization</a></li><li class="rfc7515-toc-depth-2"><a href="#section-7.2.1">7.2.1. 범용 JWS JSON Serialization 구문</a></li><li class="rfc7515-toc-depth-2"><a href="#section-7.2.2">7.2.2. 평탄화 JWS JSON Serialization 구문</a></li><li class="rfc7515-toc-depth-0"><a href="#section-8">8. TLS 요구 사항</a></li><li class="rfc7515-toc-depth-0"><a href="#section-9">9. IANA 고려 사항</a></li><li class="rfc7515-toc-depth-1"><a href="#section-9.1">9.1. JSON Web Signature and Encryption Header Parameters 레지스트리</a></li><li class="rfc7515-toc-depth-2"><a href="#section-9.1.1">9.1.1. 등록 양식</a></li><li class="rfc7515-toc-depth-2"><a href="#section-9.1.2">9.1.2. 레지스트리 초기 항목</a></li><li class="rfc7515-toc-depth-1"><a href="#section-9.2">9.2. 미디어 유형 등록</a></li><li class="rfc7515-toc-depth-2"><a href="#section-9.2.1">9.2.1. 레지스트리 항목</a></li><li class="rfc7515-toc-depth-0"><a href="#section-10">10. 보안 고려 사항</a></li><li class="rfc7515-toc-depth-1"><a href="#section-10.1">10.1. 키의 entropy와 난수 값</a></li><li class="rfc7515-toc-depth-1"><a href="#section-10.2">10.2. 키 보호</a></li><li class="rfc7515-toc-depth-1"><a href="#section-10.3">10.3. 키 출처 인증</a></li><li class="rfc7515-toc-depth-1"><a href="#section-10.4">10.4. Cryptographic Agility</a></li><li class="rfc7515-toc-depth-1"><a href="#section-10.5">10.5. Digital Signature와 MAC의 차이</a></li><li class="rfc7515-toc-depth-1"><a href="#section-10.6">10.6. 알고리즘 검증</a></li><li class="rfc7515-toc-depth-1"><a href="#section-10.7">10.7. 알고리즘 보호</a></li><li class="rfc7515-toc-depth-1"><a href="#section-10.8">10.8. Chosen Plaintext 공격</a></li><li class="rfc7515-toc-depth-1"><a href="#section-10.9">10.9. Timing 공격</a></li><li class="rfc7515-toc-depth-1"><a href="#section-10.10">10.10. Replay 공격 방지</a></li><li class="rfc7515-toc-depth-1"><a href="#section-10.11">10.11. SHA-1 인증서 thumbprint</a></li><li class="rfc7515-toc-depth-1"><a href="#section-10.12">10.12. JSON 보안 고려 사항</a></li><li class="rfc7515-toc-depth-1"><a href="#section-10.13">10.13. Unicode 비교 시 보안 고려 사항</a></li><li class="rfc7515-toc-depth-0"><a href="#section-11">11. 참고 문헌</a></li><li class="rfc7515-toc-depth-1"><a href="#section-11.1">11.1. 규범적 참고 문헌</a></li><li class="rfc7515-toc-depth-1"><a href="#section-11.2">11.2. 정보 제공용 참고 문헌</a></li><li class="rfc7515-toc-depth-0"><a href="#appendix-A">부록 A. JWS 예제</a></li><li class="rfc7515-toc-depth-1"><a href="#appendix-A.1">A.1. HMAC SHA-256을 사용한 JWS 예제</a></li><li class="rfc7515-toc-depth-2"><a href="#appendix-A.1.1">A.1.1. 인코딩</a></li><li class="rfc7515-toc-depth-2"><a href="#appendix-A.1.2">A.1.2. 검증</a></li><li class="rfc7515-toc-depth-1"><a href="#appendix-A.2">A.2. RSASSA-PKCS1-v1_5 SHA-256을 사용한 JWS 예시</a></li><li class="rfc7515-toc-depth-2"><a href="#appendix-A.2.1">A.2.1. 인코딩</a></li><li class="rfc7515-toc-depth-2"><a href="#appendix-A.2.2">A.2.2. 검증</a></li><li class="rfc7515-toc-depth-1"><a href="#appendix-A.3">A.3. ECDSA P-256 SHA-256을 사용한 JWS 예시</a></li><li class="rfc7515-toc-depth-2"><a href="#appendix-A.3.1">A.3.1. 인코딩</a></li><li class="rfc7515-toc-depth-2"><a href="#appendix-A.3.2">A.3.2. 검증</a></li><li class="rfc7515-toc-depth-1"><a href="#appendix-A.4">A.4. ECDSA P-521 SHA-512를 사용한 JWS 예시</a></li><li class="rfc7515-toc-depth-2"><a href="#appendix-A.4.1">A.4.1. 인코딩</a></li><li class="rfc7515-toc-depth-2"><a href="#appendix-A.4.2">A.4.2. 검증</a></li><li class="rfc7515-toc-depth-1"><a href="#appendix-A.5">A.5. Unsecured JWS 예시</a></li><li class="rfc7515-toc-depth-1"><a href="#appendix-A.6">A.6. 범용 JWS JSON Serialization을 사용한 JWS 예시</a></li><li class="rfc7515-toc-depth-2"><a href="#appendix-A.6.1">A.6.1. 서명별 JWS Protected Header</a></li><li class="rfc7515-toc-depth-2"><a href="#appendix-A.6.2">A.6.2. 서명별 JWS Unprotected Header</a></li><li class="rfc7515-toc-depth-2"><a href="#appendix-A.6.3">A.6.3. 전체 JOSE Header 값</a></li><li class="rfc7515-toc-depth-2"><a href="#appendix-A.6.4">A.6.4. 전체 JWS JSON Serialization 표현</a></li><li class="rfc7515-toc-depth-1"><a href="#appendix-A.7">A.7. 평탄화 JWS JSON Serialization을 사용하는 JWS 예제</a></li><li class="rfc7515-toc-depth-0"><a href="#appendix-B">부록 B. "x5c"(X.509 인증서 체인) 예제</a></li><li class="rfc7515-toc-depth-0"><a href="#appendix-C">부록 C. 패딩 없는 base64url 인코딩 구현 참고 사항</a></li><li class="rfc7515-toc-depth-0"><a href="#appendix-D">부록 D. 키 선택 참고 사항</a></li><li class="rfc7515-toc-depth-0"><a href="#appendix-E">부록 E. "crit" Header Parameter의 거부 테스트 사례</a></li><li class="rfc7515-toc-depth-0"><a href="#appendix-F">부록 F. 분리된 콘텐츠</a></li><li class="rfc7515-toc-depth-0"><a href="#acknowledgements">감사의 말</a></li><li class="rfc7515-toc-depth-0"><a href="#authors-addresses">저자 연락처</a></li></ol></nav></details><h2 data-rfc7515-block="block-000005" data-rfc7515-segment="seg-000125" id="abstract"><span>초록</span>
+</h2><p data-rfc7515-block="block-000007" data-rfc7515-segment="seg-000126">   JSON Web Signature (JWS)는 JSON 기반 데이터 구조를 사용하여 Digital Signature(디지털 서명) 또는 Message Authentication Code(메시지 인증 코드) (MAC)로 보호된 콘텐츠를 표현한다. 이 명세에서 사용하는 암호 알고리즘과 식별자는 별도의 JSON Web Algorithms (JWA) 명세 및 그 명세에서 정의하는 IANA 등록부에 설명되어 있다. 관련 암호화 기능은 별도의 JSON Web Encryption(JSON 웹 암호화) (JWE) 명세에 설명되어 있다.
+</p><h2 data-rfc7515-block="block-000009" data-rfc7515-segment="seg-000127" id="status-of-memo"><span>이 문서의 상태</span>
+</h2><p data-rfc7515-block="block-000011" data-rfc7515-segment="seg-000128">   이 문서는 인터넷 표준 트랙 문서이다.
+</p><p data-rfc7515-block="block-000013" data-rfc7515-segment="seg-000129">   이 문서는 Internet Engineering Task Force (IETF)가 작성했으며, IETF 커뮤니티의 합의를 반영한다. 공개 검토를 거쳐 Internet Engineering Steering Group (IESG)으로부터 발행 승인을 받았다. 인터넷 표준에 관한 자세한 내용은 RFC 5741의 2절에서 확인할 수 있다.
+</p><p data-rfc7515-block="block-000015" data-rfc7515-segment="seg-000130">   이 문서의 현재 상태와 정오표, 그리고 의견을 보내는 방법은 다음 주소에서 확인할 수 있다: <a href="https://www.rfc-editor.org/info/rfc7515/">RFC Editor의 문서 상태 페이지</a>
+</p><h2 data-rfc7515-block="block-000019" data-rfc7515-segment="seg-000131" id="copyright-notice"><span>저작권 고지</span>
+</h2><p data-rfc7515-block="block-000021" data-rfc7515-segment="seg-000132">   Copyright (c) 2015 IETF Trust 및 이 문서의 저자로 명시된 사람들. 모든 권리 보유.
+</p><p data-rfc7515-block="block-000023" data-rfc7515-segment="seg-000133">   이 문서에는 BCP 78 및 이 문서의 발행일에 유효한 IETF Trust의 IETF 문서 관련 법적 조항(Legal Provisions Relating to IETF Documents, http://trustee.ietf.org/license-info)이 적용된다. 이 문서에 관해 독자에게 부여되는 권리와 적용되는 제한이 명시되어 있으므로 해당 문서들을 주의 깊게 검토하기 바란다. 이 문서에서 추출한 코드 구성 요소에는 Trust 법적 조항의 4.e절에서 정한 바에 따라 Simplified BSD License 문구를 포함해야 하며, 이러한 구성 요소는 해당 라이선스에 명시된 대로 보증 없이 제공된다.
+</p><h2 data-rfc7515-block="block-000037" data-rfc7515-segment="seg-000135" id="section-1">1.  서론
+</h2><p data-rfc7515-block="block-000039" data-rfc7515-segment="seg-000136">   JSON Web Signature (JWS)는 JSON 기반 [RFC7159] 데이터 구조를 사용하여 Digital Signature 또는 Message Authentication Code (MAC)로 보호된 콘텐츠를 표현한다. JWS의 암호학적 메커니즘은 임의의 옥텟 시퀀스의 무결성을 보호한다. Digital Signature와 MAC의 차이는 10.5절을 참조한다.
+</p><p data-rfc7515-block="block-000041" data-rfc7515-segment="seg-000137">   이 명세는 서로 밀접하게 관련된 두 가지 JWS 직렬화 방식을 정의한다. JWS Compact Serialization(JWS 압축 직렬화)은 HTTP Authorization 헤더나 URI 쿼리 매개변수처럼 공간이 제한된 환경을 위한, 간결하고 URL에 안전하게 사용할 수 있는 표현이다. JWS JSON Serialization(JWS JSON 직렬화)은 JWS를 JSON 객체로 표현하며, 동일한 콘텐츠에 서명이나 MAC을 여러 개 적용할 수 있게 하며, 두 종류를 섞어 적용하는 것도 가능하다. 두 방식은 동일한 암호학적 기반을 공유한다.
+</p><p data-rfc7515-block="block-000043" data-rfc7515-segment="seg-000138">이 명세에서 사용할 암호 알고리즘과 식별자는 별도의 JSON Web Algorithms (JWA) [JWA] 명세와 그 명세에서 정의하는 IANA 레지스트리에 기술되어 있다. 관련 암호화 기능은 별도의 JSON Web Encryption (JWE) [JWE] 명세에서 다룬다.</p><p data-rfc7515-block="block-000045" data-rfc7515-segment="seg-000139">결과 표현을 간결하게 만드는 것이 핵심 목표이므로, 이 명세에서 정의하는 이름은 짧다.</p><h3 data-rfc7515-block="block-000047" data-rfc7515-segment="seg-000140" id="section-1.1">1.1. 표기 규칙</h3><p data-rfc7515-block="block-000049" data-rfc7515-segment="seg-000141">이 문서에서 사용하는 키워드 "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", "OPTIONAL"는 ‘Key words for use in RFCs to Indicate Requirement Levels’ [RFC2119]에서 정한 대로 해석한다. 이러한 해석은 해당 용어의 모든 글자가 대문자일 때만 적용하는 것이 바람직하다.</p><p data-rfc7515-block="block-000051" data-rfc7515-segment="seg-000142"><code>   BASE64URL(OCTETS)</code>는 섹션 2에서 정의하는 OCTETS의 base64url 인코딩을 나타낸다.</p><p data-rfc7515-block="block-000055" data-rfc7515-segment="seg-000143"><code>   UTF8(STRING)</code>는 STRING을 UTF-8 [RFC3629]로 표현한 옥텟 시퀀스를 나타낸다. 여기서 STRING은 Unicode [UNICODE] 문자 0개 이상의 시퀀스다.</p><p data-rfc7515-block="block-000057" data-rfc7515-segment="seg-000144"><code>   ASCII(STRING)</code>는 STRING을 ASCII [RFC20]로 표현한 옥텟 시퀀스를 나타낸다. 여기서 STRING은 ASCII 문자 0개 이상의 시퀀스다.</p><p data-rfc7515-block="block-000059" data-rfc7515-segment="seg-000145">두 값 A와 B를 이어 붙인 결과는 <code>A || B</code>로 표기한다.</p><h2 data-rfc7515-block="block-000061" data-rfc7515-segment="seg-000146" id="section-2">2. 용어</h2><p data-rfc7515-block="block-000063" data-rfc7515-segment="seg-000147">이 명세에서는 다음 용어를 정의한다.</p><dl class="st-definition" data-rfc7515-term="seg-000148"><dt class="st-definition-term">JSON Web Signature (JWS)</dt><dd class="st-definition-description" data-rfc7515-block="block-000065" data-rfc7515-segment="seg-000148">Digital Signature를 적용했거나 MAC을 붙인 메시지를 나타내는 데이터 구조다.</dd></dl><dl class="st-definition" data-rfc7515-term="seg-000149"><dt class="st-definition-term">JOSE Header(JOSE 헤더)</dt><dd class="st-definition-description" data-rfc7515-block="block-000067" data-rfc7515-segment="seg-000149">적용한 암호 연산과 그 매개변수를 설명하는 매개변수들이 담긴 JSON 객체다. JOSE (JSON Object Signing and Encryption) Header는 Header Parameter(헤더 매개변수)의 집합으로 구성된다.</dd></dl><dl class="st-definition" data-rfc7515-term="seg-000150"><dt class="st-definition-term">JWS Payload(JWS 페이로드)</dt><dd class="st-definition-description" data-rfc7515-block="block-000069" data-rfc7515-segment="seg-000150">보호할 옥텟 시퀀스, 즉 메시지다. 페이로드에는 임의의 옥텟 시퀀스를 담을 수 있다.</dd></dl><dl class="st-definition" data-rfc7515-term="seg-000151"><dt class="st-definition-term">JWS Signature(JWS 서명)</dt><dd class="st-definition-description" data-rfc7515-block="block-000071" data-rfc7515-segment="seg-000151">JWS Protected Header(JWS 보호 헤더)와 JWS Payload에 대해 계산한 Digital Signature 또는 MAC이다.</dd></dl><dl class="st-definition" data-rfc7515-term="seg-000152"><dt class="st-definition-term">Header Parameter</dt><dd class="st-definition-description" data-rfc7515-block="block-000073" data-rfc7515-segment="seg-000152">JOSE Header의 멤버인 이름-값 쌍이다.</dd></dl><dl class="st-definition" data-rfc7515-term="seg-000153"><dt class="st-definition-term">JWS Protected Header</dt><dd class="st-definition-description" data-rfc7515-block="block-000075" data-rfc7515-segment="seg-000153">JWS Signature를 구하는 Digital Signature 또는 MAC 연산으로 무결성이 보호되는 Header Parameter를 담은 JSON 객체다. JWS Compact Serialization에서는 이 객체가 JOSE Header 전체를 이룬다. JWS JSON Serialization에서는 JOSE Header의 한 구성 요소다.</dd></dl><dl class="st-definition" data-rfc7515-term="seg-000154"><dt class="st-definition-term">JWS Unprotected Header(JWS 비보호 헤더)</dt><dd class="st-definition-description" data-rfc7515-block="block-000077" data-rfc7515-segment="seg-000154">무결성이 보호되지 않는 Header Parameter를 담은 JSON 객체다. JWS JSON Serialization을 사용할 때만 이 객체가 존재할 수 있다.</dd></dl><dl class="st-definition" data-rfc7515-term="seg-000155"><dt class="st-definition-term">Base64url Encoding</dt><dd class="st-definition-description" data-rfc7515-block="block-000081" data-rfc7515-segment="seg-000155">RFC 4648 [RFC4648]의 섹션 5에서 정의한, URL과 파일 이름에 안전한 문자 집합을 사용하는 Base64 인코딩이다. <a href="https://www.rfc-editor.org/rfc/rfc4648.html#section-3.2">RFC 4648의 3.2절</a>에서 허용하는 대로 끝에 붙은 '=' 문자를 모두 생략하며, 줄바꿈이나 공백 또는 그 밖의 문자를 추가하지 않는다. 빈 옥텟 시퀀스를 base64url로 인코딩하면 빈 문자열이 된다. (패딩 없이 base64url 인코딩을 구현할 때 참고할 사항은 부록 C를 참조한다.)</dd></dl><dl class="st-definition" data-rfc7515-term="seg-000156"><dt class="st-definition-term">JWS Signing Input(JWS 서명 입력)</dt><dd class="st-definition-description" data-rfc7515-block="block-000083" data-rfc7515-segment="seg-000156">Digital Signature 또는 MAC 계산에 사용하는 입력이다. 그 값은 <code>ASCII(BASE64URL(UTF8(JWS Protected Header)) || '.' ||
+      BASE64URL(JWS Payload))</code>이다.</dd></dl><dl class="st-definition" data-rfc7515-term="seg-000157"><dt class="st-definition-term">JWS Compact Serialization</dt><dd class="st-definition-description" data-rfc7515-block="block-000085" data-rfc7515-segment="seg-000157">JWS를 간결하고 URL에 안전한 문자열로 나타내는 표현 방식이다.</dd></dl><dl class="st-definition" data-rfc7515-term="seg-000158"><dt class="st-definition-term">JWS JSON Serialization</dt><dd class="st-definition-description" data-rfc7515-block="block-000087" data-rfc7515-segment="seg-000158">JWS를 JSON 객체로 나타내는 표현 방식이다. JWS Compact Serialization과 달리, 동일한 콘텐츠에 여러 Digital Signature와 MAC을 적용할 수 있으며, 둘 중 한 종류만 사용하거나 두 종류를 함께 사용할 수 있다. 이 표현은 간결성에 최적화되어 있지 않으며 URL에 안전하지도 않다.</dd></dl><dl class="st-definition" data-rfc7515-term="seg-000159"><dt class="st-definition-term">Unsecured JWS(무결성이 보호되지 않는 JWS)</dt><dd class="st-definition-description" data-rfc7515-block="block-000089" data-rfc7515-segment="seg-000159">무결성을 보호하지 않는 JWS다. Unsecured JWS는 "alg" 값으로 "none"을 사용한다.</dd></dl><dl class="st-definition" data-rfc7515-term="seg-000160"><dt class="st-definition-term">Collision-Resistant Name(충돌 방지 이름)</dt><dd class="st-definition-description" data-rfc7515-block="block-000091" data-rfc7515-segment="seg-000160">다른 이름과 충돌할 가능성이 매우 낮도록 이름을 할당할 수 있는 네임스페이스의 이름이다. 충돌에 강한 네임스페이스의 예로는 도메인 이름, ITU-T X.660 및 X.670 권고 시리즈에서 정의하는 Object Identifiers (OIDs), 그리고 Universally Unique IDentifiers (UUIDs) [RFC4122]가 있다. 관리 권한이 위임된 네임스페이스를 쓸 때는 자신이 이름을 정의하는 데 사용하는 범위를 실제로 관리하고 있는지 확인할 수 있도록, 이름을 정의하는 주체가 합리적인 예방 조치를 취할 필요가 있다.</dd></dl><dl class="st-definition" data-rfc7515-term="seg-000161"><dt class="st-definition-term">StringOrURI</dt><dd class="st-definition-description" data-rfc7515-block="block-000093" data-rfc7515-segment="seg-000161">JSON 문자열 값에 다음 요구사항을 추가한 것이다. 임의의 문자열 값을 사용할 수 있지만(MAY), ":" 문자를 포함하는 값은 반드시 URI [RFC3986]여야 한다(MUST). StringOrURI 값은 변환이나 정규형으로의 변환을 적용하지 않고 대소문자를 구분하는 문자열로 비교한다.</dd></dl><p data-rfc7515-block="block-000097" data-rfc7515-segment="seg-000162">"JSON Web Encryption (JWE)", "JWE Compact Serialization", "JWE JSON Serialization"이라는 용어는 JWE 명세 [JWE]에서 정의한다.</p><p data-rfc7515-block="block-000099" data-rfc7515-segment="seg-000163">"Digital Signature"와 "Message Authentication Code (MAC)"라는 용어는 ‘Internet Security Glossary, Version 2’ [RFC4949]에서 정의한다.</p><h2 data-rfc7515-block="block-000101" data-rfc7515-segment="seg-000164" id="section-3">3. JSON Web Signature (JWS) 개요</h2><p data-rfc7515-block="block-000103" data-rfc7515-segment="seg-000165">JWS는 Digital Signature 또는 MAC을 적용한 콘텐츠를 JSON 데이터 구조와 base64url 인코딩으로 표현한다. RFC 7159 [RFC7159]의 섹션 2에 따라, 이러한 JSON 데이터 구조에서는 어떤 JSON 값이나 구조 문자든 그 앞이나 뒤에 공백이나 줄바꿈 또는 둘 다를 넣을 수 있다(MAY). JWS는 다음 논리적 값들을 표현한다. 각 값은 섹션 2에서 정의한다.</p><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000105" data-rfc7515-segment="seg-000166"><code>   o</code>  JOSE Header</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000106" data-rfc7515-segment="seg-000167"><code>   o</code>  JWS Payload</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000107" data-rfc7515-segment="seg-000168"><code>   o</code>  JWS Signature</p></div></div><p data-rfc7515-block="block-000109" data-rfc7515-segment="seg-000169">JWS의 JOSE Header 멤버는 다음 값들의 멤버를 합한 집합이다. 각 값은 섹션 2에서 정의한다.</p><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000111" data-rfc7515-segment="seg-000170"><code>   o</code>  JWS Protected Header</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000112" data-rfc7515-segment="seg-000171"><code>   o</code>  JWS Unprotected Header</p></div></div><p data-rfc7515-block="block-000114" data-rfc7515-segment="seg-000172">이 문서는 두 가지 JWS 직렬화 방식을 정의한다. 하나는 간결하고 URL에 안전한 JWS Compact Serialization이고, 다른 하나는 JSON을 사용하는 JWS JSON Serialization이다. JSON으로는 임의의 옥텟 시퀀스를 직접 표현할 수 없으므로, 두 방식 모두 JWS Protected Header, JWS Payload, JWS Signature를 base64url로 인코딩한다.</p><h3 data-rfc7515-block="block-000116" data-rfc7515-segment="seg-000173" id="section-3.1">3.1. JWS Compact Serialization 개요</h3><p data-rfc7515-block="block-000118" data-rfc7515-segment="seg-000174">JWS Compact Serialization에서는 JWS Unprotected Header를 사용하지 않는다. 따라서 JOSE Header와 JWS Protected Header는 동일하다.</p><p data-rfc7515-block="block-000120" data-rfc7515-segment="seg-000175">JWS Compact Serialization에서는 다음과 같이 값을 이어 붙여 JWS를 표현한다.</p><pre data-rfc7515-example="true" id="source-block-000122">      BASE64URL(UTF8(JWS Protected Header)) || '.' ||
+      BASE64URL(JWS Payload) || '.' ||
+      BASE64URL(JWS Signature)
+</pre><p data-rfc7515-block="block-000124" data-rfc7515-segment="seg-000176">JWS Compact Serialization에 관한 자세한 내용은 섹션 7.1을 참조한다.</p><h3 data-rfc7515-block="block-000128" data-rfc7515-segment="seg-000177" id="section-3.2">3.2. JWS JSON Serialization 개요</h3><p data-rfc7515-block="block-000130" data-rfc7515-segment="seg-000178">JWS JSON Serialization에서는 JWS Protected Header와 JWS Unprotected Header 중 하나 또는 둘 모두가 반드시 존재해야 한다(MUST). 이 경우 JOSE Header의 멤버는 실제로 존재하는 JWS Protected Header 및 JWS Unprotected Header 값의 멤버를 합한 집합이다.</p><p data-rfc7515-block="block-000132" data-rfc7515-segment="seg-000179">JWS JSON Serialization에서는 다음 네 멤버의 일부 또는 전부를 포함하는 JSON 객체로 JWS를 표현한다.</p><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000134" data-rfc7515-segment="seg-000180"><code>   o</code>  "protected": 값은 <code>BASE64URL(UTF8(JWS Protected Header))</code></p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000135" data-rfc7515-segment="seg-000181"><code>   o</code>  "header": 값은 JWS Unprotected Header</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000136" data-rfc7515-segment="seg-000182"><code>   o</code>  "payload": 값은 <code>BASE64URL(JWS Payload)</code></p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000137" data-rfc7515-segment="seg-000183"><code>   o</code>  "signature": 값은 <code>BASE64URL(JWS Signature)</code></p></div></div><p data-rfc7515-block="block-000139" data-rfc7515-segment="seg-000184">base64url로 인코딩한 세 문자열과 JWS Unprotected Header 값은 JSON 객체의 멤버로 표현한다. 이들 값 중 일부는 포함 여부를 선택할 수 있다(OPTIONAL). JWS JSON Serialization은 서명이나 MAC 값을 하나만이 아니라 여러 개 표현할 수 있으며, 두 종류를 함께 표현할 수도 있다. JWS JSON Serialization에 관한 자세한 내용은 섹션 7.2를 참조한다.</p><h3 data-rfc7515-block="block-000141" data-rfc7515-segment="seg-000185" id="section-3.3">3.3. JWS 예제</h3><p data-rfc7515-block="block-000143" data-rfc7515-segment="seg-000186">이 섹션에서는 JWS 예제를 제시한다. 부록 A.1에서는 사용된 JSON 값을 나타내는 정확한 옥텟 시퀀스와 사용된 키 값을 명시하는 등 그 계산 과정을 더 자세히 설명한다.</p><p data-rfc7515-block="block-000145" data-rfc7515-segment="seg-000187">다음 예제의 JWS Protected Header는 인코딩된 객체가 JSON Web Token(JSON 웹 토큰) [JWT]이며, JWS Protected Header와 JWS Payload는 HMAC SHA-256 [RFC2104] [SHS] 알고리즘으로 보호된다는 것을 나타낸다.</p><pre data-rfc7515-example="true" id="source-block-000147">     {"typ":"JWT",
+      "alg":"HS256"}
+</pre><p data-rfc7515-block="block-000149" data-rfc7515-segment="seg-000188">이 JWS Protected Header를 <code>BASE64URL(UTF8(JWS Protected
+   Header))</code>로 인코딩하면 다음 값을 얻는다.</p><pre data-rfc7515-example="true" id="source-block-000151">     eyJ0eXAiOiJKV1QiLA0KICJhbGciOiJIUzI1NiJ9
+</pre><p data-rfc7515-block="block-000153" data-rfc7515-segment="seg-000189">다음 JSON 객체의 UTF-8 표현을 JWS Payload로 사용한다. (페이로드에는 임의의 콘텐츠를 넣을 수 있으며, 반드시 JSON 객체를 표현해야 하는 것은 아니다.)</p><pre data-rfc7515-example="true" id="source-block-000157">     {"iss":"joe",
+      "exp":1300819380,
+      "http://example.com/is_root":true}
+</pre><p data-rfc7515-block="block-000159" data-rfc7515-segment="seg-000190">이 JWS Payload를 <code>BASE64URL(JWS Payload)</code>로 인코딩하면 다음 값을 얻는다. 줄바꿈은 표시를 위해서만 추가했다.</p><pre data-rfc7515-example="true" id="source-block-000161">     eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFt
+     cGxlLmNvbS9pc19yb290Ijp0cnVlfQ
+</pre><p data-rfc7515-block="block-000163" data-rfc7515-segment="seg-000191">부록 A.1에서 지정한 키로 HMAC SHA-256 알고리즘을 사용하여 JWS Signing Input <code>ASCII(BASE64URL(UTF8(JWS
+   Protected Header)) || '.' || BASE64URL(JWS Payload))</code>의 HMAC을 계산한 뒤, 그 결과를 base64url로 인코딩하면 다음 <code>BASE64URL(JWS Signature)</code> 값을 얻는다.</p><pre data-rfc7515-example="true" id="source-block-000165">     dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk
+</pre><p data-rfc7515-block="block-000167" data-rfc7515-segment="seg-000192">이 값들을 Header.Payload.Signature 순서로 배열하고 각 부분 사이에 마침표('.')를 넣어 이어 붙이면, JWS Compact Serialization을 사용한 다음의 완전한 JWS 표현을 얻는다. 줄바꿈은 표시를 위해서만 추가했다.</p><pre data-rfc7515-example="true" id="source-block-000169">     eyJ0eXAiOiJKV1QiLA0KICJhbGciOiJIUzI1NiJ9
+     .
+     eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFt
+     cGxlLmNvbS9pc19yb290Ijp0cnVlfQ
+     .
+     dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk
+</pre><p data-rfc7515-block="block-000171" data-rfc7515-segment="seg-000193">섹션 A.6과 A.7의 JWS JSON Serialization 예제를 비롯한 추가 예제는 부록 A를 참조한다.</p><h2 data-rfc7515-block="block-000173" data-rfc7515-segment="seg-000194" id="section-4">4. JOSE Header</h2><p data-rfc7515-block="block-000175" data-rfc7515-segment="seg-000195">JWS에서 JOSE Header를 표현하는 하나 이상의 JSON 객체에 속한 멤버는 JWS Protected Header와 JWS Payload에 적용된 Digital Signature 또는 MAC을 설명하며, JWS의 추가 속성을 설명할 수도 있다. JOSE Header 내의 Header Parameter 이름은 반드시 서로 달라야 한다(MUST). JWS 파서는 반드시 다음 두 방법 중 하나를 따라야 한다(MUST). Header Parameter 이름이 중복된 JWS를 거부하거나, ECMAScript 5.1 [ECMAScript]의 섹션 15.12("The JSON Object")에서 규정한 대로 중복된 이름마다 JSON 텍스트에서 마지막으로 등장하는 멤버만 반환하는 JSON 파서를 사용한다.</p><p><span data-rfc7515-block="block-000177" data-rfc7515-segment="seg-000196">구현체는 이 명세에서 정의한 Header Parameter 중 ‘반드시 이해해야 함(MUST)’으로 지정된 항목을 이해하고 이 명세에서 정한 방식으로 처리해야 한다. 이 명세에 정의되어 있지만</span> <span data-rfc7515-block="block-000181" data-rfc7515-segment="seg-000197">그렇게 지정되지 않은 나머지 Header Parameter는 이해하지 못할 경우 반드시 무시해야 한다(MUST). 이 명세에서 정의하지 않은 Header Parameter도 4.1.11절에 따라 필수 처리 대상으로 crit 목록에 올라 있지 않다면, 이해하지 못할 경우 반드시 무시해야 한다(MUST).</span></p><p data-rfc7515-block="block-000183" data-rfc7515-segment="seg-000198">Header Parameter 이름은 등록 이름(Registered), 공개 이름(Public), 비공개 이름(Private)의 세 부류로 나뉜다.</p><h3 data-rfc7515-block="block-000185" data-rfc7515-segment="seg-000199" id="section-4.1">4.1. 등록 Header Parameter 이름</h3><p data-rfc7515-block="block-000187" data-rfc7515-segment="seg-000200">JWS에 사용하는 다음 Header Parameter 이름은 섹션 9.1에서 신설하는 IANA의 "JSON Web Signature and Encryption Header Parameters" 레지스트리에 등록되며, 각 이름의 의미는 아래 하위 섹션에서 정의한다.</p><p data-rfc7515-block="block-000189" data-rfc7515-segment="seg-000201">공통 레지스트리가 보여 주듯, JWS와 JWE는 같은 Header Parameter 공간을 공유한다. 두 명세에서 모두 사용하는 매개변수라면 그 사용 방식은 서로 호환되어야 한다.</p><h4 data-rfc7515-block="block-000191" data-rfc7515-segment="seg-000202" id="section-4.1.1">4.1.1. "alg" (알고리즘) Header Parameter</h4><p data-rfc7515-block="block-000193" data-rfc7515-segment="seg-000203">"alg"(알고리즘) Header Parameter는 JWS를 보호하는 데 사용한 암호 알고리즘을 식별한다. "alg" 값이 지원되는 알고리즘을 나타내지 않거나, 해당 알고리즘에 사용할 수 있고 콘텐츠에 Digital Signature 또는 MAC을 적용한 당사자와 연결된 키가 없으면 JWS Signature 값은 유효하지 않다. "alg" 값은 [JWA]에서 신설한 IANA의 "JSON Web Signature and Encryption Algorithms" 레지스트리에 등록되어 있거나 Collision-Resistant Name을 포함하는 것이 바람직하다. "alg" 값은 StringOrURI 값을 담는 대소문자 구분 ASCII 문자열이다. 이 Header Parameter는 반드시 존재해야 하며(MUST), 구현체는 반드시 이를 이해하고 처리해야 한다(MUST).</p><p data-rfc7515-block="block-000195" data-rfc7515-segment="seg-000204">이 용도로 정의된 "alg" 값의 목록은 [JWA]에서 신설한 IANA의 "JSON Web Signature and Encryption Algorithms" 레지스트리에서 확인할 수 있다. 이 레지스트리의 초기 항목은 [JWA]의 섹션 3.1에 정의된 값들이다.</p><h4 data-rfc7515-block="block-000197" data-rfc7515-segment="seg-000205" id="section-4.1.2">4.1.2. "jku" (JWK Set(JWK 집합) URL) Header Parameter</h4><p><span data-rfc7515-block="block-000199" data-rfc7515-segment="seg-000206">"jku"(JWK Set URL) Header Parameter는 JSON으로 인코딩된 여러 public key(공개 키)를 담은 리소스를 가리키는 URI [RFC3986]다. 그중 하나는 JWS에 디지털 서명할 때 사용한 키에 대응한다. 이 키들은 JWK Set [JWK]으로 인코딩해야 한다(MUST). 리소스를 가져오는 프로토콜은 무결성을 보호해야 한다(MUST). JWK Set을 가져오는 HTTP GET 요청에는 반드시(MUST) Transport Layer Security</span> <span data-rfc7515-block="block-000203" data-rfc7515-segment="seg-000207">(TLS) [RFC2818] [RFC5246]를 사용해야 하며, RFC 6125 [RFC6125] 제6절에 따라 서버의 신원도 검증해야 한다(MUST). TLS 요구사항은 제8절도 참조한다. 이 Header Parameter의 사용은 선택 사항이다(OPTIONAL).</span></p><h4 data-rfc7515-block="block-000205" data-rfc7515-segment="seg-000208" id="section-4.1.3">4.1.3. "jwk"(JSON Web Key(JSON 웹 키)) Header Parameter</h4><p data-rfc7515-block="block-000207" data-rfc7515-segment="seg-000209">"jwk"(JSON Web Key) Header Parameter는 JWS에 디지털 서명할 때 사용한 키에 대응하는 public key다. 이 키는 JSON Web Key [JWK]로 표현한다. 이 Header Parameter의 사용은 선택 사항이다(OPTIONAL).</p><h4 data-rfc7515-block="block-000209" data-rfc7515-segment="seg-000210" id="section-4.1.4">4.1.4. "kid"(키 ID) Header Parameter</h4><p data-rfc7515-block="block-000211" data-rfc7515-segment="seg-000211">"kid"(키 ID) Header Parameter는 JWS를 보호하는 데 사용한 키를 알려 주는 힌트다. 송신자는 이 매개변수로 수신자에게 키가 바뀌었음을 명시적으로 알릴 수 있다. "kid" 값의 구조는 이 규격에서 정하지 않는다. 그 값은 대소문자를 구분하는 문자열이어야 한다(MUST). 이 Header Parameter의 사용은 선택 사항이다(OPTIONAL).</p><p data-rfc7515-block="block-000213" data-rfc7515-segment="seg-000212">JWK와 함께 사용하는 경우, "kid" 값으로 JWK의 "kid" 매개변수 값과 일치하는지 확인한다.</p><h4 data-rfc7515-block="block-000215" data-rfc7515-segment="seg-000213" id="section-4.1.5">4.1.5. "x5u"(X.509 URL) Header Parameter</h4><p data-rfc7515-block="block-000217" data-rfc7515-segment="seg-000214">"x5u"(X.509 URL) Header Parameter는 JWS에 디지털 서명할 때 사용한 키에 대응하는 X.509 public key 인증서 또는 인증서 체인 [RFC5280]을 제공하는 리소스를 가리키는 URI [RFC3986]다. 이 리소스는 RFC 5280 [RFC5280]을 준수하는 인증서 또는 인증서 체인을 PEM 인코딩 형식으로 제공해야 한다(MUST). 각 인증서는 RFC 4945 [RFC4945] 제6.1절에 명시된 방식으로 구분한다. JWS에 디지털 서명할 때 사용한 키에 대응하는 public key가 들어 있는 인증서가 맨 앞에 와야 한다(MUST). 그 뒤에 인증서를 더 둘 수 있으며(MAY), 이 경우 뒤따르는 각 인증서는 바로 앞 인증서를 인증하는 데 사용된 것이어야 한다. 리소스를 가져오는 프로토콜은 무결성을 보호해야 한다(MUST). 인증서를 가져오는 HTTP GET 요청에는 TLS [RFC2818] [RFC5246]를 사용해야 하며(MUST), 서버의 신원은 RFC 6125 [RFC6125] 제6절에 따라 검증해야 한다(MUST). TLS 요구사항은 제8절도 참조한다. 이 Header Parameter의 사용은 선택 사항이다(OPTIONAL).</p><h4 data-rfc7515-block="block-000219" data-rfc7515-segment="seg-000215" id="section-4.1.6">4.1.6. "x5c"(X.509 인증서 체인) Header Parameter</h4><p><span data-rfc7515-block="block-000221" data-rfc7515-segment="seg-000216">"x5c"(X.509 인증서 체인) Header Parameter에는 JWS에 디지털 서명할 때 사용한 키에 대응하는 X.509 public key 인증서 또는 인증서 체인 [RFC5280]이 들어 있다. 이 인증서 또는 인증서 체인은</span> <span data-rfc7515-block="block-000225" data-rfc7515-segment="seg-000217">인증서 값을 담은 문자열의 JSON 배열로 표현한다. 배열의 각 문자열은 DER [ITU.X690.2008] 형식의 PKIX 인증서 값을 base64([RFC4648] 제4절)로 인코딩한 것이다. base64url로 인코딩하는 것이 아니다. JWS에 디지털 서명할 때 사용한 키에 대응하는 public key가 들어 있는 인증서가 맨 앞에 와야 한다(MUST). 그 뒤에 인증서를 더 둘 수 있으며(MAY), 이 경우 뒤따르는 각 인증서는 바로 앞 인증서를 인증하는 데 사용된 것이어야 한다. 수신자는 RFC 5280 [RFC5280]에 따라 인증서 체인을 검증해야 하며(MUST), 검증 과정에서 한 번이라도 실패하면 해당 인증서 또는 인증서 체인이 유효하지 않은 것으로 간주해야 한다. 이 Header Parameter의 사용은 선택 사항이다(OPTIONAL).</span></p><p data-rfc7515-block="block-000227" data-rfc7515-segment="seg-000218">"x5c" 값의 예는 부록 B를 참조한다.</p><h4 data-rfc7515-block="block-000229" data-rfc7515-segment="seg-000219" id="section-4.1.7">4.1.7. "x5t"(X.509 인증서 SHA-1 thumbprint(지문)) Header Parameter</h4><p data-rfc7515-block="block-000231" data-rfc7515-segment="seg-000220">"x5t"(X.509 인증서 SHA-1 thumbprint) Header Parameter는 JWS에 디지털 서명할 때 사용한 키에 대응하는 X.509 인증서 [RFC5280]의 DER 인코딩에서 구한 SHA-1 thumbprint(다이제스트)를 base64url로 인코딩한 값이다. 인증서 thumbprint를 인증서 fingerprint라고도 한다. 이 Header Parameter의 사용은 선택 사항이다(OPTIONAL).</p><h4 data-rfc7515-block="block-000233" data-rfc7515-segment="seg-000221" id="section-4.1.8">4.1.8. "x5t#S256"(X.509 인증서 SHA-256 thumbprint) Header Parameter</h4><p data-rfc7515-block="block-000235" data-rfc7515-segment="seg-000222">"x5t#S256"(X.509 인증서 SHA-256 thumbprint) Header Parameter는 JWS에 디지털 서명할 때 사용한 키에 대응하는 X.509 인증서 [RFC5280]의 DER 인코딩에서 구한 SHA-256 thumbprint(다이제스트)를 base64url로 인코딩한 값이다. 인증서 thumbprint를 인증서 fingerprint라고도 한다. 이 Header Parameter의 사용은 선택 사항이다(OPTIONAL).</p><h4 data-rfc7515-block="block-000237" data-rfc7515-segment="seg-000223" id="section-4.1.9">4.1.9. "typ"(타입) Header Parameter</h4><p data-rfc7515-block="block-000239" data-rfc7515-segment="seg-000224">JWS 애플리케이션은 "typ"(타입) Header Parameter로 JWS 전체의 미디어 타입 [IANA.MediaTypes]을 선언한다. JWS를 담을 수 있는 애플리케이션 데이터 구조에 여러 종류의 객체가 들어올 수 있을 때, 애플리케이션이 이 값으로 객체 종류를 구별할 수 있도록 마련한 것이다. 객체의 종류를 이미 알고 있다면 애플리케이션은 보통 이 값을 사용하지 않는다. JWS 구현체는 이 매개변수를 무시한다. 이 매개변수를 처리할 일이 있다면 그 처리는 JWS 애플리케이션이 맡는다. 이 Header Parameter의 사용은 선택 사항이다(OPTIONAL).</p><p data-rfc7515-block="block-000241" data-rfc7515-segment="seg-000225">RFC 2045 [RFC2045]에 따르면, 모든 미디어 타입 값과 하위 타입 값, 매개변수 이름은 대소문자를 구분하지 않는다. 다만 매개변수 값은 해당 매개변수에 달리 명시된 경우를 제외하고 대소문자를 구분한다.</p><p data-rfc7515-block="block-000245" data-rfc7515-segment="seg-000226">일반적인 경우 메시지를 짧게 유지하기 위해, "typ" Header Parameter의 미디어 타입 값에 다른 '/'가 없으면 생성자가 "application/" 접두사를 생략하는 것을 권장한다(RECOMMENDED). 이 미디어 타입 값을 사용하는 수신자는 '/'가 없는 모든 "typ" 값을 앞에 "application/"이 붙은 것처럼 처리해야 한다(MUST). 예를 들어 미디어 타입 "application/example"은 "typ" 값 "example"로 나타내는 것이 바람직하지만(SHOULD), 미디어 타입 "application/example;part="1/2""은 "example;part="1/2""로 줄일 수 없다.</p><p data-rfc7515-block="block-000247" data-rfc7515-segment="seg-000227">애플리케이션은 "typ" 값 "JOSE"로 이 객체가 JWS Compact Serialization을 사용하는 JWS이거나 JWE Compact Serialization을 사용하는 JWE임을 나타낼 수 있다. "typ" 값 "JOSE+JSON"으로는 이 객체가 JWS JSON Serialization을 사용하는 JWS이거나 JWE JSON Serialization을 사용하는 JWE임을 나타낼 수 있다. 애플리케이션은 다른 타입 값도 사용할 수 있다.</p><h4 data-rfc7515-block="block-000249" data-rfc7515-segment="seg-000228" id="section-4.1.10">4.1.10. "cty"(콘텐츠 타입) Header Parameter</h4><p data-rfc7515-block="block-000251" data-rfc7515-segment="seg-000229">JWS 애플리케이션은 "cty"(콘텐츠 타입) Header Parameter로 보호 대상 콘텐츠(페이로드)의 미디어 타입 [IANA.MediaTypes]을 선언한다. JWS Payload에 여러 종류의 객체가 들어올 수 있을 때, 애플리케이션이 이 값으로 객체 종류를 구별할 수 있도록 마련한 것이다. 객체의 종류를 이미 알고 있다면 애플리케이션은 보통 이 값을 사용하지 않는다. JWS 구현체는 이 매개변수를 무시한다. 이 매개변수를 처리할 일이 있다면 그 처리는 JWS 애플리케이션이 맡는다. 이 Header Parameter의 사용은 선택 사항이다(OPTIONAL).</p><p data-rfc7515-block="block-000253" data-rfc7515-segment="seg-000230">RFC 2045 [RFC2045]에 따르면, 모든 미디어 타입 값과 하위 타입 값, 매개변수 이름은 대소문자를 구분하지 않는다. 다만 매개변수 값은 해당 매개변수에 달리 명시된 경우를 제외하고 대소문자를 구분한다.</p><p data-rfc7515-block="block-000255" data-rfc7515-segment="seg-000231">일반적인 경우 메시지를 짧게 유지하기 위해, "cty" Header Parameter의 미디어 타입 값에 다른 '/'가 없으면 생성자가 "application/" 접두사를 생략하는 것을 권장한다(RECOMMENDED). 이 미디어 타입 값을 사용하는 수신자는 '/'가 없는 모든 "cty" 값을 앞에 "application/"이 붙은 것처럼 처리해야 한다(MUST). 예를 들어 미디어 타입 "application/example"은 "cty" 값 "example"로 나타내는 것이 바람직하지만(SHOULD), 미디어 타입 "application/example;part="1/2""은 "example;part="1/2""로 줄일 수 없다.</p><h4 data-rfc7515-block="block-000259" data-rfc7515-segment="seg-000232" id="section-4.1.11">4.1.11. "crit"(필수 처리 대상) Header Parameter</h4><p data-rfc7515-block="block-000261" data-rfc7515-segment="seg-000233">"crit"(필수 처리 대상) Header Parameter는 이 규격 또는 [JWA] 중 하나 이상을 확장하는 기능을 사용 중이며, 그 확장을 이해하고 처리해야 함(MUST)을 나타낸다. 그 값은 JOSE Header에 실제로 있으며 해당 확장을 사용하는 Header Parameter의 이름을 나열한 배열이다. 나열된 확장 Header Parameter 중 수신자가 이해하지 못하거나 지원하지 않는 항목이 하나라도 있으면 JWS는 유효하지 않다. 생성자는 이 규격이나 [JWA]가 JWS에서 사용하도록 정의한 Header Parameter 이름, 중복되는 이름, JOSE Header에 Header Parameter 이름으로 존재하지 않는 이름을 "crit" 목록에 넣어서는 안 된다(MUST NOT). 생성자는 빈 목록 "[]"을 "crit" 값으로 사용해서는 안 된다(MUST NOT). 필수 처리 대상 목록에 이 규격이나 [JWA]가 JWS에서 사용하도록 정의한 Header Parameter 이름이 하나라도 있거나, 그 밖에 이 매개변수의 사용에 관한 제약을 위반했다면, 수신자는 JWS가 유효하지 않은 것으로 간주할 수 있다(MAY). 이 Header Parameter를 사용할 때는 무결성이 보호되어야 한다(MUST). 따라서 이 매개변수는 JWS Protected Header 안에만 나타나야 한다(MUST). 이 Header Parameter의 사용은 선택 사항이다(OPTIONAL). 구현체는 이 Header Parameter를 이해하고 처리해야 한다(MUST).</p><p data-rfc7515-block="block-000263" data-rfc7515-segment="seg-000234">가상의 "exp"(만료 시각) 필드를 함께 사용한 예는 다음과 같다.</p><pre data-rfc7515-example="true" id="source-block-000265">     {"alg":"ES256",
+      "crit":["exp"],
+      "exp":1363284000
+     }
+</pre><h3 data-rfc7515-block="block-000267" data-rfc7515-segment="seg-000235" id="section-4.2">4.2. 공개 Header Parameter 이름</h3><p data-rfc7515-block="block-000269" data-rfc7515-segment="seg-000236">JWS 사용자는 Header Parameter 이름을 추가로 정의할 수 있다. 그러나 충돌을 방지하려면 새 Header Parameter 이름을 제9.1절에서 마련한 IANA의 "JSON Web Signature and Encryption Header Parameters" 레지스트리에 등록하거나, Public Name(Collision-Resistant Name을 포함하는 값)으로 정하는 것이 좋다. 어느 쪽이든 이름이나 값을 정의하는 사람은 Header Parameter 이름을 정의하는 데 쓰는 이름 공간의 일부를 자신이 관리하고 있는지 확인하기 위해 합리적인 조치를 취할 필요가 있다.</p><p data-rfc7515-block="block-000271" data-rfc7515-segment="seg-000237">새 Header Parameter는 상호 운용되지 않는 JWS를 만들 수 있으므로 가급적 드물게 도입하는 것이 좋다.</p><h3 data-rfc7515-block="block-000273" data-rfc7515-segment="seg-000238" id="section-4.3">4.3. 비공개 Header Parameter 이름</h3><p><span data-rfc7515-block="block-000275" data-rfc7515-segment="seg-000239">JWS 생성자와 소비자는 Private Name(등록된 Header Parameter 이름이 아닌 이름, 제4.1절) 또는 공개 Header Parameter 이름</span> <span data-rfc7515-block="block-000279" data-rfc7515-segment="seg-000240">(제4.2절)을 사용하기로 합의할 수 있다. 공개 Header Parameter 이름과 달리 비공개 Header Parameter 이름은 충돌할 수 있으므로 주의해서 사용하는 것이 좋다.</span></p><h2 data-rfc7515-block="block-000281" data-rfc7515-segment="seg-000241" id="section-5">5. JWS 생성과 소비</h2><h3 data-rfc7515-block="block-000283" data-rfc7515-segment="seg-000242" id="section-5.1">5.1. 메시지 서명 또는 MAC 계산</h3><p data-rfc7515-block="block-000285" data-rfc7515-segment="seg-000243">JWS를 생성하려면 다음 절차를 따른다. 단계 간에 입력과 출력의 의존 관계가 없다면 수행 순서는 중요하지 않다.</p><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000287" data-rfc7515-segment="seg-000244"><code>   1.</code> JWS Payload로 사용할 콘텐츠를 만든다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000289" data-rfc7515-segment="seg-000245"><code>   2.</code> 인코딩된 페이로드 값 <code>BASE64URL(JWS Payload)</code>을 계산한다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000291" data-rfc7515-segment="seg-000246"><code>   3.</code> 원하는 Header Parameter 집합을 담은 JSON 객체를 하나 이상 만든다. 이 객체들이 함께 JOSE Header, 즉 JWS Protected Header와 JWS Unprotected Header 중 하나 이상을 이룬다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000293" data-rfc7515-segment="seg-000247"><code>   4.</code> 인코딩된 헤더 값 <code>BASE64URL(UTF8(JWS Protected
+       Header))</code>을 계산한다. JWS Protected Header가 없다면 이 값은 빈 문자열로 둔다. 이는 JWS JSON Serialization을 사용하고 "protected" 멤버가 없을 때에만 가능하다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000295" data-rfc7515-segment="seg-000248"><code>   5.</code> 사용하는 알고리즘에 정의된 방식으로 JWS Signing Input <code>       ASCII(BASE64URL(UTF8(JWS Protected Header)) || '.' ||
+       BASE64URL(JWS Payload))</code>에 대한 JWS Signature를 계산한다. JOSE Header에 "alg"(알고리즘) Header Parameter가 있어야 하며(MUST), 그 값은 JWS Signature를 만드는 데 실제로 사용한 알고리즘을 정확히 나타내야 한다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000297" data-rfc7515-segment="seg-000249"><code>   6.</code> 인코딩된 서명 값 <code>BASE64URL(JWS Signature)</code>을 계산한다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000299" data-rfc7515-segment="seg-000250"><code>   7.</code> JWS JSON Serialization을 사용한다면 수행하는 각 Digital Signature 또는 MAC 연산에 대해 이 절차(3~6단계)를 반복한다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000301" data-rfc7515-segment="seg-000251"><code>   8.</code> 원하는 직렬화 형식으로 출력을 생성한다. 이 결과를 JWS Compact Serialization으로 표현하면 <code>BASE64URL(UTF8(JWS Protected
+       Header)) || '.' || BASE64URL(JWS Payload) || '.' || BASE64URL(JWS
+       Signature)</code>이다. JWS JSON Serialization은 7.2절에서 설명한다.</p></div></div><h3 data-rfc7515-block="block-000305" data-rfc7515-segment="seg-000252" id="section-5.2">5.2. 메시지 서명 또는 MAC 검증</h3><p data-rfc7515-block="block-000307" data-rfc7515-segment="seg-000253">JWS를 검증할 때는 다음 단계를 수행한다. 단계 간에 입력과 출력이 서로 의존하지 않는 경우에는 수행 순서가 중요하지 않다. 나열된 단계 중 하나라도 실패하면 서명 또는 MAC을 검증할 수 없다.</p><p data-rfc7515-block="block-000309" data-rfc7515-segment="seg-000254">JWS Signature 값이 여러 개라면, 어떤 값을 성공적으로 검증해야 JWS를 받아들일지는 애플리케이션이 결정한다. 어떤 경우에는 모든 값의 검증에 성공해야 하고, 그렇지 않으면 JWS를 유효하지 않은 것으로 본다. 다른 경우에는 특정 JWS Signature 값 하나만 성공적으로 검증하면 된다. 단, 어떤 경우든 JWS Signature 값이 적어도 하나는 검증을 통과해야 하며(MUST), 그렇지 않으면 JWS를 유효하지 않은 것으로 봐야 한다(MUST).</p><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000311" data-rfc7515-segment="seg-000255"><code>   1.</code> JWS 표현을 파싱하여 JWS 구성 요소의 직렬화된 값을 추출한다. JWS Compact Serialization에서는 JWS Protected Header, JWS Payload, JWS Signature를 각각 base64url로 인코딩한 표현이 구성 요소가 된다. JWS JSON Serialization에서는 인코딩하지 않은 JWS Unprotected Header 값도 구성 요소에 포함된다. JWS Compact Serialization에서는 JWS Protected Header, JWS Payload, JWS Signature를 이 순서대로 base64url 인코딩 값으로 나타내고, 인접한 값은 마침표('.') 하나로 구분하므로 구분용 마침표는 정확히 두 개가 쓰인다. JWS JSON Serialization은 7.2절에서 설명한다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000313" data-rfc7515-segment="seg-000256"><code>   2.</code> JWS Protected Header의 인코딩된 표현을 base64url로 디코딩한다. 이때 인코딩된 표현에 줄바꿈, 공백 문자 또는 그 밖의 추가 문자가 쓰이지 않아야 한다는 제약을 따른다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000315" data-rfc7515-segment="seg-000257"><code>   3.</code> 얻은 옥텟 시퀀스가 RFC 7159 [RFC7159]를 준수하는 완전히 유효한 JSON 객체를 UTF-8로 인코딩한 표현인지 확인한다. 이 JSON 객체를 JWS Protected Header로 삼는다.</p></div><div class="st-structured-item" role="listitem"><p><span data-rfc7515-block="block-000317" data-rfc7515-segment="seg-000258"><code>   4.</code> JWS Compact Serialization을 사용한다면 JWS Protected Header를 JOSE Header로 삼는다. 그 밖에 JWS JSON Serialization을 사용하는 경우에는 해당 JWS Protected Header와 JWS Unprotected Header의 멤버를 합쳐 JOSE Header로 삼는다. 두 Header는 모두 완전히 유효한 JSON 객체여야 한다. 이 단계에서 결과로 얻은 JOSE Header에 중복된 Header Parameter 이름이 없는지 확인한다.</span> <span data-rfc7515-block="block-000321" data-rfc7515-segment="seg-000259">JWS JSON Serialization을 사용하는 경우, 이 제약에 따라 JOSE Header를 함께 구성하는 서로 다른 JSON 객체 값 사이에도 같은 Header Parameter 이름이 나타나서는 안 된다(MUST NOT).</span></p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000323" data-rfc7515-segment="seg-000260"><code>   5.</code> 이 명세, 사용 중인 알고리즘, 또는 "crit" Header Parameter의 값에 따라 지원해야 하는 모든 필드를 구현체가 이해하고 처리할 수 있으며, 해당 매개변수의 값도 이해하고 지원하는지 확인한다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000325" data-rfc7515-segment="seg-000261"><code>   6.</code> JWS Payload의 인코딩된 표현을 base64url로 디코딩한다. 이때 인코딩된 표현에 줄바꿈, 공백 문자 또는 그 밖의 추가 문자가 쓰이지 않아야 한다는 제약을 따른다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000327" data-rfc7515-segment="seg-000262"><code>   7.</code> JWS Signature의 인코딩된 표현을 base64url로 디코딩한다. 이때 인코딩된 표현에 줄바꿈, 공백 문자 또는 그 밖의 추가 문자가 쓰이지 않아야 한다는 제약을 따른다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000329" data-rfc7515-segment="seg-000263"><code>   8.</code> 사용 중인 알고리즘에 정의된 방식에 따라 JWS Signing Input <code>       ASCII(BASE64URL(UTF8(JWS Protected Header)) || '.' ||
+       BASE64URL(JWS Payload))</code>을 기준으로 JWS Signature를 검증한다. "alg"(algorithm) Header Parameter의 값은 실제 사용 중인 알고리즘을 정확히 나타내야 하며(MUST), 이 Header Parameter는 반드시 있어야 한다(MUST). 알고리즘 검증의 보안 고려 사항은 10.6절을 참고한다. 검증의 성공 여부를 기록한다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000331" data-rfc7515-segment="seg-000264"><code>   9.</code> JWS JSON Serialization을 사용하는 경우, 해당 표현에 포함된 각각의 Digital Signature 또는 MAC 값에 대해 이 과정(4~8단계)을 반복한다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000333" data-rfc7515-segment="seg-000265"><code>   10.</code> 9단계의 검증이 하나도 성공하지 않았다면 JWS를 유효하지 않은 것으로 봐야 한다(MUST). 그렇지 않고 JWS JSON Serialization인 경우에는 어떤 검증이 성공했고 어떤 검증이 실패했는지를 나타내는 결과를 애플리케이션에 반환한다. JWS Compact Serialization인 경우에는 결과에 JWS 검증의 성공 여부만 나타내도 된다.</p></div></div><p data-rfc7515-block="block-000335" data-rfc7515-segment="seg-000266">마지막으로, 주어진 맥락에서 어떤 알고리즘을 사용할 수 있는지는 애플리케이션이 결정한다. JWS 검증에 성공하더라도, JWS에 사용된 알고리즘을 애플리케이션이 허용하지 않는다면 해당 JWS를 유효하지 않은 것으로 보는 것이 바람직하다(SHOULD).</p><h3 data-rfc7515-block="block-000337" data-rfc7515-segment="seg-000267" id="section-5.3">5.3. 문자열 비교 규칙</h3><p><span data-rfc7515-block="block-000339" data-rfc7515-segment="seg-000268">JWS를 처리하려면 알려진 문자열을 JSON 객체의 멤버 이름 및 값과 비교할 수밖에 없다. 예를 들어, 어떤 알고리즘인지 확인할 때는 Unicode 문자열 "alg"를 JOSE Header의 멤버 이름과 대조한다.</span> <span data-rfc7515-block="block-000343" data-rfc7515-segment="seg-000269">이렇게 해서 일치하는 Header Parameter 이름이 있는지 확인한다. 이어서 같은 방법으로 "alg" Header Parameter의 값이 지원되는 알고리즘을 나타내는지 판단한다.</span></p><p data-rfc7515-block="block-000345" data-rfc7515-segment="seg-000270">JSON에서 멤버 이름을 비교하는 규칙은 RFC 7159 [RFC7159]의 8.3절에 설명되어 있다. 수행하는 문자열 비교 연산은 같음과 다름을 판정하는 것뿐이므로, 알려진 문자열을 멤버 이름과 비교할 때나 멤버 값과 비교할 때나 같은 규칙을 사용할 수 있다.</p><p data-rfc7515-block="block-000347" data-rfc7515-segment="seg-000271">멤버의 정의에 해당 멤버 값에 다른 비교 규칙을 사용한다고 명시되어 있지 않은 한, 모든 JSON 문자열 비교에 이 비교 규칙을 사용해야 한다(MUST). 이 명세에서 정의하는 멤버 값 중 이 비교 규칙을 사용하지 않는 것은 "typ"와 "cty"뿐이다.</p><p data-rfc7515-block="block-000349" data-rfc7515-segment="seg-000272">일부 애플리케이션은 대소문자를 구분하는 값에 대소문자를 구분하지 않는 정보를 담을 수 있다. 예를 들어 "kid"(key ID) 값의 일부에 DNS 이름을 넣을 수 있다. 이런 경우 여러 당사자가 동일한 값을 생성해 서로 비교해야 할 수 있다면, 애플리케이션은 대소문자를 구분하지 않는 부분을 소문자로 통일하는 등 표준 대소문자 표기 규칙을 정해야 할 수 있다. (그러나 다른 모든 당사자가 독립적으로 생성한 값과 비교하려 하지 않고 생성자가 내보낸 값을 그대로 사용한다면, 생성자가 어떤 대소문자 표기를 쓰는지는 중요하지 않다.)</p><p data-rfc7515-block="block-000351" data-rfc7515-segment="seg-000273">10.12절의 JSON 보안 고려 사항과 10.13절의 Unicode 보안 고려 사항도 참고한다.</p><h2 data-rfc7515-block="block-000353" data-rfc7515-segment="seg-000274" id="section-6">6. 키 식별</h2><p data-rfc7515-block="block-000355" data-rfc7515-segment="seg-000275">JWS 수신자는 Digital Signature 또는 MAC 연산에 사용된 키를 알아낼 수 있어야 한다. 사용된 키는 4.1절에 설명된 Header Parameter 방식으로 식별할 수도 있고, 이 명세의 범위를 벗어나는 방식으로 식별할 수도 있다. 구체적으로는 "jku", "jwk", "kid", "x5u", "x5c", "x5t", "x5t#S256" Header Parameter를 사용해 해당 키를 식별할 수 있다. 이 Header Parameter가 전달하는 정보를 신뢰 여부 판단에 이용한다면 해당 매개변수의 무결성을 보호해야 한다(MUST). 다만 신뢰 여부 판단에 사용하는 정보가 키뿐이라면, 매개변수가 변경되어 다른 키를 사용하게 될 경우 검증이 실패하므로 이 매개변수의 무결성을 보호할 필요는 없다.</p><aside aria-label="편집자 주." class="rfc7515-notice" id="rfc7515-note-6"><p><strong>편집자 주. </strong>이 문단은 2015년 발행본을 옮겼다. 키만 사용하는 경우에 대한 원문의 예외에는 <a href="https://errata.rfc-editor.org/eid7767/">RFC Editor 정오표 제보 7767</a>(Reported, 미확정)이 있다.</p></aside><p><span data-rfc7515-block="block-000357" data-rfc7515-segment="seg-000276">애플리케이션이 사용된 키를 알아내는 데 다른 수단이나 관례를 적용하는 경우가 아니라면, 생성자는 사용된 키를 식별하기에 충분한 정보를 Header Parameter에 담는 것이 바람직하다(SHOULD).</span> <span data-rfc7515-block="block-000361" data-rfc7515-segment="seg-000277">사용된 알고리즘이 키를 요구하고("none"을 제외한 모든 알고리즘이 이에 해당한다) 사용된 키를 알아낼 수 없다면, 서명 또는 MAC 검증은 실패한다.</span></p><p data-rfc7515-block="block-000363" data-rfc7515-segment="seg-000278">공유 symmetric key(대칭 키)를 사용하는 경우 그 키를 교환하는 방법은 이 명세의 범위를 벗어난다.</p><p data-rfc7515-block="block-000365" data-rfc7515-segment="seg-000279">사용할 수 있는 키 선택 알고리즘에 관해서는 부록 D도 참고한다.</p><h2 data-rfc7515-block="block-000367" data-rfc7515-segment="seg-000280" id="section-7">7. 직렬화 형식</h2><p data-rfc7515-block="block-000369" data-rfc7515-segment="seg-000281">JWS는 JWS Compact Serialization과 JWS JSON Serialization 중 한 가지 형식을 사용한다. 이 명세를 사용하는 애플리케이션은 어떤 직렬화 형식과 기능을 사용할지 명시해야 한다. 예를 들어 JWS JSON Serialization만 사용한다고 명시하거나, JWS JSON Serialization의 기능 중 단일 서명 또는 MAC 값을 지원하는 기능만 사용한다고 명시하거나, 복수의 서명 및/또는 MAC 값을 지원하는 기능을 사용한다고 명시할 수 있다. JWS 구현체는 지원 대상으로 삼은 애플리케이션에 필요한 기능만 구현하면 된다.</p><h3 data-rfc7515-block="block-000371" data-rfc7515-segment="seg-000282" id="section-7.1">7.1. JWS Compact Serialization</h3><p data-rfc7515-block="block-000373" data-rfc7515-segment="seg-000283">JWS Compact Serialization은 Digital Signature나 MAC이 적용된 콘텐츠를 URL에서 안전하게 사용할 수 있는 간결한 문자열로 표현한다. 이 문자열은 다음과 같다.</p><pre data-rfc7515-example="true" id="source-block-000375">      BASE64URL(UTF8(JWS Protected Header)) || '.' ||
+      BASE64URL(JWS Payload) || '.' ||
+      BASE64URL(JWS Signature)
+</pre><p data-rfc7515-block="block-000377" data-rfc7515-segment="seg-000284">JWS Compact Serialization은 서명 또는 MAC을 하나만 지원하며, JWS Unprotected Header 값을 표현하는 구문은 제공하지 않는다.</p><h3 data-rfc7515-block="block-000379" data-rfc7515-segment="seg-000285" id="section-7.2">7.2. JWS JSON Serialization</h3><p data-rfc7515-block="block-000381" data-rfc7515-segment="seg-000286">JWS JSON Serialization은 Digital Signature나 MAC이 적용된 콘텐츠를 JSON 객체로 표현한다. 이 표현은 크기를 줄이도록 최적화되어 있지 않으며 URL에서 안전하게 사용할 수 있는 형식도 아니다.</p><p data-rfc7515-block="block-000383" data-rfc7515-segment="seg-000287">JWS JSON Serialization에는 서로 밀접하게 연관된 두 가지 구문이 정의되어 있다. 범용 구문은 둘 이상의 Digital Signature 및/또는 MAC 연산으로 콘텐츠를 보호할 수 있게 하며, 평탄화 구문은 Digital Signature 또는 MAC을 하나만 사용하는 경우에 최적화되어 있다.</p><h4 data-rfc7515-block="block-000387" data-rfc7515-segment="seg-000288" id="section-7.2.1">7.2.1. 범용 JWS JSON Serialization 구문</h4><p data-rfc7515-block="block-000389" data-rfc7515-segment="seg-000289">범용 JWS JSON Serialization 구문의 최상위 JSON 객체에 사용할 멤버는 다음과 같이 정의한다.</p><dl class="st-definition" data-rfc7515-term="seg-000290"><dt class="st-definition-term">payload</dt><dd class="st-definition-description" data-rfc7515-block="block-000391" data-rfc7515-segment="seg-000290">"payload" 멤버는 반드시 있어야 하며 값 <code>      BASE64URL(JWS Payload)</code>을 담아야 한다(MUST).</dd></dl><dl class="st-definition" data-rfc7515-term="seg-000291"><dt class="st-definition-term">signatures</dt><dd class="st-definition-description" data-rfc7515-block="block-000393" data-rfc7515-segment="seg-000291">"signatures" 멤버의 값은 JSON 객체의 배열이어야 한다(MUST). 각 객체는 JWS Payload와 JWS Protected Header를 대상으로 한 서명 또는 MAC을 나타낸다.</dd></dl><p data-rfc7515-block="block-000395" data-rfc7515-segment="seg-000292">"signatures" 배열의 원소인 JSON 객체에 사용할 멤버는 다음과 같이 정의한다.</p><dl class="st-definition" data-rfc7515-term="seg-000293"><dt class="st-definition-term">protected</dt><dd class="st-definition-description" data-rfc7515-block="block-000397" data-rfc7515-segment="seg-000293">JWS Protected Header 값이 비어 있지 않으면 "protected" 멤버가 반드시 있어야 하며 값 <code>      BASE64URL(UTF8(JWS Protected Header))</code>을 담아야 한다(MUST). 반대로 그 값이 비어 있으면 이 멤버가 없어야 한다(MUST). 이 Header Parameter 값들의 무결성은 보호된다.</dd></dl><dl class="st-definition" data-rfc7515-term="seg-000294"><dt class="st-definition-term">header</dt><dd class="st-definition-description" data-rfc7515-block="block-000399" data-rfc7515-segment="seg-000294">JWS Unprotected Header 값이 비어 있지 않으면 "header" 멤버가 반드시 있어야 하며 JWS Unprotected Header를 값으로 담아야 한다(MUST). 반대로 그 값이 비어 있으면 이 멤버가 없어야 한다(MUST). 이 값은 문자열이 아니라 인코딩하지 않은 JSON 객체로 표현된다. 이 Header Parameter 값들의 무결성은 보호되지 않는다.</dd></dl><dl class="st-definition" data-rfc7515-term="seg-000295"><dt class="st-definition-term">signature</dt><dd class="st-definition-description" data-rfc7515-block="block-000401" data-rfc7515-segment="seg-000295">"signature" 멤버는 반드시 있어야 하며 값 <code>      BASE64URL(JWS Signature)</code>을 담아야 한다(MUST).</dd></dl><p data-rfc7515-block="block-000403" data-rfc7515-segment="seg-000296">서명 또는 MAC을 계산할 때마다 "alg" Header Parameter의 값을 전달할 수 있도록 "protected"와 "header" 멤버 중 적어도 하나가 있어야 한다(MUST).</p><p data-rfc7515-block="block-000405" data-rfc7515-segment="seg-000297">위에서 정의한 두 JSON 객체 모두에 추가 멤버가 있을 수 있다. 구현체가 처리 중에 만난 추가 멤버를 이해하지 못한다면 그 멤버를 무시해야 한다(MUST).</p><p><span data-rfc7515-block="block-000407" data-rfc7515-segment="seg-000298">개별 서명 또는 MAC 값을 생성하거나 검증할 때 사용하는 Header Parameter 값은 존재할 수 있는 두 값 집합의 합집합이다. (1) 첫 번째는 해당 서명 또는 MAC을 나타내는 배열 원소의 "protected" 멤버에 표현된 JWS Protected Header의 값 집합이다.</span> <span data-rfc7515-block="block-000411" data-rfc7515-segment="seg-000299">(2) 두 번째는 같은 배열 원소의 "header" 멤버에 있는 JWS Unprotected Header의 값 집합이다. 이 두 Header Parameter 집합의 합집합이 JOSE Header를 구성한다. 두 위치에 있는 Header Parameter 이름 집합은 서로 겹치지 않아야 한다(MUST).</span></p><p data-rfc7515-block="block-000413" data-rfc7515-segment="seg-000300">각 JWS Signature 값은 JWS Compact Serialization과 같은 방식으로, 해당 JOSE Header 값의 매개변수를 사용해 계산한다. 따라서 서명/MAC을 계산할 때 사용한 JWS Protected Header 값(무결성이 보호되는 Header Parameter 값들을 나타냄)이 JWS Compact Serialization에서 사용하는 값과 같다면, "signatures" 배열의 각 JWS Signature 값은 JWS Compact Serialization에서 같은 매개변수로 계산했을 값과 동일하다는 장점이 있다.</p><p data-rfc7515-block="block-000415" data-rfc7515-segment="seg-000301">요약하면, 범용 JWS JSON Serialization을 사용하는 JWS의 구문은 다음과 같다.</p><pre data-rfc7515-example="true" id="source-block-000417">     {
+      "payload":"&lt;payload contents&gt;",
+      "signatures":[
+       {"protected":"&lt;integrity-protected header 1 contents&gt;",
+        "header":&lt;non-integrity-protected header 1 contents&gt;,
+        "signature":"&lt;signature 1 contents&gt;"},
+       ...
+       {"protected":"&lt;integrity-protected header N contents&gt;",
+        "header":&lt;non-integrity-protected header N contents&gt;,
+        "signature":"&lt;signature N contents&gt;"}]
+     }
+</pre><p data-rfc7515-block="block-000419" data-rfc7515-segment="seg-000302">범용 JWS JSON Serialization 구문을 사용하는 JWS의 예는 부록 A.6을 참조한다.</p><h4 data-rfc7515-block="block-000421" data-rfc7515-segment="seg-000303" id="section-7.2.2">7.2.2.  평탄화 JWS JSON Serialization 구문</h4><p data-rfc7515-block="block-000423" data-rfc7515-segment="seg-000304">평탄화 JWS JSON Serialization 구문은 범용 구문을 바탕으로 구조를 평탄화해 Digital Signature 또는 MAC이 하나뿐인 경우에 적합하도록 한 것이다. "signatures" 멤버를 제거하고, 그 배열에서 사용하도록 정의된 멤버("protected", "header", "signature")를 대신 최상위 JSON 객체의 "payload" 멤버와 같은 수준에 둔다.</p><p data-rfc7515-block="block-000425" data-rfc7515-segment="seg-000305">이 구문을 사용할 때는 "signatures" 멤버가 있어서는 안 된다(MUST NOT). 이 구문상의 차이를 제외하면, 평탄화 구문을 사용하는 JWS JSON Serialization 객체는 범용 구문을 사용하는 객체와 동일하게 처리한다.</p><p data-rfc7515-block="block-000429" data-rfc7515-segment="seg-000306">요약하면, 평탄화 JWS JSON Serialization을 사용하는 JWS의 구문은 다음과 같다.</p><pre data-rfc7515-example="true" id="source-block-000431">     {
+      "payload":"&lt;payload contents&gt;",
+      "protected":"&lt;integrity-protected header contents&gt;",
+      "header":&lt;non-integrity-protected header contents&gt;,
+      "signature":"&lt;signature contents&gt;"
+     }
+</pre><p data-rfc7515-block="block-000433" data-rfc7515-segment="seg-000307">평탄화 JWS JSON Serialization 구문을 사용하는 JWS의 예는 부록 A.7을 참조한다.</p><h2 data-rfc7515-block="block-000435" data-rfc7515-segment="seg-000308" id="section-8">8.  TLS 요구 사항</h2><p data-rfc7515-block="block-000437" data-rfc7515-segment="seg-000309">"jku" 및 "x5u" 중 하나 이상을 Header Parameter로 지원하는 구현은 TLS를 지원해야 한다(MUST). 어떤 TLS 버전을 구현하는 것이 적절한지는 시간이 지나면서 달라지며, 구현 시점에 널리 배포된 버전과 당시 알려진 보안 취약점에 따라 결정된다. 이 문서를 작성하는 시점의 최신 버전은 TLS 1.2 [RFC5246]이다.</p><p data-rfc7515-block="block-000439" data-rfc7515-segment="seg-000310">정보 노출과 변조를 막기 위해, 기밀성과 무결성을 모두 보호하는 암호 스위트가 적용된 TLS를 사용해 기밀성을 보호해야 한다(MUST). 현재 사용하기에 적절하다고 여겨지는 암호 스위트에 대해서는 RFC 6176 [RFC6176]을 비롯한 IETF TLS 작업반의 최신 문헌을 참조한다. TLS를 사용하는 소프트웨어와 서비스의 보안을 강화하는 방법은 "Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS)" [RFC7525]도 참조한다.</p><p data-rfc7515-block="block-000441" data-rfc7515-segment="seg-000311">TLS를 사용할 때마다 TLS 서버 인증서에 인코딩된 서비스 제공자의 신원을 RFC 6125 [RFC6125]의 6절에 명시된 절차에 따라 검증해야 한다(MUST).</p><h2 data-rfc7515-block="block-000443" data-rfc7515-segment="seg-000312" id="section-9">9.  IANA 고려 사항</h2><p data-rfc7515-block="block-000445" data-rfc7515-segment="seg-000313">이 명세에서 신설하는 모든 레지스트리에는 다음 등록 절차를 적용한다.</p><p data-rfc7515-block="block-000447" data-rfc7515-segment="seg-000314">값은 jose-reg-review@ietf.org 메일링 리스트에서 3주간 검토한 뒤 한 명 이상의 Designated Experts(지정 전문가)의 자문에 따라 Specification Required [RFC5226] 기준으로 등록한다. 다만 명세가 발행되기 전에 값을 할당할 수 있도록, Designated Experts는 해당 명세가 발행될 것이라고 판단하면 등록을 승인할 수 있다.</p><p data-rfc7515-block="block-000451" data-rfc7515-segment="seg-000315">검토를 위해 메일링 리스트로 보내는 등록 요청에는 적절한 제목을 붙이는 것이 바람직하다(예: "Request to register header parameter: example").</p><p data-rfc7515-block="block-000453" data-rfc7515-segment="seg-000316">Designated Experts는 검토 기간 내에 등록 요청을 승인하거나 거부하고, 그 결정을 검토 메일링 리스트와 IANA에 알린다. 거부 시에는 사유를 설명하고, 해당하는 경우 요청이 승인되려면 어떻게 해야 하는지도 제안하는 것이 바람직하다. 21일을 넘겨도 결정되지 않은 등록 요청은 iesg@ietf.org 메일링 리스트를 통해 IESG에 알려 해결을 요청할 수 있다.</p><p data-rfc7515-block="block-000455" data-rfc7515-segment="seg-000317">Designated Experts는 등록 제안이 기존 기능과 중복되는지, 일반적으로 적용할 수 있을지 아니면 특정 애플리케이션에서만 유용할지, 등록 설명이 명확한지 등을 판단 기준으로 삼는 것이 바람직하다.</p><p data-rfc7515-block="block-000457" data-rfc7515-segment="seg-000318">IANA는 Designated Experts가 보내는 레지스트리 갱신만 받아야 하며, 모든 등록 요청을 검토 메일링 리스트로 보내도록 안내하는 것이 바람직하다.</p><p data-rfc7515-block="block-000459" data-rfc7515-segment="seg-000319">등록 여부를 판단할 때 폭넓은 관점을 반영할 수 있도록, 이 명세를 사용하는 여러 애플리케이션의 관점을 대변할 수 있는 Designated Experts를 복수로 지정하는 것을 권장한다. 특정 전문가에게 이해 충돌이 생길 수 있다고 비칠 만한 등록 결정에서는, 해당 전문가가 다른 전문가들의 판단에 맡기는 것이 바람직하다.</p><h3 data-rfc7515-block="block-000461" data-rfc7515-segment="seg-000320" id="section-9.1">9.1.  JSON Web Signature and Encryption Header Parameters 레지스트리</h3><p data-rfc7515-block="block-000463" data-rfc7515-segment="seg-000321">이 명세는 Header Parameter의 이름을 위한 IANA "JSON Web Signature and Encryption Header Parameters" 레지스트리를 신설한다. 이 레지스트리는 Header Parameter 이름과 이를 정의하는 명세의 참조 정보를 기록한다. 명세 간에 매개변수의 사용 방식이 호환된다면 같은 Header Parameter 이름을 여러 번 등록할 수 있다. 같은 Header Parameter 이름으로 별도로 등록한 항목들은 대개 Header Parameter 사용 위치 값이 서로 다르다.</p><h4 data-rfc7515-block="block-000465" data-rfc7515-segment="seg-000322" id="section-9.1.1">9.1.1.  등록 양식</h4><p><span data-rfc7515-block="block-000467" data-rfc7515-segment="seg-000323">Header Parameter 이름: 요청하는 이름(예: "kid"). 결과 표현을 간결하게 만드는 것이 이 명세의 핵심 목표 중 하나이므로, 이름은 짧게 정하고 충분히 설득력 있는 이유가 없다면 8자를 넘지 않도록 권장한다(RECOMMENDED). 이 이름은</span> <span data-rfc7515-block="block-000471" data-rfc7515-segment="seg-000324">대소문자를 구분한다. Designated Experts가 예외를 허용하기에 충분히 설득력 있는 이유가 있다고 밝히지 않는 한, 대소문자를 무시하고 비교했을 때 등록된 다른 이름과 일치해서는 안 된다.</span></p><p data-rfc7515-block="block-000473" data-rfc7515-segment="seg-000325">Header Parameter 설명: 해당 Header Parameter의 간단한 설명(예: "Key ID").</p><p data-rfc7515-block="block-000475" data-rfc7515-segment="seg-000326">Header Parameter 사용 위치: 해당 Header Parameter가 사용되는 위치로, "JWS" 또는 "JWE" 중 하나 이상을 기재하는 것이 바람직하다.</p><p data-rfc7515-block="block-000477" data-rfc7515-segment="seg-000327">변경 관리 주체: Standards Track RFC는 "IESG"를 기재한다. 그 밖의 경우는 책임을 맡은 당사자의 이름을 기재한다. 우편 주소, 이메일 주소, 홈페이지 URI 등의 세부 정보도 포함할 수 있다.</p><p data-rfc7515-block="block-000479" data-rfc7515-segment="seg-000328">명세 문서: 매개변수를 명시한 문서를 참조한다. 문서 사본을 가져올 수 있는 URI를 가급적 포함한다. 관련 절을 표시할 수도 있지만 필수는 아니다.</p><h4 data-rfc7515-block="block-000481" data-rfc7515-segment="seg-000329" id="section-9.1.2">9.1.2.  레지스트리 초기 항목</h4><p data-rfc7515-block="block-000483" data-rfc7515-segment="seg-000330">이 절에서는 4.1절에서 정의한 Header Parameter 이름을 이 레지스트리에 등록한다.</p><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000485" data-rfc7515-segment="seg-000331"><code>   o</code>  Header Parameter 이름: "alg"</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000486" data-rfc7515-segment="seg-000332"><code>   o</code>  Header Parameter 설명: 알고리즘</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000487" data-rfc7515-segment="seg-000333"><code>   o</code>  Header Parameter 사용 위치: JWS</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000488" data-rfc7515-segment="seg-000334"><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000489" data-rfc7515-segment="seg-000335"><code>   o</code>  명세 문서: RFC 7515의 4.1.1절</p></div></div><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000491" data-rfc7515-segment="seg-000336"><code>   o</code>  Header Parameter 이름: "jku"</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000492" data-rfc7515-segment="seg-000337"><code>   o</code>  Header Parameter 설명: JWK Set URL</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000493" data-rfc7515-segment="seg-000338"><code>   o</code>  Header Parameter 사용 위치: JWS</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000494" data-rfc7515-segment="seg-000339"><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000495" data-rfc7515-segment="seg-000340"><code>   o</code>  명세 문서: RFC 7515의 4.1.2절</p></div></div><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000497" data-rfc7515-segment="seg-000341"><code>   o</code>  Header Parameter 이름: "jwk"</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000498" data-rfc7515-segment="seg-000342"><code>   o</code>  Header Parameter 설명: JSON Web Key</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000499" data-rfc7515-segment="seg-000343"><code>   o</code>  Header Parameter 사용 위치: JWS</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000500" data-rfc7515-segment="seg-000344"><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000501" data-rfc7515-segment="seg-000345"><code>   o</code>  명세 문서: RFC 7515의 4.1.3절</p></div></div><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000505" data-rfc7515-segment="seg-000346"><code>   o</code>  Header Parameter 이름: "kid"</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000506" data-rfc7515-segment="seg-000347"><code>   o</code>  Header Parameter 설명: Key ID</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000507" data-rfc7515-segment="seg-000348"><code>   o</code>  Header Parameter 사용 위치: JWS</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000508" data-rfc7515-segment="seg-000349"><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000509" data-rfc7515-segment="seg-000350"><code>   o</code>  명세 문서: RFC 7515의 4.1.4절</p></div></div><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000511" data-rfc7515-segment="seg-000351"><code>   o</code>  Header Parameter 이름: "x5u"</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000512" data-rfc7515-segment="seg-000352"><code>   o</code>  Header Parameter 설명: X.509 URL</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000513" data-rfc7515-segment="seg-000353"><code>   o</code>  Header Parameter 사용 위치: JWS</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000514" data-rfc7515-segment="seg-000354"><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000515" data-rfc7515-segment="seg-000355"><code>   o</code>  명세 문서: RFC 7515의 4.1.5절</p></div></div><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000517" data-rfc7515-segment="seg-000356"><code>   o</code>  Header Parameter 이름: "x5c"</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000518" data-rfc7515-segment="seg-000357"><code>   o</code>  Header Parameter 설명: X.509 인증서 체인</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000519" data-rfc7515-segment="seg-000358"><code>   o</code>  Header Parameter 사용 위치: JWS</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000520" data-rfc7515-segment="seg-000359"><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000521" data-rfc7515-segment="seg-000360"><code>   o</code>  명세 문서: RFC 7515의 4.1.6절</p></div></div><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000523" data-rfc7515-segment="seg-000361"><code>   o</code>  Header Parameter 이름: "x5t"</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000524" data-rfc7515-segment="seg-000362"><code>   o</code>  Header Parameter 설명: X.509 인증서 SHA-1 Thumbprint</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000525" data-rfc7515-segment="seg-000363"><code>   o</code>  Header Parameter 사용 위치: JWS</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000526" data-rfc7515-segment="seg-000364"><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000527" data-rfc7515-segment="seg-000365"><code>   o</code>  명세 문서: RFC 7515의 4.1.7절</p></div></div><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000529" data-rfc7515-segment="seg-000366"><code>   o</code>  Header Parameter 이름: "x5t#S256"</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000530" data-rfc7515-segment="seg-000367"><code>   o</code>  Header Parameter 설명: X.509 인증서 SHA-256 Thumbprint</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000531" data-rfc7515-segment="seg-000368"><code>   o</code>  Header Parameter 사용 위치: JWS</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000532" data-rfc7515-segment="seg-000369"><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000533" data-rfc7515-segment="seg-000370"><code>   o</code>  명세 문서: RFC 7515의 4.1.8절</p></div></div><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000535" data-rfc7515-segment="seg-000371"><code>   o</code>  Header Parameter 이름: "typ"</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000536" data-rfc7515-segment="seg-000372"><code>   o</code>  Header Parameter 설명: 유형</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000537" data-rfc7515-segment="seg-000373"><code>   o</code>  Header Parameter 사용 위치: JWS</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000538" data-rfc7515-segment="seg-000374"><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000539" data-rfc7515-segment="seg-000375"><code>   o</code>  명세 문서: RFC 7515의 4.1.9절</p></div></div><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000541" data-rfc7515-segment="seg-000376"><code>   o</code>  Header Parameter 이름: "cty"</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000542" data-rfc7515-segment="seg-000377"><code>   o</code>  Header Parameter 설명: 콘텐츠 유형</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000543" data-rfc7515-segment="seg-000378"><code>   o</code>  Header Parameter 사용 위치: JWS</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000544" data-rfc7515-segment="seg-000379"><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000545" data-rfc7515-segment="seg-000380"><code>   o</code>  명세 문서: RFC 7515의 4.1.10절</p></div></div><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000547" data-rfc7515-segment="seg-000381"><code>   o</code>  Header Parameter 이름: "crit"</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000548" data-rfc7515-segment="seg-000382"><code>   o</code>  Header Parameter 설명: Critical</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000549" data-rfc7515-segment="seg-000383"><code>   o</code>  Header Parameter 사용 위치: JWS</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000550" data-rfc7515-segment="seg-000384"><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000551" data-rfc7515-segment="seg-000385"><code>   o</code>  명세 문서: RFC 7515의 4.1.11절</p></div></div><h3 data-rfc7515-block="block-000555" data-rfc7515-segment="seg-000386" id="section-9.2">9.2.  미디어 유형 등록</h3><h4 data-rfc7515-block="block-000557" data-rfc7515-segment="seg-000387" id="section-9.2.1">9.2.1.  레지스트리 항목</h4><p data-rfc7515-block="block-000559" data-rfc7515-segment="seg-000388">이 절에서는 RFC 6838 [RFC6838]에 명시된 방식에 따라 "application/jose" 미디어 유형 [RFC2046]을 "Media Types" 레지스트리 [IANA.MediaTypes]에 등록한다. 이 유형은 콘텐츠가 JWS Compact Serialization 또는 JWE Compact Serialization을 사용하는 JWS 또는 JWE임을 나타내는 데 쓸 수 있다. 또한 이 절에서는 "application/jose+json" 미디어 유형을 "Media Types" 레지스트리에 등록한다. 이 유형은 콘텐츠가 JWS JSON Serialization 또는 JWE JSON Serialization을 사용하는 JWS 또는 JWE임을 나타내는 데 쓸 수 있다.</p><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000561" data-rfc7515-segment="seg-000389"><code>   o</code>  유형 이름: application</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000562" data-rfc7515-segment="seg-000390"><code>   o</code>  하위 유형 이름: jose</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000563" data-rfc7515-segment="seg-000391"><code>   o</code>  필수 매개변수: 해당 없음</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000564" data-rfc7515-segment="seg-000392"><code>   o</code>  선택 매개변수: 해당 없음</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000565" data-rfc7515-segment="seg-000393"><code>   o</code>  인코딩 고려 사항: 8bit. application/jose 값은 base64url로 인코딩된 값의 나열로 인코딩한다. 일부 값은 빈 문자열일 수 있으며, 연속되는 값 사이를 마침표('.') 한 글자로 구분한다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000566" data-rfc7515-segment="seg-000394"><code>   o</code>  보안 고려 사항: RFC 7515의 보안 고려 사항 절을 참조한다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000567" data-rfc7515-segment="seg-000395"><code>   o</code>  상호운용성 고려 사항: 해당 없음</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000568" data-rfc7515-segment="seg-000396"><code>   o</code>  발행된 명세: RFC 7515</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000569" data-rfc7515-segment="seg-000397"><code>   o</code>  이 미디어 유형을 사용하는 애플리케이션: OpenID Connect, Mozilla Persona, Salesforce, Google, Android, Windows Azure, Xbox One, Amazon Web Services 외에도 JWT를 사용하는 다수의 애플리케이션이 있다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000570" data-rfc7515-segment="seg-000398"><code>   o</code>  프래그먼트 식별자 고려 사항: 해당 없음</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000571" data-rfc7515-segment="seg-000399"><code>   o</code>  추가 정보:</p><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000573" data-rfc7515-segment="seg-000400">매직 넘버: 해당 없음; 파일 확장자: 해당 없음; Macintosh 파일 유형 코드: 해당 없음</p></div></div></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000575" data-rfc7515-segment="seg-000401"><code>   o</code>  추가 정보 문의 담당자 및 이메일 주소: Michael B. Jones, mbj@microsoft.com</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000576" data-rfc7515-segment="seg-000402"><code>   o</code>  의도된 용도: COMMON</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000577" data-rfc7515-segment="seg-000403"><code>   o</code>  사용 제한: 없음</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000578" data-rfc7515-segment="seg-000404"><code>   o</code>  작성자: Michael B. Jones, mbj@microsoft.com</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000579" data-rfc7515-segment="seg-000405"><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000580" data-rfc7515-segment="seg-000406"><code>   o</code>  임시 등록 여부: 아니요</p></div></div><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000584" data-rfc7515-segment="seg-000407"><code>   o</code>  유형 이름: application</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000585" data-rfc7515-segment="seg-000408"><code>   o</code>  하위 유형 이름: jose+json</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000586" data-rfc7515-segment="seg-000409"><code>   o</code>  필수 매개변수: 해당 없음</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000587" data-rfc7515-segment="seg-000410"><code>   o</code>  선택 매개변수: 해당 없음</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000588" data-rfc7515-segment="seg-000411"><code>   o</code>  인코딩 고려 사항: 8bit. application/jose+json 값은 JSON 객체로 표현하며, 이 JSON 객체에는 UTF-8 인코딩을 사용하는 것이 바람직하다(SHOULD).</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000589" data-rfc7515-segment="seg-000412"><code>   o</code>  보안 고려 사항: RFC 7515의 ‘보안 고려 사항’ 절 참조</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000590" data-rfc7515-segment="seg-000413"><code>   o</code>  상호운용성 고려 사항: 해당 없음</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000591" data-rfc7515-segment="seg-000414"><code>   o</code>  공개된 명세: RFC 7515</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000592" data-rfc7515-segment="seg-000415"><code>   o</code>  이 미디어 유형을 사용하는 애플리케이션: Nimbus JOSE + JWT library</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000593" data-rfc7515-segment="seg-000416"><code>   o</code>  프래그먼트 식별자 고려 사항: 해당 없음</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000594" data-rfc7515-segment="seg-000417"><code>   o</code>  추가 정보:</p><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000596" data-rfc7515-segment="seg-000418">매직 넘버: 해당 없음; 파일 확장자: 해당 없음; Macintosh 파일 유형 코드: 해당 없음</p></div></div></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000598" data-rfc7515-segment="seg-000419"><code>   o</code>  추가 정보 문의 담당자 및 이메일 주소: Michael B. Jones, mbj@microsoft.com</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000599" data-rfc7515-segment="seg-000420"><code>   o</code>  사용 목적: COMMON</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000600" data-rfc7515-segment="seg-000421"><code>   o</code>  사용 제한: 없음</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000601" data-rfc7515-segment="seg-000422"><code>   o</code>  작성자: Michael B. Jones, mbj@microsoft.com</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000602" data-rfc7515-segment="seg-000423"><code>   o</code>  변경 관리 주체: IESG</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000603" data-rfc7515-segment="seg-000424"><code>   o</code>  임시 등록 여부: 아니요</p></div></div><h2 data-rfc7515-block="block-000605" data-rfc7515-segment="seg-000425" id="section-10">10.  보안 고려 사항</h2><p data-rfc7515-block="block-000607" data-rfc7515-segment="seg-000426">JWS/JWE/JWK 에이전트는 암호 응용 프로그램에 해당하는 모든 보안 문제를 다루어야 한다. 여기에는 사용자의 비대칭 private key(개인 키)와 비밀 symmetric key를 보호하고 다양한 공격에 대응책을 적용하는 일이 포함된다.</p><p data-rfc7515-block="block-000609" data-rfc7515-segment="seg-000427">‘XML Signature Syntax and Processing Version 2.0’ [W3C.NOTE-xmldsig-core2-20130411]에 나온 보안 고려 사항은 XML에만 해당하는 사항을 제외하고 모두 이 명세에도 적용된다. 마찬가지로 ‘XML Signature Best Practices’ [W3C.NOTE-xmldsig-bestpractices-20130411]에 기록된 모범 사례 중 상당수도 XML에만 해당하는 사례를 제외하면 이 명세에 적용된다.</p><h3 data-rfc7515-block="block-000611" data-rfc7515-segment="seg-000428" id="section-10.1">10.1.  키의 entropy와 난수 값</h3><p data-rfc7515-block="block-000613" data-rfc7515-segment="seg-000429">키의 강도는 생성에 사용한 entropy의 양에 좌우된다. 모든 키에 최소 128비트의 entropy를 사용하는 것이 바람직하며, 응용 프로그램의 맥락에 따라 더 많이 필요할 수 있다.</p><p data-rfc7515-block="block-000617" data-rfc7515-segment="seg-000430">구현체는 public key/private key 쌍, MAC key 및 padding 값을 무작위로 생성해야 한다. 암호 키를 생성할 때 부적절한 pseudorandom number generator(PRNG)를 사용하면 보안이 거의 또는 전혀 보장되지 않을 수 있다. 공격자의 관점에서는 전체 키 공간을 무차별 탐색하는 것보다, 키를 생성한 PRNG 환경을 재현한 뒤 그 결과로 좁혀진 후보 집합을 탐색하는 편이 훨씬 쉬울 수 있다. 품질이 좋은 난수를 생성하기란 어렵다. 이 분야의 중요한 지침은 RFC 4086 [RFC4086]에 있다.</p><h3 data-rfc7515-block="block-000619" data-rfc7515-segment="seg-000431" id="section-10.2">10.2.  키 보호</h3><p data-rfc7515-block="block-000621" data-rfc7515-segment="seg-000432">구현체는 서명자의 private key를 보호해야 한다. 이 키의 보안이 침해되면 공격자가 서명자를 사칭할 수 있다.</p><p data-rfc7515-block="block-000623" data-rfc7515-segment="seg-000433">구현체는 MAC key를 보호해야 한다. 이 키의 보안이 침해되면 인증된 콘텐츠가 변조되어도 이를 감지하지 못할 수 있다.</p><h3 data-rfc7515-block="block-000625" data-rfc7515-segment="seg-000434" id="section-10.3">10.3.  키 출처 인증</h3><p data-rfc7515-block="block-000627" data-rfc7515-segment="seg-000435">public key를 획득하는 데 사용하는 키 관리 방식은 키의 출처를 인증해야 한다. 그렇지 않으면 누가 메시지에 서명했는지 알 수 없다.</p><p data-rfc7515-block="block-000629" data-rfc7515-segment="seg-000436">마찬가지로 MAC key를 배포하는 데 사용하는 키 관리 방식은 데이터 출처를 인증할 수 있어야 한다. 그렇지 않으면 콘텐츠의 무결성은 유지된 채 전달되더라도 그 출처는 알 수 없다.</p><h3 data-rfc7515-block="block-000631" data-rfc7515-segment="seg-000437" id="section-10.4">10.4.  Cryptographic Agility</h3><p data-rfc7515-block="block-000633" data-rfc7515-segment="seg-000438">Cryptographic Agility에 관한 보안 고려 사항은 [JWA]의 8.1절을 참조한다.</p><h3 data-rfc7515-block="block-000635" data-rfc7515-segment="seg-000439" id="section-10.5">10.5.  Digital Signature와 MAC의 차이</h3><p data-rfc7515-block="block-000637" data-rfc7515-segment="seg-000440">MAC과 Digital Signature는 모두 무결성 검사에 사용할 수 있지만, 각각 제공하는 보안 속성에는 몇 가지 중요한 차이가 있다. 프로토콜을 설계하고 그 프로토콜에서 사용할 알고리즘을 선택할 때 이러한 차이를 고려해야 한다.</p><p><span data-rfc7515-block="block-000639" data-rfc7515-segment="seg-000441">Digital Signature와 MAC은 모두 무결성 값을 계산한 뒤 메시지가 수정되지 않았는지 검증하는 무결성 검사를 지원한다. 그러나 MAC은 특정 조건에서만 발신 주체를 식별할 수 있다. 서명에 사용하는 private key는 보통 하나의 주체만 보유한다고 가정할 수 있다(다만 그 주체가 분산되어 있을 수도 있다. 예를 들어</span> <span data-rfc7515-block="block-000643" data-rfc7515-segment="seg-000442">서버를 복제한 경우가 그렇다). 반면 MAC key는 무결성 값을 계산하거나 검사하는 데 이를 사용하는 모든 주체가 보유해야 한다. MAC을 검증해 확인할 수 있는 것은 해당 메시지가 대칭 MAC key를 아는 주체 중 하나에 의해 생성되었다는 사실뿐이다. 따라서 MAC key를 아는 주체가 둘뿐이고 수신자가 자신은 그 메시지를 생성하지 않았음을 아는 경우에만 누가 메시지를 생성했는지 판단할 수 있다. MAC 검증으로는 제3자에게 메시지의 발신 주체를 증명할 수 없다.</span></p><h3 data-rfc7515-block="block-000645" data-rfc7515-segment="seg-000443" id="section-10.6">10.6.  알고리즘 검증</h3><p data-rfc7515-block="block-000647" data-rfc7515-segment="seg-000444">일부 알고리즘에서는 Digital Signature 값 자체에 어떤 알고리즘을 사용했는지에 관한 정보가 들어 있다. 예를 들어 RSASSA-PKCS1-v1_5 [RFC3447]로 생성한 서명에는 사용한 hash function이 인코딩되며, 많은 라이브러리가 실제로 서명을 검증할 때 서명 자체에 지정된 hash 알고리즘을 사용한다. 이런 라이브러리를 사용할 경우 구현체는 알고리즘 검증의 일부로, 서명에 인코딩된 알고리즘 정보가 "alg" Header Parameter로 지정한 정보와 일치하는지 확인해야 한다(MUST). 이를 확인하지 않으면 공격자가 서명 값에 표시된 약한 hash 알고리즘을 실제로 사용하고도 강한 알고리즘을 사용했다고 주장할 수 있다.</p><h3 data-rfc7515-block="block-000649" data-rfc7515-segment="seg-000445" id="section-10.7">10.7.  알고리즘 보호</h3><p data-rfc7515-block="block-000651" data-rfc7515-segment="seg-000446">일부 JWS 사용 방식에는 algorithm substitution 공격의 위험이 있다. 이 공격에서는 기존 Digital Signature 값이 다른 서명 알고리즘에 사용되어, 서명자가 서명하지 않은 내용에 서명한 것처럼 보일 수 있다. 이 공격은 Cryptographic Message Syntax(CMS) [RFC6211]의 맥락에서 자세히 논의되었다. 이 위험은 다음 조건이 모두 충족될 때 발생한다.</p><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000653" data-rfc7515-segment="seg-000447"><code>   o</code>  서명을 검증하는 측이 여러 알고리즘을 지원한다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000655" data-rfc7515-segment="seg-000448"><code>   o</code>  기존 서명에 대해, 공격자가 다른 알고리즘으로 동일한 서명 값을 내는 또 다른 payload를 찾을 수 있다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000657" data-rfc7515-segment="seg-000449"><code>   o</code>  공격자가 만든 payload가 응용 프로그램의 맥락에서 유효하다.</p></div></div><p data-rfc7515-block="block-000659" data-rfc7515-segment="seg-000450">응용 프로그램은 여러 방법으로 algorithm substitution 공격의 위험을 줄일 수 있다.</p><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p><span data-rfc7515-block="block-000661" data-rfc7515-segment="seg-000451"><code>   o</code>  대체 공격에 취약하지 않은 Digital Signature 알고리즘만 사용한다. 대체 공격이 가능하려면 공격자가 hash function의 역상(pre-image)을 계산할 수 있어야 하는데,</span> <span data-rfc7515-block="block-000665" data-rfc7515-segment="seg-000452">이때 그 hash function은 수신자가 받아들이는 것이어야 한다. JWA에 정의된 모든 서명 알고리즘은 SHA-2 hash를 사용한다. 이 문서의 작성 시점에 SHA-2 hash에 대해 알려진 역상 공격은 없다.</span></p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000667" data-rfc7515-segment="seg-000453"><code>   o</code>  "alg" Header Parameter를 JWS Protected Header에 넣도록 요구한다. (JWS Compact Serialization을 사용하면 항상 이렇게 되며, CMS [RFC6211]도 이 접근법을 취한다.)</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-000669" data-rfc7515-segment="seg-000454"><code>   o</code>  응용 프로그램의 payload에 알고리즘을 담는 필드를 포함하고, 검증 시 해당 필드의 값이 "alg" Header Parameter와 일치하도록 요구한다. (PKIX [RFC5280]에서 취한 접근법이다.)</p></div></div><h3 data-rfc7515-block="block-000671" data-rfc7515-segment="seg-000455" id="section-10.8">10.8.  Chosen Plaintext 공격</h3><p data-rfc7515-block="block-000673" data-rfc7515-segment="seg-000456">JWS를 생성하는 측에서는 제3자가 제어할 수 없는 entropy를 추가하지 않는 한, 그 제3자가 메시지에 임의의 콘텐츠를 삽입할 수 없게 하는 것이 바람직하다.</p><h3 data-rfc7515-block="block-000675" data-rfc7515-segment="seg-000457" id="section-10.9">10.9.  Timing 공격</h3><p data-rfc7515-block="block-000677" data-rfc7515-segment="seg-000458">암호 알고리즘의 구현에서 성공한 연산과 실패한 연산의 소요 시간이 다르면, 공격자가 이 시간 차이로 사용된 키에 관한 정보를 얻을 수 있다. 따라서 이러한 시간 차이는 피해야 한다.</p><h3 data-rfc7515-block="block-000679" data-rfc7515-segment="seg-000459" id="section-10.10">10.10.  Replay 공격 방지</h3><p data-rfc7515-block="block-000681" data-rfc7515-segment="seg-000460">이 명세의 직접적인 범위는 아니지만, JWS(또는 JWE) 객체를 사용하는 응용 프로그램은 JWS(또는 JWE) 메시지에서 무결성이 보호되는 콘텐츠에 고유한 메시지 식별자를 포함하고, 수신자가 해당 메시지를 이전에 수신한 적도, 그에 따라 조치한 적도 없는지 확인하게 하여 replay 공격을 막을 수 있다.</p><h3 data-rfc7515-block="block-000683" data-rfc7515-segment="seg-000461" id="section-10.11">10.11.  SHA-1 인증서 thumbprint</h3><aside aria-label="편집자 주 — 방어 요약." class="rfc7515-notice" data-rfc7515-block="block-000685" data-rfc7515-segment="seg-000462" id="rfc7515-note-1011"><p><strong>편집자 주 — 방어 요약. </strong>이 위치의 원문 한 문단은 싣지 않았다. SHA-1 인증서 지문에는 충돌 위험이 있으므로 인증서 저장소의 변경 권한을 제한하고, 지원되는 환경에서는 SHA-256 지문을 고려한다. 아래 문단은 원문의 번역이다.</p></aside><p data-rfc7515-block="block-000689" data-rfc7515-segment="seg-000463">대신 "x5t"가 아닌 "x5t#S256"(X.509 인증서의 SHA-256 thumbprint) Header Parameter를 사용할 수도 있다. 다만 이 문서의 작성 시점에는 SHA-256 인증서 thumbprint를 지원하는 것으로 알려진 개발 플랫폼이 없다.</p><h3 data-rfc7515-block="block-000691" data-rfc7515-segment="seg-000464" id="section-10.12">10.12.  JSON 보안 고려 사항</h3><p data-rfc7515-block="block-000693" data-rfc7515-segment="seg-000465">엄격한 JSON [RFC7159] 검증은 보안 요구 사항이다. 형식이 잘못된 JSON을 받으면 생성자의 의도를 신뢰할 수 있게 파악할 방법이 없다. 사용하는 JSON 파서가 잘못된 JSON 구문을 거부하지 않으면 해석이 모호해지고 악용될 수 있는 상황이 생길 수 있다. 특히 JSON 파서는 RFC 7159에서 정의한 JSON-text 구문을 따르지 않는 JSON 입력을 일부만 처리하지 말고 전체를 거부해야 한다(MUST).</p><p data-rfc7515-block="block-000695" data-rfc7515-segment="seg-000466">‘The JavaScript Object Notation (JSON) Data Interchange Format’ [RFC7159]의 4절에서는 ‘객체 내 이름은 서로 다른 것이 바람직하다(SHOULD)’고 하는 반면, 이 명세에서는 다음과 같이 규정한다.</p><p data-rfc7515-block="block-000697" data-rfc7515-segment="seg-000467">JOSE Header에 포함된 Header Parameter의 이름은 서로 달라야 한다(MUST). JWS 파서는 Header Parameter 이름이 중복된 JWS를 거부하거나, ECMAScript 5.1 [ECMAScript]의 15.12절("The JSON Object")에 명시된 대로, 중복된 각 이름에 대해 텍스트에서 가장 나중에 나타난 멤버만 반환하는 JSON 파서를 사용해야 한다(MUST).</p><p data-rfc7515-block="block-000699" data-rfc7515-segment="seg-000468">따라서 이 명세는 생성자가 [RFC7159] 4절의 ‘SHOULD’를 ‘MUST’로 해석하도록 요구한다. 소비자는 이를 ‘MUST’로 해석하거나 ECMAScript 5.1에 명시된 방식으로 처리해야 한다. 사용하는 JSON 파서가 멤버 이름의 고유성을 강제하지 않거나 중복된 멤버 이름에 대해 예측할 수 없는 값을 반환하면 해석이 모호해지고 악용될 수 있는 상황이 생길 수 있다.</p><p data-rfc7515-block="block-000701" data-rfc7515-segment="seg-000469">일부 JSON 파서는 유효한 입력 뒤에 의미 있는 문자가 더 붙은 입력을 거부하지 않을 수 있다. 예를 들어 입력 "{"tag":"value"}ABCD"는 유효한 JSON-text 객체 뒤에 추가 문자 "ABCD"가 붙은 것이다. 구현체는 이런 입력을 포함하는 JWS를 유효하지 않은 것으로 처리해야 한다(MUST).</p><h3 data-rfc7515-block="block-000703" data-rfc7515-segment="seg-000470" id="section-10.13">10.13.  Unicode 비교 시 보안 고려 사항</h3><p data-rfc7515-block="block-000705" data-rfc7515-segment="seg-000471">Header Parameter 이름과 알고리즘 이름은 Unicode 문자열이다. 보안을 위해, 필요한 escape 처리를 모두 수행한 뒤(RFC 7159 [RFC7159]의 8.3절 참조) 이 이름의 표현을 문자 그대로 비교해야 한다. 예를 들어 두 JSON 문자열("sig", "\u0073ig")은 비교 결과가 같아야 한다. 반면 나머지 문자열("SIG", "Sig", "si\u0047")은 각각 처음 두 문자열과도, 서로 간에도 달라야 한다.</p><p data-rfc7515-block="block-000709" data-rfc7515-segment="seg-000472">JSON 문자열에는 Unicode Basic Multilingual Plane 밖의 문자도 들어갈 수 있다. 예를 들어 높은음자리표(U+1D11E)는 JSON 문자열에서 "\uD834\uDD1E"로 나타낼 수 있다. 이상적으로는 JWS 구현체가 Basic Multilingual Plane 밖의 문자도 보존하고 올바르게 비교하는 것이 바람직하다(SHOULD). 다만 그 문자가 기반 JSON 구현체의 한계에 걸려 그렇게 할 수 없다면, 그 문자를 포함하는 입력을 거부해야 한다(MUST).</p><h2 data-rfc7515-block="block-000711" data-rfc7515-segment="seg-000473" id="section-11">11.  참고 문헌</h2><h3 data-rfc7515-block="block-000713" data-rfc7515-segment="seg-000474" id="section-11.1">11.1.  규범적 참고 문헌</h3><pre id="source-block-000715">   [ECMAScript] Ecma International, "ECMAScript Language Specification,
+                5.1 Edition", ECMA 262, June 2011,
+                &lt;http://www.ecma-international.org/ecma-262/5.1/
+                ECMA-262.pdf&gt;.
+</pre><pre id="source-block-000717">   [IANA.MediaTypes]
+                IANA, "Media Types",
+                &lt;http://www.iana.org/assignments/media-types&gt;.
+</pre><pre id="source-block-000719">   [ITU.X690.2008]
+                International Telecommunications Union, "Information
+                Technology - ASN.1 encoding rules: Specification of
+                Basic Encoding Rules (BER), Canonical Encoding Rules
+                (CER) and Distinguished Encoding Rules (DER)", ITU-T
+                Recommendation X.690, 2008.
+</pre><pre id="source-block-000721">   [JWA]        Jones, M., "JSON Web Algorithms (JWA)", RFC 7518,
+                DOI 10.17487/RFC7518, May 2015,
+                &lt;http://www.rfc-editor.org/info/rfc7518&gt;.
+</pre><pre id="source-block-000723">   [JWK]        Jones, M., "JSON Web Key (JWK)", RFC 7517,
+                DOI 10.17487/RFC7517, May 2015,
+                &lt;http://www.rfc-editor.org/info/rfc7517&gt;.
+</pre><pre id="source-block-000725">   [RFC20]      Cerf, V., "ASCII format for Network Interchange",
+                STD 80, RFC 20, DOI 10.17487/RFC0020, October 1969,
+                &lt;http://www.rfc-editor.org/info/rfc20&gt;.
+</pre><pre id="source-block-000727">   [RFC2045]    Freed, N. and N. Borenstein, "Multipurpose Internet Mail
+                Extensions (MIME) Part One: Format of Internet Message
+                Bodies", RFC 2045, DOI 10.17487/RFC2045, November 1996,
+                &lt;http://www.rfc-editor.org/info/rfc2045&gt;.
+</pre><pre id="source-block-000731">   [RFC2046]    Freed, N. and N. Borenstein, "Multipurpose Internet Mail
+                Extensions (MIME) Part Two: Media Types", RFC 2046,
+                DOI 10.17487/RFC2046, November 1996,
+                &lt;http://www.rfc-editor.org/info/rfc2046&gt;.
+</pre><pre id="source-block-000733">   [RFC2119]    Bradner, S., "Key words for use in RFCs to Indicate
+                Requirement Levels", BCP 14, RFC 2119,
+                DOI 10.17487/RFC2119, March 1997,
+                &lt;http://www.rfc-editor.org/info/rfc2119&gt;.
+</pre><pre id="source-block-000735">   [RFC2818]    Rescorla, E., "HTTP Over TLS", RFC 2818,
+                DOI 10.17487/RFC2818, May 2000,
+                &lt;http://www.rfc-editor.org/info/rfc2818&gt;.
+</pre><pre id="source-block-000737">   [RFC3629]    Yergeau, F., "UTF-8, a transformation format of ISO
+                10646", STD 63, RFC 3629, DOI 10.17487/RFC3629, November
+                2003, &lt;http://www.rfc-editor.org/info/rfc3629&gt;.
+</pre><pre id="source-block-000739">   [RFC3986]    Berners-Lee, T., Fielding, R., and L. Masinter, "Uniform
+                Resource Identifier (URI): Generic Syntax", STD 66,
+                RFC 3986, DOI 10.17487/RFC3986, January 2005,
+                &lt;http://www.rfc-editor.org/info/rfc3986&gt;.
+</pre><pre id="source-block-000741">   [RFC4648]    Josefsson, S., "The Base16, Base32, and Base64 Data
+                Encodings", RFC 4648, DOI 10.17487/RFC4648, October
+                2006, &lt;http://www.rfc-editor.org/info/rfc4648&gt;.
+</pre><pre id="source-block-000743">   [RFC4945]    Korver, B., "The Internet IP Security PKI Profile of
+                IKEv1/ISAKMP, IKEv2, and PKIX", RFC 4945,
+                DOI 10.17487/RFC4945, August 2007,
+                &lt;http://www.rfc-editor.org/info/rfc4945&gt;.
+</pre><pre id="source-block-000745">   [RFC4949]    Shirey, R., "Internet Security Glossary, Version 2",
+                FYI 36, RFC 4949, DOI 10.17487/RFC4949, August 2007,
+                &lt;http://www.rfc-editor.org/info/rfc4949&gt;.
+</pre><pre id="source-block-000747">   [RFC5246]    Dierks, T. and E. Rescorla, "The Transport Layer
+                Security (TLS) Protocol Version 1.2", RFC 5246,
+                DOI 10.17487/RFC5246, August 2008,
+                &lt;http://www.rfc-editor.org/info/rfc5246&gt;.
+</pre><pre id="source-block-000749">   [RFC5280]    Cooper, D., Santesson, S., Farrell, S., Boeyen, S.,
+                Housley, R., and W. Polk, "Internet X.509 Public Key
+                Infrastructure Certificate and Certificate Revocation
+                List (CRL) Profile", RFC 5280, DOI 10.17487/RFC5280, May
+                2008, &lt;http://www.rfc-editor.org/info/rfc5280&gt;.
+</pre><pre id="source-block-000753">   [RFC6125]    Saint-Andre, P. and J. Hodges, "Representation and
+                Verification of Domain-Based Application Service
+                Identity within Internet Public Key Infrastructure Using
+                X.509 (PKIX) Certificates in the Context of Transport
+                Layer Security (TLS)", RFC 6125, DOI 10.17487/RFC6125,
+                March 2011, &lt;http://www.rfc-editor.org/info/rfc6125&gt;.
+</pre><pre id="source-block-000755">   [RFC6176]    Turner, S. and T. Polk, "Prohibiting Secure Sockets
+                Layer (SSL) Version 2.0", RFC 6176,
+                DOI 10.17487/RFC6176, March 2011,
+                &lt;http://www.rfc-editor.org/info/rfc6176&gt;.
+</pre><pre id="source-block-000757">   [RFC7159]    Bray, T., Ed., "The JavaScript Object Notation (JSON)
+                Data Interchange Format", RFC 7159,
+                DOI 10.17487/RFC7159, March 2014,
+                &lt;http://www.rfc-editor.org/info/rfc7159&gt;.
+</pre><pre id="source-block-000759">   [UNICODE]    The Unicode Consortium, "The Unicode Standard",
+                &lt;http://www.unicode.org/versions/latest/&gt;.
+</pre><h3 data-rfc7515-block="block-000761" data-rfc7515-segment="seg-000475" id="section-11.2">11.2.  정보 제공용 참고 문헌</h3><pre id="source-block-000763">   [CanvasApp]  Facebook, "Canvas Applications",
+                &lt;http://developers.facebook.com/docs/authentication/
+                canvas&gt;.
+</pre><pre id="source-block-000765">   [JSS]        Bradley, J. and N. Sakimura, Ed., "JSON Simple Sign",
+                September 2010, &lt;http://jsonenc.info/jss/1.0/&gt;.
+</pre><pre id="source-block-000767">   [JWE]        Jones, M. and J. Hildebrand, "JSON Web Encryption
+                (JWE)", RFC 7516, DOI 10.17487/RFC7516, May 2015,
+                &lt;http://www.rfc-editor.org/info/rfc7516&gt;.
+</pre><pre id="source-block-000769">   [JWT]        Jones, M., Bradley, J., and N. Sakimura, "JSON Web Token
+                (JWT)", RFC 7519, DOI 10.17487/RFC7519, May 2015,
+                &lt;http://www.rfc-editor.org/info/rfc7519&gt;.
+</pre><pre id="source-block-000771">   [MagicSignatures]
+                Panzer, J., Ed., Laurie, B., and D. Balfanz, "Magic
+                Signatures", January 2011,
+                &lt;http://salmon-protocol.googlecode.com/svn/trunk/
+                draft-panzer-magicsig-01.html&gt;.
+</pre><pre id="source-block-000773">   [RFC2104]    Krawczyk, H., Bellare, M., and R. Canetti, "HMAC:
+                Keyed-Hashing for Message Authentication", RFC 2104,
+                DOI 10.17487/RFC2104, February 1997,
+                &lt;http://www.rfc-editor.org/info/rfc2104&gt;.
+</pre><pre id="source-block-000777">   [RFC3447]    Jonsson, J. and B. Kaliski, "Public-Key Cryptography
+                Standards (PKCS) #1: RSA Cryptography Specifications
+                Version 2.1", RFC 3447, DOI 10.17487/RFC3447, February
+                2003, &lt;http://www.rfc-editor.org/info/rfc3447&gt;.
+</pre><pre id="source-block-000779">   [RFC4086]    Eastlake 3rd, D., Schiller, J., and S. Crocker,
+                "Randomness Requirements for Security", BCP 106,
+                RFC 4086, DOI 10.17487/RFC4086, June 2005,
+                &lt;http://www.rfc-editor.org/info/rfc4086&gt;.
+</pre><pre id="source-block-000781">   [RFC4122]    Leach, P., Mealling, M., and R. Salz, "A Universally
+                Unique IDentifier (UUID) URN Namespace", RFC 4122,
+                DOI 10.17487/RFC4122, July 2005,
+                &lt;http://www.rfc-editor.org/info/rfc4122&gt;.
+</pre><pre id="source-block-000783">   [RFC5226]    Narten, T. and H. Alvestrand, "Guidelines for Writing an
+                IANA Considerations Section in RFCs", BCP 26, RFC 5226,
+                DOI 10.17487/RFC5226, May 2008,
+                &lt;http://www.rfc-editor.org/info/rfc5226&gt;.
+</pre><pre id="source-block-000785">   [RFC6211]    Schaad, J., "Cryptographic Message Syntax (CMS)
+                Algorithm Identifier Protection Attribute", RFC 6211,
+                DOI 10.17487/RFC6211, April 2011,
+                &lt;http://www.rfc-editor.org/info/rfc6211&gt;.
+</pre><pre id="source-block-000787">   [RFC6838]    Freed, N., Klensin, J., and T. Hansen, "Media Type
+                Specifications and Registration Procedures", BCP 13,
+                RFC 6838, DOI 10.17487/RFC6838, January 2013,
+                &lt;http://www.rfc-editor.org/info/rfc6838&gt;.
+</pre><pre id="source-block-000789">   [RFC7525]    Sheffer, Y., Holz, R., and P. Saint-Andre,
+                "Recommendations for Secure Use of Transport Layer
+                Security (TLS) and Datagram Transport Layer Security
+                (DTLS)", BCP 195, RFC 7525, DOI 10.17487/RFC7525, May
+                2015, &lt;http://www.rfc-editor.org/info/rfc7525&gt;.
+</pre><pre id="source-block-000791">   [SHS]        National Institute of Standards and Technology, "Secure
+                Hash Standard (SHS)", FIPS PUB 180-4, March 2012,
+                &lt;http://csrc.nist.gov/publications/fips/fips180-4/
+                fips-180-4.pdf&gt;.
+</pre><pre id="source-block-000793">   [W3C.NOTE-xmldsig-bestpractices-20130411]
+                Hirsch, F. and P. Datta, "XML Signature Best Practices",
+                World Wide Web Consortium Note
+                NOTE-xmldsig-bestpractices-20130411, April 2013,
+                &lt;http://www.w3.org/TR/2013/
+                NOTE-xmldsig-bestpractices-20130411/&gt;.
+</pre><pre id="source-block-000797">   [W3C.NOTE-xmldsig-core2-20130411]
+                Eastlake, D., Reagle, J., Solo, D., Hirsch, F.,
+                Roessler, T., Yiu, K., Datta, P., and S. Cantor, "XML
+                Signature Syntax and Processing Version 2.0", World Wide
+                Web Consortium Note NOTE-xmldsig-core2-20130411, April
+                2013,
+                &lt;http://www.w3.org/TR/2013/NOTE-xmldsig-core2-20130411/&gt;.
+</pre><h2 data-rfc7515-block="block-000801" data-rfc7515-segment="seg-000476" id="appendix-A"><span>부록 A.  JWS 예제</span></h2><p data-rfc7515-block="block-000803" data-rfc7515-segment="seg-000477">이 절에서는 JWS의 예제를 여러 가지 제시한다. 처음 세 예제는 모두 JSON Web Token(JWT) [JWT]을 나타내지만, 부록 A.4에서 보듯이 payload는 임의의 옥텟 열일 수 있다.</p><h3 data-rfc7515-block="block-000805" data-rfc7515-segment="seg-000478" id="appendix-A.1">A.1.  HMAC SHA-256을 사용한 JWS 예제</h3><h4 data-rfc7515-block="block-000807" data-rfc7515-segment="seg-000479" id="appendix-A.1.1">A.1.1.  인코딩</h4><p data-rfc7515-block="block-000809" data-rfc7515-segment="seg-000480">아래 예시의 JWS Protected Header는 데이터 구조가 JWT [JWT]이며 JWS Signing Input이 HMAC SHA-256 알고리즘으로 보호된다는 것을 명시한다.</p><pre data-rfc7515-example="true" id="source-block-000811">     {"typ":"JWT",
+      "alg":"HS256"}
+</pre><p data-rfc7515-block="block-000813" data-rfc7515-segment="seg-000481">위 JSON 객체의 표현 방식에서 생길 수 있는 모호함을 없애기 위해, 이 예시에서 <code>UTF8(JWS
+   Protected Header)</code>을 나타내는 실제 옥텟 시퀀스도 아래에 제시한다. (플랫폼별 줄바꿈 표현의 차이(CRLF와 LF), 각 줄의 시작과 끝에 있는 공백의 차이, 마지막 줄을 줄바꿈으로 끝내는지 여부 등으로 인해 모호함이 생길 수 있다. 이 예시의 표현에서는 첫째 줄의 시작과 끝에 공백이 없고, 첫째 줄과 둘째 줄 사이에 CRLF 줄바꿈(13, 10)이 있다. 둘째 줄은 공백 하나(32)로 시작하고 끝에 공백이 없으며, 마지막 줄은 줄바꿈으로 끝나지 않는다.) 이 예시에서 UTF8(JWS Protected Header)를 나타내는 옥텟을 JSON 배열 표기법으로 쓰면 다음과 같다:</p><pre data-rfc7515-example="true" id="source-block-000815">   [123, 34, 116, 121, 112, 34, 58, 34, 74, 87, 84, 34, 44, 13, 10, 32,
+   34, 97, 108, 103, 34, 58, 34, 72, 83, 50, 53, 54, 34, 125]
+</pre><p data-rfc7515-block="block-000817" data-rfc7515-segment="seg-000482">이 JWS Protected Header를 <code>BASE64URL(UTF8(JWS Protected
+   Header))</code>으로 인코딩하면 다음 값이 나온다:</p><pre data-rfc7515-example="true" id="source-block-000819">     eyJ0eXAiOiJKV1QiLA0KICJhbGciOiJIUzI1NiJ9
+</pre><p data-rfc7515-block="block-000821" data-rfc7515-segment="seg-000483">이 예시의 JWS Payload는 아래 JSON 객체를 UTF-8로 표현한 옥텟으로 이루어진다. (JWS Payload는 base64url로 인코딩한 임의의 옥텟 시퀀스일 수 있으며, 꼭 JSON 객체를 base64url로 인코딩한 값일 필요는 없다.)</p><pre data-rfc7515-example="true" id="source-block-000823">     {"iss":"joe",
+      "exp":1300819380,
+      "http://example.com/is_root":true}
+</pre><p data-rfc7515-block="block-000827" data-rfc7515-segment="seg-000484">위 JSON 객체를 이 예시에서 사용한 방식으로 UTF-8로 표현하면 아래 옥텟 시퀀스가 된다. 이것이 JWS Payload다:</p><pre data-rfc7515-example="true" id="source-block-000829">   [123, 34, 105, 115, 115, 34, 58, 34, 106, 111, 101, 34, 44, 13, 10,
+   32, 34, 101, 120, 112, 34, 58, 49, 51, 48, 48, 56, 49, 57, 51, 56,
+   48, 44, 13, 10, 32, 34, 104, 116, 116, 112, 58, 47, 47, 101, 120, 97,
+   109, 112, 108, 101, 46, 99, 111, 109, 47, 105, 115, 95, 114, 111,
+   111, 116, 34, 58, 116, 114, 117, 101, 125]
+</pre><p data-rfc7515-block="block-000831" data-rfc7515-segment="seg-000485">이 JWS Payload를 <code>BASE64URL(UTF8(JWS Payload))</code>으로 인코딩하면 다음 값이 나온다(줄바꿈은 보기 쉽게 표시하기 위한 것일 뿐이다):</p><pre data-rfc7515-example="true" id="source-block-000833">     eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFt
+     cGxlLmNvbS9pc19yb290Ijp0cnVlfQ
+</pre><p data-rfc7515-block="block-000835" data-rfc7515-segment="seg-000486">이 값들을 <code>BASE64URL(UTF8(JWS Protected Header)) || '.' ||
+   BASE64URL(JWS Payload)</code>과 같이 결합하면 다음 문자열이 나온다(줄바꿈은 보기 쉽게 표시하기 위한 것일 뿐이다):</p><pre data-rfc7515-example="true" id="source-block-000837">     eyJ0eXAiOiJKV1QiLA0KICJhbGciOiJIUzI1NiJ9
+     .
+     eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFt
+     cGxlLmNvbS9pc19yb290Ijp0cnVlfQ
+</pre><p data-rfc7515-block="block-000839" data-rfc7515-segment="seg-000487">이렇게 얻은 JWS Signing Input 값은 위 문자열을 ASCII로 표현한 것이다. 이를 JSON 배열 표기법으로 쓰면 다음과 같은 옥텟 시퀀스가 된다:</p><pre data-rfc7515-example="true" id="source-block-000841">   [101, 121, 74, 48, 101, 88, 65, 105, 79, 105, 74, 75, 86, 49, 81,
+   105, 76, 65, 48, 75, 73, 67, 74, 104, 98, 71, 99, 105, 79, 105, 74,
+   73, 85, 122, 73, 49, 78, 105, 74, 57, 46, 101, 121, 74, 112, 99, 51,
+   77, 105, 79, 105, 74, 113, 98, 50, 85, 105, 76, 65, 48, 75, 73, 67,
+   74, 108, 101, 72, 65, 105, 79, 106, 69, 122, 77, 68, 65, 52, 77, 84,
+   107, 122, 79, 68, 65, 115, 68, 81, 111, 103, 73, 109, 104, 48, 100,
+   72, 65, 54, 76, 121, 57, 108, 101, 71, 70, 116, 99, 71, 120, 108, 76,
+   109, 78, 118, 98, 83, 57, 112, 99, 49, 57, 121, 98, 50, 57, 48, 73,
+   106, 112, 48, 99, 110, 86, 108, 102, 81]
+</pre><p data-rfc7515-block="block-000843" data-rfc7515-segment="seg-000488">HMAC은 키를 사용해 생성한다. 이 예시에서는 아래에 JSON Web Key [JWK] 형식으로 나타낸 symmetric key를 사용한다(값 안의 줄바꿈은 보기 쉽게 표시하기 위한 것일 뿐이다):</p><pre data-rfc7515-example="true" id="source-block-000845">     {"kty":"oct",
+      "k":"AyM1SysPpbyDfgZld3umj1qzKObwVMkoqQ-EstJQLr_T-1qS0gZH75
+           aKtMN3Yj0iPS4hcgUuTwjAzZr1Z9CAow"
+     }
+</pre><p data-rfc7515-block="block-000849" data-rfc7515-segment="seg-000489">이 키를 사용해 JWS Signing Input에 HMAC SHA-256 알고리즘을 적용하면 다음 JWS Signature 옥텟 시퀀스가 나온다:</p><pre data-rfc7515-example="true" id="source-block-000851">   [116, 24, 223, 180, 151, 153, 224, 37, 79, 250, 96, 125, 216, 173,
+   187, 186, 22, 212, 37, 77, 105, 214, 191, 240, 91, 88, 5, 88, 83,
+   132, 141, 121]
+</pre><p data-rfc7515-block="block-000853" data-rfc7515-segment="seg-000490">이 JWS Signature를 BASE64URL(JWS Signature)로 인코딩하면 다음 값이 나온다:</p><pre data-rfc7515-example="true" id="source-block-000855">     dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk
+</pre><p data-rfc7515-block="block-000857" data-rfc7515-segment="seg-000491">이 값들을 Header.Payload.Signature 순서로 놓고 각 부분 사이에 마침표('.')를 넣어 연결하면 JWS Compact Serialization을 사용한 다음의 완전한 JWS 표현이 된다(줄바꿈은 보기 쉽게 표시하기 위한 것일 뿐이다):</p><pre data-rfc7515-example="true" id="source-block-000859">     eyJ0eXAiOiJKV1QiLA0KICJhbGciOiJIUzI1NiJ9
+     .
+     eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFt
+     cGxlLmNvbS9pc19yb290Ijp0cnVlfQ
+     .
+     dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk
+</pre><h4 data-rfc7515-block="block-000861" data-rfc7515-segment="seg-000492" id="appendix-A.1.2">A.1.2. 검증</h4><p data-rfc7515-block="block-000863" data-rfc7515-segment="seg-000493">"alg" Header Parameter의 값이 "HS256"이므로 JWS Signature에 담긴 HMAC SHA-256 값을 검증한다.</p><p data-rfc7515-block="block-000865" data-rfc7515-segment="seg-000494">HMAC 값을 검증하려면 앞서와 같이 올바른 키와 JWS Signing Input을 HMAC SHA-256 함수에 입력한다. 여기서 JWS Signing Input은 JWS Compact Serialization 표현의 처음부터 두 번째 마침표 직전까지의 부분 문자열이다. 그런 다음 함수의 출력이 JWS Signature와 일치하는지 확인한다. 이때 비교할 JWS Signature는 JWS 표현에 인코딩된 값을 base64url로 디코딩해 얻는다. 두 값이 정확히 일치하면 HMAC이 검증된 것이다.</p><h3 data-rfc7515-block="block-000867" data-rfc7515-segment="seg-000495" id="appendix-A.2">A.2. RSASSA-PKCS1-v1_5 SHA-256을 사용한 JWS 예시</h3><h4 data-rfc7515-block="block-000869" data-rfc7515-segment="seg-000496" id="appendix-A.2.1">A.2.1. 인코딩</h4><p data-rfc7515-block="block-000871" data-rfc7515-segment="seg-000497">이 예시의 JWS Protected Header는 앞선 예시와 두 가지 점에서 다르다. 첫째, 다른 알고리즘을 사용하므로 "alg" 값이 다르다. 둘째, 선택 사항인 "typ"(유형) Header Parameter는 예시를 보여 주기 위한 목적으로만 생략했다. (이 두 번째 차이는 사용한 알고리즘과 무관하다.) 이 예시에서 사용한 JWS Protected Header는 다음과 같다:</p><pre data-rfc7515-example="true" id="source-block-000875">     {"alg":"RS256"}
+</pre><p data-rfc7515-block="block-000877" data-rfc7515-segment="seg-000498">이 예시에서 UTF8(JWS Protected Header)를 나타내는 옥텟을 JSON 배열 표기법으로 쓰면 다음과 같다:</p><pre data-rfc7515-example="true" id="source-block-000879">   [123, 34, 97, 108, 103, 34, 58, 34, 82, 83, 50, 53, 54, 34, 125]
+</pre><p data-rfc7515-block="block-000881" data-rfc7515-segment="seg-000499">이 JWS Protected Header를 <code>BASE64URL(UTF8(JWS Protected
+   Header))</code>으로 인코딩하면 다음 값이 나온다:</p><pre data-rfc7515-example="true" id="source-block-000883">     eyJhbGciOiJSUzI1NiJ9
+</pre><p data-rfc7515-block="block-000885" data-rfc7515-segment="seg-000500">아래에 나오는 이 예시의 JWS Payload는 앞선 예시와 같다. 따라서 BASE64URL(JWS Payload) 값도 같으므로 여기서는 다시 계산하지 않는다.</p><pre data-rfc7515-example="true" id="source-block-000887">     {"iss":"joe",
+      "exp":1300819380,
+      "http://example.com/is_root":true}
+</pre><p data-rfc7515-block="block-000889" data-rfc7515-segment="seg-000501">이 값들을 <code>BASE64URL(UTF8(JWS Protected Header)) || '.' ||
+   BASE64URL(JWS Payload)</code>과 같이 결합하면 다음 문자열이 나온다(줄바꿈은 보기 쉽게 표시하기 위한 것일 뿐이다):</p><pre data-rfc7515-example="true" id="source-block-000891">     eyJhbGciOiJSUzI1NiJ9
+     .
+     eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFt
+     cGxlLmNvbS9pc19yb290Ijp0cnVlfQ
+</pre><p data-rfc7515-block="block-000893" data-rfc7515-segment="seg-000502">이렇게 얻은 JWS Signing Input 값은 위 문자열을 ASCII로 표현한 것으로, 아래 옥텟 시퀀스와 같다:</p><pre data-rfc7515-example="true" id="source-block-000895">   [101, 121, 74, 104, 98, 71, 99, 105, 79, 105, 74, 83, 85, 122, 73,
+   49, 78, 105, 74, 57, 46, 101, 121, 74, 112, 99, 51, 77, 105, 79, 105,
+   74, 113, 98, 50, 85, 105, 76, 65, 48, 75, 73, 67, 74, 108, 101, 72,
+   65, 105, 79, 106, 69, 122, 77, 68, 65, 52, 77, 84, 107, 122, 79, 68,
+   65, 115, 68, 81, 111, 103, 73, 109, 104, 48, 100, 72, 65, 54, 76,
+   121, 57, 108, 101, 71, 70, 116, 99, 71, 120, 108, 76, 109, 78, 118,
+   98, 83, 57, 112, 99, 49, 57, 121, 98, 50, 57, 48, 73, 106, 112, 48,
+   99, 110, 86, 108, 102, 81]
+</pre><p data-rfc7515-block="block-000899" data-rfc7515-segment="seg-000503">이 예시에서는 아래에 JSON Web Key [JWK] 형식으로 나타낸 RSA 키를 사용한다(값 안의 줄바꿈은 보기 쉽게 표시하기 위한 것일 뿐이다):</p><pre data-rfc7515-example="true" id="source-block-000901">     {"kty":"RSA",
+      "n":"ofgWCuLjybRlzo0tZWJjNiuSfb4p4fAkd_wWJcyQoTbji9k0l8W26mPddx
+           HmfHQp-Vaw-4qPCJrcS2mJPMEzP1Pt0Bm4d4QlL-yRT-SFd2lZS-pCgNMs
+           D1W_YpRPEwOWvG6b32690r2jZ47soMZo9wGzjb_7OMg0LOL-bSf63kpaSH
+           SXndS5z5rexMdbBYUsLA9e-KXBdQOS-UTo7WTBEMa2R2CapHg665xsmtdV
+           MTBQY4uDZlxvb3qCo5ZwKh9kG4LT6_I5IhlJH7aGhyxXFvUK-DWNmoudF8
+           NAco9_h9iaGNj8q2ethFkMLs91kzk2PAcDTW9gb54h4FRWyuXpoQ",
+      "e":"AQAB",
+      "d":"Eq5xpGnNCivDflJsRQBXHx1hdR1k6Ulwe2JZD50LpXyWPEAeP88vLNO97I
+           jlA7_GQ5sLKMgvfTeXZx9SE-7YwVol2NXOoAJe46sui395IW_GO-pWJ1O0
+           BkTGoVEn2bKVRUCgu-GjBVaYLU6f3l9kJfFNS3E0QbVdxzubSu3Mkqzjkn
+           439X0M_V51gfpRLI9JYanrC4D4qAdGcopV_0ZHHzQlBjudU2QvXt4ehNYT
+           CBr6XCLQUShb1juUO1ZdiYoFaFQT5Tw8bGUl_x_jTj3ccPDVZFD9pIuhLh
+           BOneufuBiB4cS98l2SR_RQyGWSeWjnczT0QU91p1DhOVRuOopznQ",
+      "p":"4BzEEOtIpmVdVEZNCqS7baC4crd0pqnRH_5IB3jw3bcxGn6QLvnEtfdUdi
+           YrqBdss1l58BQ3KhooKeQTa9AB0Hw_Py5PJdTJNPY8cQn7ouZ2KKDcmnPG
+           BY5t7yLc1QlQ5xHdwW1VhvKn-nXqhJTBgIPgtldC-KDV5z-y2XDwGUc",
+      "q":"uQPEfgmVtjL0Uyyx88GZFF1fOunH3-7cepKmtH4pxhtCoHqpWmT8YAmZxa
+           ewHgHAjLYsp1ZSe7zFYHj7C6ul7TjeLQeZD_YwD66t62wDmpe_HlB-TnBA
+           -njbglfIsRLtXlnDzQkv5dTltRJ11BKBBypeeF6689rjcJIDEz9RWdc",
+      "dp":"BwKfV3Akq5_MFZDFZCnW-wzl-CCo83WoZvnLQwCTeDv8uzluRSnm71I3Q
+           CLdhrqE2e9YkxvuxdBfpT_PI7Yz-FOKnu1R6HsJeDCjn12Sk3vmAktV2zb
+           34MCdy7cpdTh_YVr7tss2u6vneTwrA86rZtu5Mbr1C1XsmvkxHQAdYo0",
+      "dq":"h_96-mK1R_7glhsum81dZxjTnYynPbZpHziZjeeHcXYsXaaMwkOlODsWa
+           7I9xXDoRwbKgB719rrmI2oKr6N3Do9U0ajaHF-NKJnwgjMd2w9cjz3_-ky
+           NlxAr2v4IKhGNpmM5iIgOS1VZnOZ68m6_pbLBSp3nssTdlqvd0tIiTHU",
+      "qi":"IYd7DHOhrWvxkwPQsRM2tOgrjbcrfvtQJipd-DlcxyVuuM9sQLdgjVk2o
+           y26F0EmpScGLq2MowX7fhd_QJQ3ydy5cY7YIBi87w93IKLEdfnbJtoOPLU
+           W0ITrJReOgo1cq9SbsxYawBgfp_gh6A5603k2-ZQwVK0JKSHuLFkuQ3U"
+     }
+</pre><p data-rfc7515-block="block-000905" data-rfc7515-segment="seg-000504">이어서 RSA private key를 RSA 서명 함수에 전달한다. 이 함수는 해시 유형인 SHA-256과 JWS Signing Input도 입력으로 받는다. Digital Signature의 결과는 빅엔디언 정수를 나타내는 옥텟 시퀀스다. 이 예시에서는 다음과 같다:</p><pre data-rfc7515-example="true" id="source-block-000907">   [112, 46, 33, 137, 67, 232, 143, 209, 30, 181, 216, 45, 191, 120, 69,
+   243, 65, 6, 174, 27, 129, 255, 247, 115, 17, 22, 173, 209, 113, 125,
+   131, 101, 109, 66, 10, 253, 60, 150, 238, 221, 115, 162, 102, 62, 81,
+   102, 104, 123, 0, 11, 135, 34, 110, 1, 135, 237, 16, 115, 249, 69,
+   229, 130, 173, 252, 239, 22, 216, 90, 121, 142, 232, 198, 109, 219,
+   61, 184, 151, 91, 23, 208, 148, 2, 190, 237, 213, 217, 217, 112, 7,
+   16, 141, 178, 129, 96, 213, 248, 4, 12, 167, 68, 87, 98, 184, 31,
+   190, 127, 249, 217, 46, 10, 231, 111, 36, 242, 91, 51, 187, 230, 244,
+   74, 230, 30, 177, 4, 10, 203, 32, 4, 77, 62, 249, 18, 142, 212, 1,
+   48, 121, 91, 212, 189, 59, 65, 238, 202, 208, 102, 171, 101, 25, 129,
+   253, 228, 141, 247, 127, 55, 45, 195, 139, 159, 175, 221, 59, 239,
+   177, 139, 93, 163, 204, 60, 46, 176, 47, 158, 58, 65, 214, 18, 202,
+   173, 21, 145, 18, 115, 160, 95, 35, 185, 232, 56, 250, 175, 132, 157,
+   105, 132, 41, 239, 90, 30, 136, 121, 130, 54, 195, 212, 14, 96, 69,
+   34, 165, 68, 200, 242, 122, 122, 45, 184, 6, 99, 209, 108, 247, 202,
+   234, 86, 222, 64, 92, 178, 33, 90, 69, 178, 194, 85, 102, 181, 90,
+   193, 167, 72, 160, 112, 223, 200, 163, 42, 70, 149, 67, 208, 25, 238,
+   251, 71]
+</pre><p data-rfc7515-block="block-000909" data-rfc7515-segment="seg-000505">서명을 BASE64URL(JWS Signature)로 인코딩하면 다음 값이 나온다(줄바꿈은 보기 쉽게 표시하기 위한 것일 뿐이다):</p><pre data-rfc7515-example="true" id="source-block-000911">     cC4hiUPoj9Eetdgtv3hF80EGrhuB__dzERat0XF9g2VtQgr9PJbu3XOiZj5RZmh7
+     AAuHIm4Bh-0Qc_lF5YKt_O8W2Fp5jujGbds9uJdbF9CUAr7t1dnZcAcQjbKBYNX4
+     BAynRFdiuB--f_nZLgrnbyTyWzO75vRK5h6xBArLIARNPvkSjtQBMHlb1L07Qe7K
+     0GarZRmB_eSN9383LcOLn6_dO--xi12jzDwusC-eOkHWEsqtFZESc6BfI7noOPqv
+     hJ1phCnvWh6IeYI2w9QOYEUipUTI8np6LbgGY9Fs98rqVt5AXLIhWkWywlVmtVrB
+     p0igcN_IoypGlUPQGe77Rw
+</pre><p data-rfc7515-block="block-000915" data-rfc7515-segment="seg-000506">이 값들을 Header.Payload.Signature 순서로 놓고 각 부분 사이에 마침표('.')를 넣어 연결하면 JWS Compact Serialization을 사용한 다음의 완전한 JWS 표현이 된다(줄바꿈은 보기 쉽게 표시하기 위한 것일 뿐이다):</p><pre data-rfc7515-example="true" id="source-block-000917">     eyJhbGciOiJSUzI1NiJ9
+     .
+     eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFt
+     cGxlLmNvbS9pc19yb290Ijp0cnVlfQ
+     .
+     cC4hiUPoj9Eetdgtv3hF80EGrhuB__dzERat0XF9g2VtQgr9PJbu3XOiZj5RZmh7
+     AAuHIm4Bh-0Qc_lF5YKt_O8W2Fp5jujGbds9uJdbF9CUAr7t1dnZcAcQjbKBYNX4
+     BAynRFdiuB--f_nZLgrnbyTyWzO75vRK5h6xBArLIARNPvkSjtQBMHlb1L07Qe7K
+     0GarZRmB_eSN9383LcOLn6_dO--xi12jzDwusC-eOkHWEsqtFZESc6BfI7noOPqv
+     hJ1phCnvWh6IeYI2w9QOYEUipUTI8np6LbgGY9Fs98rqVt5AXLIhWkWywlVmtVrB
+     p0igcN_IoypGlUPQGe77Rw
+</pre><h4 data-rfc7515-block="block-000919" data-rfc7515-segment="seg-000507" id="appendix-A.2.2">A.2.2. 검증</h4><p data-rfc7515-block="block-000921" data-rfc7515-segment="seg-000508">"alg" Header Parameter의 값이 "RS256"이므로 JWS Signature에 담긴 RSASSA-PKCS1-v1_5 SHA-256 Digital Signature를 검증한다.</p><p data-rfc7515-block="block-000923" data-rfc7515-segment="seg-000509">JWS Signature를 검증하는 방법은 앞선 예시와 조금 다르다. public key (n, e), JWS Signature(JWS 표현에 인코딩된 값을 base64url로 디코딩해 얻은 값), JWS Signing Input(JWS Compact Serialization 표현의 처음부터 두 번째 마침표 직전까지의 부분 문자열)을 SHA-256 해시 함수를 사용하도록 설정한 RSASSA-PKCS1-v1_5 서명 검증기에 전달한다.</p><h3 data-rfc7515-block="block-000925" data-rfc7515-segment="seg-000510" id="appendix-A.3">A.3. ECDSA P-256 SHA-256을 사용한 JWS 예시</h3><h4 data-rfc7515-block="block-000927" data-rfc7515-segment="seg-000511" id="appendix-A.3.1">A.3.1. 인코딩</h4><p data-rfc7515-block="block-000929" data-rfc7515-segment="seg-000512">다른 알고리즘을 사용하므로 이 예시의 JWS Protected Header는 앞선 예시와 다르다. 이 예시에서 사용한 JWS Protected Header는 다음과 같다:</p><pre data-rfc7515-example="true" id="source-block-000931">     {"alg":"ES256"}
+</pre><p data-rfc7515-block="block-000933" data-rfc7515-segment="seg-000513">이 예시에서 UTF8(JWS Protected Header)를 나타내는 옥텟을 JSON 배열 표기법으로 쓰면 다음과 같다:</p><pre data-rfc7515-example="true" id="source-block-000935">   [123, 34, 97, 108, 103, 34, 58, 34, 69, 83, 50, 53, 54, 34, 125]
+</pre><p data-rfc7515-block="block-000939" data-rfc7515-segment="seg-000514">이 JWS Protected Header를 <code>BASE64URL(UTF8(JWS Protected
+   Header))</code>으로 인코딩하면 다음 값이 나온다:</p><pre data-rfc7515-example="true" id="source-block-000941">     eyJhbGciOiJFUzI1NiJ9
+</pre><p data-rfc7515-block="block-000943" data-rfc7515-segment="seg-000515">아래에 나오는 이 예시의 JWS Payload는 앞선 예시들과 같다. 따라서 BASE64URL(JWS Payload) 값도 같으므로 여기서는 다시 계산하지 않는다.</p><pre data-rfc7515-example="true" id="source-block-000945">     {"iss":"joe",
+      "exp":1300819380,
+      "http://example.com/is_root":true}
+</pre><p data-rfc7515-block="block-000947" data-rfc7515-segment="seg-000516">이 값들을 <code>BASE64URL(UTF8(JWS Protected Header)) || '.' ||
+   BASE64URL(JWS Payload)</code>과 같이 결합하면 다음 문자열이 나온다(줄바꿈은 보기 쉽게 표시하기 위한 것일 뿐이다):</p><pre data-rfc7515-example="true" id="source-block-000949">     eyJhbGciOiJFUzI1NiJ9
+     .
+     eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFt
+     cGxlLmNvbS9pc19yb290Ijp0cnVlfQ
+</pre><p data-rfc7515-block="block-000951" data-rfc7515-segment="seg-000517">이렇게 얻은 JWS Signing Input 값은 위 문자열을 ASCII로 표현한 것으로, 아래 옥텟 시퀀스와 같다:</p><pre data-rfc7515-example="true" id="source-block-000953">   [101, 121, 74, 104, 98, 71, 99, 105, 79, 105, 74, 70, 85, 122, 73,
+   49, 78, 105, 74, 57, 46, 101, 121, 74, 112, 99, 51, 77, 105, 79, 105,
+   74, 113, 98, 50, 85, 105, 76, 65, 48, 75, 73, 67, 74, 108, 101, 72,
+   65, 105, 79, 106, 69, 122, 77, 68, 65, 52, 77, 84, 107, 122, 79, 68,
+   65, 115, 68, 81, 111, 103, 73, 109, 104, 48, 100, 72, 65, 54, 76,
+   121, 57, 108, 101, 71, 70, 116, 99, 71, 120, 108, 76, 109, 78, 118,
+   98, 83, 57, 112, 99, 49, 57, 121, 98, 50, 57, 48, 73, 106, 112, 48,
+   99, 110, 86, 108, 102, 81]
+</pre><p data-rfc7515-block="block-000955" data-rfc7515-segment="seg-000518">이 예시에서는 아래에 JSON Web Key [JWK] 형식으로 나타낸 타원 곡선 키를 사용한다:</p><pre data-rfc7515-example="true" id="source-block-000957">     {"kty":"EC",
+      "crv":"P-256",
+      "x":"f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU",
+      "y":"x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0",
+      "d":"jpsQnnGQmL-YBIffH1136cspYG6-0iY7X1fCE9-E9LI"
+     }
+</pre><p><span data-rfc7515-block="block-000959" data-rfc7515-segment="seg-000519">이어서 Elliptic Curve Digital Signature Algorithm (ECDSA)의 비공개 성분 d를 ECDSA 서명 함수에 전달한다. 이 함수는 곡선 유형인 P-256, 해시 유형인 SHA-256, JWS Signing Input도 입력으로 받는다. Digital Signature의 결과는</span> <span data-rfc7515-block="block-000963" data-rfc7515-segment="seg-000520">Elliptic Curve (EC) 위의 점 (R, S)이며, 여기서 R과 S는 부호 없는 정수다. 이 예시의 R과 S 값을 각각 빅엔디언 정수를 나타내는 옥텟 시퀀스로 쓰면 다음과 같다:</span></p><pre data-rfc7515-example="true" id="source-block-000965">   +--------+----------------------------------------------------------+
+   | Result | Value                                                    |
+   | Name   |                                                          |
+   +--------+----------------------------------------------------------+
+   | R      | [14, 209, 33, 83, 121, 99, 108, 72, 60, 47, 127, 21, 88, |
+   |        | 7, 212, 2, 163, 178, 40, 3, 58, 249, 124, 126, 23, 129,  |
+   |        | 154, 195, 22, 158, 166, 101]                             |
+   | S      | [197, 10, 7, 211, 140, 60, 112, 229, 216, 241, 45, 175,  |
+   |        | 8, 74, 84, 128, 166, 101, 144, 197, 242, 147, 80, 154,   |
+   |        | 143, 63, 127, 138, 131, 163, 84, 213]                    |
+   +--------+----------------------------------------------------------+
+</pre><p data-rfc7515-block="block-000967" data-rfc7515-segment="seg-000521">JWS Signature는 R || S 값이다. 이 서명을 BASE64URL(JWS Signature)로 인코딩하면 다음 값이 나온다(줄바꿈은 보기 쉽게 표시하기 위한 것일 뿐이다):</p><pre data-rfc7515-example="true" id="source-block-000969">     DtEhU3ljbEg8L38VWAfUAqOyKAM6-Xx-F4GawxaepmXFCgfTjDxw5djxLa8ISlSA
+     pmWQxfKTUJqPP3-Kg6NU1Q
+</pre><p data-rfc7515-block="block-000971" data-rfc7515-segment="seg-000522">이 값들을 Header.Payload.Signature 순서로 놓고 각 부분 사이에 마침표('.')를 넣어 연결하면 JWS Compact Serialization을 사용한 다음의 완전한 JWS 표현이 된다(줄바꿈은 보기 쉽게 표시하기 위한 것일 뿐이다):</p><pre data-rfc7515-example="true" id="source-block-000973">     eyJhbGciOiJFUzI1NiJ9
+     .
+     eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFt
+     cGxlLmNvbS9pc19yb290Ijp0cnVlfQ
+     .
+     DtEhU3ljbEg8L38VWAfUAqOyKAM6-Xx-F4GawxaepmXFCgfTjDxw5djxLa8ISlSA
+     pmWQxfKTUJqPP3-Kg6NU1Q
+</pre><h4 data-rfc7515-block="block-000975" data-rfc7515-segment="seg-000523" id="appendix-A.3.2">A.3.2. 검증</h4><p data-rfc7515-block="block-000977" data-rfc7515-segment="seg-000524">"alg" Header Parameter의 값이 "ES256"이므로 JWS Signature에 담긴 ECDSA P-256 SHA-256 Digital Signature를 검증한다.</p><p><span data-rfc7515-block="block-000979" data-rfc7515-segment="seg-000525">JWS Signature를 검증하는 방법은 앞선 예시들과 조금 다르다. JWS 표현에 인코딩된 값을 base64url로 디코딩해 얻은 JWS Signature는 64개 옥텟으로 이루어져 있다. 이를 각각 32개 옥텟으로 이루어진 두 시퀀스로 나누어야 한다. 첫 번째 시퀀스는 R을, 두 번째는 S를 나타낸다. 그런 다음 public key (x, y), 서명 (R, S), JWS Signing Input(JWS Compact Serialization 표현의 처음부터</span> <span data-rfc7515-block="block-000983" data-rfc7515-segment="seg-000526">두 번째 마침표 직전까지의 부분 문자열)을 P-256 곡선과 SHA-256 해시 함수를 사용하도록 설정한 ECDSA 서명 검증기에 전달한다.</span></p><h3 data-rfc7515-block="block-000985" data-rfc7515-segment="seg-000527" id="appendix-A.4">A.4. ECDSA P-521 SHA-512를 사용한 JWS 예시</h3><h4 data-rfc7515-block="block-000987" data-rfc7515-segment="seg-000528" id="appendix-A.4.1">A.4.1. 인코딩</h4><p data-rfc7515-block="block-000989" data-rfc7515-segment="seg-000529">앞선 예시와 다른 ECDSA 곡선과 해시 함수를 사용하므로 이 예시의 JWS Protected Header도 앞선 예시와 다르다. 이 예시에서 사용한 JWS Protected Header는 다음과 같다:</p><pre data-rfc7515-example="true" id="source-block-000991">     {"alg":"ES512"}
+</pre><p data-rfc7515-block="block-000993" data-rfc7515-segment="seg-000530">이 예시에서 UTF8(JWS Protected Header)를 나타내는 옥텟을 JSON 배열 표기법으로 쓰면 다음과 같다:</p><pre data-rfc7515-example="true" id="source-block-000995">   [123, 34, 97, 108, 103, 34, 58, 34, 69, 83, 53, 49, 50, 34, 125]
+</pre><p data-rfc7515-block="block-000997" data-rfc7515-segment="seg-000531">이 JWS Protected Header를 <code>BASE64URL(UTF8(JWS Protected
+   Header))</code>으로 인코딩하면 다음 값이 나온다:</p><pre data-rfc7515-example="true" id="source-block-000999">     eyJhbGciOiJFUzUxMiJ9
+</pre><p data-rfc7515-block="block-001001" data-rfc7515-segment="seg-000532">이 예시에서 사용하는 JWS Payload는 ASCII 문자열 "Payload"다. 이 문자열의 표현은 다음과 같은 옥텟 시퀀스다:</p><pre data-rfc7515-example="true" id="source-block-001003">   [80, 97, 121, 108, 111, 97, 100]
+</pre><p data-rfc7515-block="block-001005" data-rfc7515-segment="seg-000533">이 JWS Payload를 BASE64URL(JWS Payload)로 인코딩하면 다음 값이 나온다:</p><pre data-rfc7515-example="true" id="source-block-001007">     UGF5bG9hZA
+</pre><p data-rfc7515-block="block-001009" data-rfc7515-segment="seg-000534">이 값들을 <code>BASE64URL(UTF8(JWS Protected Header)) || '.' ||
+   BASE64URL(JWS Payload)</code>과 같이 결합하면 다음 문자열이 나온다:</p><pre data-rfc7515-example="true" id="source-block-001011">     eyJhbGciOiJFUzUxMiJ9.UGF5bG9hZA
+</pre><p data-rfc7515-block="block-001013" data-rfc7515-segment="seg-000535">이렇게 얻은 JWS Signing Input 값은 위 문자열을 ASCII로 표현한 것으로, 아래 옥텟 시퀀스와 같다:</p><pre data-rfc7515-example="true" id="source-block-001015">   [101, 121, 74, 104, 98, 71, 99, 105, 79, 105, 74, 70, 85, 122, 85,
+   120, 77, 105, 74, 57, 46, 85, 71, 70, 53, 98, 71, 57, 104, 90, 65]
+</pre><p data-rfc7515-block="block-001019" data-rfc7515-segment="seg-000536">이 예시에서는 아래에 JSON Web Key [JWK] 형식으로 나타낸 타원 곡선 키를 사용한다(값 안의 줄바꿈은 보기 쉽게 표시하기 위한 것일 뿐이다):</p><pre data-rfc7515-example="true" id="source-block-001021">     {"kty":"EC",
+      "crv":"P-521",
+      "x":"AekpBQ8ST8a8VcfVOTNl353vSrDCLLJXmPk06wTjxrrjcBpXp5EOnYG_
+           NjFZ6OvLFV1jSfS9tsz4qUxcWceqwQGk",
+      "y":"ADSmRA43Z1DSNx_RvcLI87cdL07l6jQyyBXMoxVg_l2Th-x3S1WDhjDl
+           y79ajL4Kkd0AZMaZmh9ubmf63e3kyMj2",
+      "d":"AY5pb7A0UFiB3RELSD64fTLOSV_jazdF7fLYyuTw8lOfRhWg6Y6rUrPA
+           xerEzgdRhajnu0ferB0d53vM9mE15j2C"
+     }
+</pre><p data-rfc7515-block="block-001023" data-rfc7515-segment="seg-000537">이어서 ECDSA의 비공개 성분 d를 ECDSA 서명 함수에 전달한다. 이 함수는 곡선 유형인 P-521, 해시 유형인 SHA-512, JWS Signing Input도 입력으로 받는다. Digital Signature의 결과는 EC 점 (R, S)이며, 여기서 R과 S는 부호 없는 정수다. 이 예시의 R과 S 값을 각각 빅엔디언 정수를 나타내는 옥텟 시퀀스로 쓰면 다음과 같다:</p><pre data-rfc7515-example="true" id="source-block-001025">   +--------+----------------------------------------------------------+
+   | Result | Value                                                    |
+   | Name   |                                                          |
+   +--------+----------------------------------------------------------+
+   | R      | [1, 220, 12, 129, 231, 171, 194, 209, 232, 135, 233,     |
+   |        | 117, 247, 105, 122, 210, 26, 125, 192, 1, 217, 21, 82,   |
+   |        | 91, 45, 240, 255, 83, 19, 34, 239, 71, 48, 157, 147,     |
+   |        | 152, 105, 18, 53, 108, 163, 214, 68, 231, 62, 153, 150,  |
+   |        | 106, 194, 164, 246, 72, 143, 138, 24, 50, 129, 223, 133, |
+   |        | 206, 209, 172, 63, 237, 119, 109]                        |
+   | S      | [0, 111, 6, 105, 44, 5, 41, 208, 128, 61, 152, 40, 92,   |
+   |        | 61, 152, 4, 150, 66, 60, 69, 247, 196, 170, 81, 193,     |
+   |        | 199, 78, 59, 194, 169, 16, 124, 9, 143, 42, 142, 131,    |
+   |        | 48, 206, 238, 34, 175, 83, 203, 220, 159, 3, 107, 155,   |
+   |        | 22, 27, 73, 111, 68, 68, 21, 238, 144, 229, 232, 148,    |
+   |        | 188, 222, 59, 242, 103]                                  |
+   +--------+----------------------------------------------------------+
+</pre><p data-rfc7515-block="block-001027" data-rfc7515-segment="seg-000538">JWS Signature는 R || S 값이다. 이 서명을 BASE64URL(JWS Signature)로 인코딩하면 다음 값이 나온다(줄바꿈은 보기 쉽게 표시하기 위한 것일 뿐이다):</p><pre data-rfc7515-example="true" id="source-block-001029">     AdwMgeerwtHoh-l192l60hp9wAHZFVJbLfD_UxMi70cwnZOYaRI1bKPWROc-mZZq
+     wqT2SI-KGDKB34XO0aw_7XdtAG8GaSwFKdCAPZgoXD2YBJZCPEX3xKpRwcdOO8Kp
+     EHwJjyqOgzDO7iKvU8vcnwNrmxYbSW9ERBXukOXolLzeO_Jn
+</pre><p data-rfc7515-block="block-001033" data-rfc7515-segment="seg-000539">이 값들을 Header.Payload.Signature 순서로 놓고 각 부분 사이에 마침표('.')를 넣어 연결하면 JWS Compact Serialization을 사용한 다음의 완전한 JWS 표현이 된다(줄바꿈은 보기 쉽게 표시하기 위한 것일 뿐이다):</p><pre data-rfc7515-example="true" id="source-block-001035">     eyJhbGciOiJFUzUxMiJ9
+     .
+     UGF5bG9hZA
+     .
+     AdwMgeerwtHoh-l192l60hp9wAHZFVJbLfD_UxMi70cwnZOYaRI1bKPWROc-mZZq
+     wqT2SI-KGDKB34XO0aw_7XdtAG8GaSwFKdCAPZgoXD2YBJZCPEX3xKpRwcdOO8Kp
+     EHwJjyqOgzDO7iKvU8vcnwNrmxYbSW9ERBXukOXolLzeO_Jn
+</pre><h4 data-rfc7515-block="block-001037" data-rfc7515-segment="seg-000540" id="appendix-A.4.2">A.4.2. 검증</h4><p data-rfc7515-block="block-001039" data-rfc7515-segment="seg-000541">"alg" Header Parameter의 값이 "ES512"이므로 JWS Signature에 담긴 ECDSA P-521 SHA-512 Digital Signature를 검증한다.</p><p data-rfc7515-block="block-001041" data-rfc7515-segment="seg-000542">이 JWS Signature를 검증하는 방법은 앞선 예시와 매우 비슷하다. 132개 옥텟으로 이루어진 JWS Signature를 각각 66개 옥텟으로 이루어진 두 시퀀스로 나누어야 한다. 첫 번째 시퀀스는 R을, 두 번째는 S를 나타낸다. 그런 다음 public key (x, y), 서명 (R, S), JWS Signing Input을 P-521 곡선과 SHA-512 해시 함수를 사용하도록 설정한 ECDSA 서명 검증기에 전달한다.</p><h3 data-rfc7515-block="block-001043" data-rfc7515-segment="seg-000543" id="appendix-A.5">A.5. Unsecured JWS 예시</h3><p data-rfc7515-block="block-001045" data-rfc7515-segment="seg-000544">아래 예시의 JWS Protected Header는 인코딩된 객체가 Unsecured JWS임을 명시한다:</p><pre data-rfc7515-example="true" id="source-block-001047">     {"alg":"none"}
+</pre><p data-rfc7515-block="block-001049" data-rfc7515-segment="seg-000545">이 JWS Protected Header를 <code>BASE64URL(UTF8(JWS Protected
+   Header))</code>으로 인코딩하면 다음 값이 나온다:</p><pre data-rfc7515-example="true" id="source-block-001051">     eyJhbGciOiJub25lIn0
+</pre><p data-rfc7515-block="block-001053" data-rfc7515-segment="seg-000546">아래에 나오는 이 예시의 JWS Payload는 앞선 예시들과 같다. 따라서 BASE64URL(JWS Payload) 값도 같으므로 여기서는 다시 계산하지 않는다.</p><pre data-rfc7515-example="true" id="source-block-001055">     {"iss":"joe",
+      "exp":1300819380,
+      "http://example.com/is_root":true}
+</pre><p data-rfc7515-block="block-001057" data-rfc7515-segment="seg-000547">JWS Signature는 빈 옥텟 문자열이고 <code>BASE64URL(JWS
+   Signature)</code>은 빈 문자열이다.</p><p data-rfc7515-block="block-001061" data-rfc7515-segment="seg-000548">이 값들을 Header.Payload.Signature 순서로 놓고 각 부분 사이에 마침표('.')를 넣어 연결하면 JWS Compact Serialization을 사용한 다음의 완전한 JWS 표현이 된다(줄바꿈은 보기 쉽게 표시하기 위한 것일 뿐이다):</p><pre data-rfc7515-example="true" id="source-block-001063">     eyJhbGciOiJub25lIn0
+     .
+     eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFt
+     cGxlLmNvbS9pc19yb290Ijp0cnVlfQ
+     .
+</pre><h3 data-rfc7515-block="block-001065" data-rfc7515-segment="seg-000549" id="appendix-A.6">A.6. 범용 JWS JSON Serialization을 사용한 JWS 예시</h3><p data-rfc7515-block="block-001067" data-rfc7515-segment="seg-000550">이 절에서는 범용 JWS JSON Serialization의 구문을 사용한 예시를 제시한다. 이 예시는 동일한 페이로드에 대해 Digital Signature와 MAC 중 한 종류만 쓰거나 두 종류를 섞어 여러 개를 전달할 수 있음을 보여 준다.</p><p data-rfc7515-block="block-001069" data-rfc7515-segment="seg-000551">이 예시에서 사용하는 JWS Payload는 부록 A.2와 부록 A.3의 예시에서 사용한 것과 같다(줄바꿈은 보기 쉽게 표시하기 위한 것일 뿐이다):</p><pre data-rfc7515-example="true" id="source-block-001071">     eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFt
+     cGxlLmNvbS9pc19yb290Ijp0cnVlfQ
+</pre><p data-rfc7515-block="block-001073" data-rfc7515-segment="seg-000552">이 예제에서는 두 개의 Digital Signature를 사용한다. 첫 번째는 RSASSA-PKCS1-v1_5 SHA-256을, 두 번째는 ECDSA P-256 SHA-256을 사용한다. 첫 번째 서명의 JWS Protected Header와 키는 부록 A.2와 같으므로 JWS Signature 값도 같다. 따라서 여기서는 계산을 반복하지 않는다. 두 번째 서명의 JWS Protected Header와 키는 부록 A.3과 같으므로 JWS Signature 값도 같다. 따라서 이 계산 역시 반복하지 않는다.</p><h4 data-rfc7515-block="block-001075" data-rfc7515-segment="seg-000553" id="appendix-A.6.1">A.6.1. 서명별 JWS Protected Header</h4><p data-rfc7515-block="block-001077" data-rfc7515-segment="seg-000554">첫 번째 서명에 사용한 JWS Protected Header 값은 다음과 같다.</p><pre data-rfc7515-example="true" id="source-block-001079">     {"alg":"RS256"}
+</pre><p data-rfc7515-block="block-001081" data-rfc7515-segment="seg-000555">이 JWS Protected Header를 <code>BASE64URL(UTF8(JWS Protected
+   Header))</code>로 인코딩하면 다음 값을 얻는다.</p><pre data-rfc7515-example="true" id="source-block-001083">     eyJhbGciOiJSUzI1NiJ9
+</pre><p data-rfc7515-block="block-001085" data-rfc7515-segment="seg-000556">두 번째 서명에 사용한 JWS Protected Header 값은 다음과 같다.</p><pre data-rfc7515-example="true" id="source-block-001087">     {"alg":"ES256"}
+</pre><p data-rfc7515-block="block-001091" data-rfc7515-segment="seg-000557">이 JWS Protected Header를 <code>BASE64URL(UTF8(JWS Protected
+   Header))</code>로 인코딩하면 다음 값을 얻는다.</p><pre data-rfc7515-example="true" id="source-block-001093">     eyJhbGciOiJFUzI1NiJ9
+</pre><h4 data-rfc7515-block="block-001095" data-rfc7515-segment="seg-000558" id="appendix-A.6.2">A.6.2. 서명별 JWS Unprotected Header</h4><p data-rfc7515-block="block-001097" data-rfc7515-segment="seg-000559">두 키의 Key ID 값은 각각 해당 서명의 Header Parameter로 제공한다. 이 Key ID를 나타내는 두 JWS Unprotected Header 값은 다음과 같다.</p><pre data-rfc7515-example="true" id="source-block-001099">     {"kid":"2010-12-29"}
+</pre><p data-rfc7515-block="block-001101" data-rfc7515-segment="seg-000560">그리고</p><pre data-rfc7515-example="true" id="source-block-001103">     {"kid":"e9bc097a-ce51-4036-9562-d2ade882db0d"}
+</pre><h4 data-rfc7515-block="block-001105" data-rfc7515-segment="seg-000561" id="appendix-A.6.3">A.6.3. 전체 JOSE Header 값</h4><p data-rfc7515-block="block-001107" data-rfc7515-segment="seg-000562">앞서 제시한 JWS Protected Header 값과 JWS Unprotected Header 값을 조합하면, 첫 번째와 두 번째 서명에 쓰이는 JOSE Header 값은 각각 다음과 같다.</p><pre data-rfc7515-example="true" id="source-block-001109">     {"alg":"RS256",
+      "kid":"2010-12-29"}
+</pre><p data-rfc7515-block="block-001111" data-rfc7515-segment="seg-000563">그리고</p><pre data-rfc7515-example="true" id="source-block-001113">     {"alg":"ES256",
+      "kid":"e9bc097a-ce51-4036-9562-d2ade882db0d"}
+</pre><h4 data-rfc7515-block="block-001117" data-rfc7515-segment="seg-000564" id="appendix-A.6.4">A.6.4. 전체 JWS JSON Serialization 표현</h4><p data-rfc7515-block="block-001119" data-rfc7515-segment="seg-000565">이 값들의 전체 JWS JSON Serialization은 다음과 같다. 값 안의 줄바꿈은 표시용일 뿐이다.</p><pre data-rfc7515-example="true" id="source-block-001121">     {
+      "payload":
+       "eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGF
+        tcGxlLmNvbS9pc19yb290Ijp0cnVlfQ",
+      "signatures":[
+       {"protected":"eyJhbGciOiJSUzI1NiJ9",
+        "header":
+         {"kid":"2010-12-29"},
+        "signature":
+         "cC4hiUPoj9Eetdgtv3hF80EGrhuB__dzERat0XF9g2VtQgr9PJbu3XOiZj5RZ
+          mh7AAuHIm4Bh-0Qc_lF5YKt_O8W2Fp5jujGbds9uJdbF9CUAr7t1dnZcAcQjb
+          KBYNX4BAynRFdiuB--f_nZLgrnbyTyWzO75vRK5h6xBArLIARNPvkSjtQBMHl
+          b1L07Qe7K0GarZRmB_eSN9383LcOLn6_dO--xi12jzDwusC-eOkHWEsqtFZES
+          c6BfI7noOPqvhJ1phCnvWh6IeYI2w9QOYEUipUTI8np6LbgGY9Fs98rqVt5AX
+          LIhWkWywlVmtVrBp0igcN_IoypGlUPQGe77Rw"},
+       {"protected":"eyJhbGciOiJFUzI1NiJ9",
+        "header":
+         {"kid":"e9bc097a-ce51-4036-9562-d2ade882db0d"},
+        "signature":
+         "DtEhU3ljbEg8L38VWAfUAqOyKAM6-Xx-F4GawxaepmXFCgfTjDxw5djxLa8IS
+          lSApmWQxfKTUJqPP3-Kg6NU1Q"}]
+     }
+</pre><h3 data-rfc7515-block="block-001125" data-rfc7515-segment="seg-000566" id="appendix-A.7">A.7. 평탄화 JWS JSON Serialization을 사용하는 JWS 예제</h3><p data-rfc7515-block="block-001127" data-rfc7515-segment="seg-000567">이 절에서는 평탄화 JWS JSON Serialization 구문을 사용하는 예를 제시한다. 이 예제는 하나의 Digital Signature 또는 MAC을 평탄화된 JSON 구조로 전달할 수 있음을 보여 준다.</p><p data-rfc7515-block="block-001129" data-rfc7515-segment="seg-000568">이 예제의 값은 부록 A.6 예제의 두 번째 서명에 사용한 값과 같다.</p><p data-rfc7515-block="block-001131" data-rfc7515-segment="seg-000569">이 값들의 전체 JWS JSON Serialization은 다음과 같다. 값 안의 줄바꿈은 표시용일 뿐이다.</p><pre data-rfc7515-example="true" id="source-block-001133">     {
+      "payload":
+       "eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGF
+        tcGxlLmNvbS9pc19yb290Ijp0cnVlfQ",
+      "protected":"eyJhbGciOiJFUzI1NiJ9",
+      "header":
+       {"kid":"e9bc097a-ce51-4036-9562-d2ade882db0d"},
+      "signature":
+       "DtEhU3ljbEg8L38VWAfUAqOyKAM6-Xx-F4GawxaepmXFCgfTjDxw5djxLa8IS
+        lSApmWQxfKTUJqPP3-Kg6NU1Q"
+     }
+</pre><h2 data-rfc7515-block="block-001137" data-rfc7515-segment="seg-000570" id="appendix-B"><span>부록 B. "x5c"(X.509 인증서 체인) 예제</span></h2><p data-rfc7515-block="block-001139" data-rfc7515-segment="seg-000571">아래 JSON 배열은 4.1.6절에 따라 "x5c"(X.509 인증서 체인) Header Parameter의 값으로 사용할 수 있는 인증서 체인의 예다. 값 안의 줄바꿈은 표시용일 뿐이다.</p><pre data-rfc7515-example="true" id="source-block-001141">     ["MIIE3jCCA8agAwIBAgICAwEwDQYJKoZIhvcNAQEFBQAwYzELMAkGA1UEBhMCVVM
+       xITAfBgNVBAoTGFRoZSBHbyBEYWRkeSBHcm91cCwgSW5jLjExMC8GA1UECxMoR2
+       8gRGFkZHkgQ2xhc3MgMiBDZXJ0aWZpY2F0aW9uIEF1dGhvcml0eTAeFw0wNjExM
+       TYwMTU0MzdaFw0yNjExMTYwMTU0MzdaMIHKMQswCQYDVQQGEwJVUzEQMA4GA1UE
+       CBMHQXJpem9uYTETMBEGA1UEBxMKU2NvdHRzZGFsZTEaMBgGA1UEChMRR29EYWR
+       keS5jb20sIEluYy4xMzAxBgNVBAsTKmh0dHA6Ly9jZXJ0aWZpY2F0ZXMuZ29kYW
+       RkeS5jb20vcmVwb3NpdG9yeTEwMC4GA1UEAxMnR28gRGFkZHkgU2VjdXJlIENlc
+       nRpZmljYXRpb24gQXV0aG9yaXR5MREwDwYDVQQFEwgwNzk2OTI4NzCCASIwDQYJ
+       KoZIhvcNAQEBBQADggEPADCCAQoCggEBAMQt1RWMnCZM7DI161+4WQFapmGBWTt
+       wY6vj3D3HKrjJM9N55DrtPDAjhI6zMBS2sofDPZVUBJ7fmd0LJR4h3mUpfjWoqV
+       Tr9vcyOdQmVZWt7/v+WIbXnvQAjYwqDL1CBM6nPwT27oDyqu9SoWlm2r4arV3aL
+       GbqGmu75RpRSgAvSMeYddi5Kcju+GZtCpyz8/x4fKL4o/K1w/O5epHBp+YlLpyo
+       7RJlbmr2EkRTcDCVw5wrWCs9CHRK8r5RsL+H0EwnWGu1NcWdrxcx+AuP7q2BNgW
+       JCJjPOq8lh8BJ6qf9Z/dFjpfMFDniNoW1fho3/Rb2cRGadDAW/hOUoz+EDU8CAw
+       EAAaOCATIwggEuMB0GA1UdDgQWBBT9rGEyk2xF1uLuhV+auud2mWjM5zAfBgNVH
+       SMEGDAWgBTSxLDSkdRMEXGzYcs9of7dqGrU4zASBgNVHRMBAf8ECDAGAQH/AgEA
+       MDMGCCsGAQUFBwEBBCcwJTAjBggrBgEFBQcwAYYXaHR0cDovL29jc3AuZ29kYWR
+       keS5jb20wRgYDVR0fBD8wPTA7oDmgN4Y1aHR0cDovL2NlcnRpZmljYXRlcy5nb2
+       RhZGR5LmNvbS9yZXBvc2l0b3J5L2dkcm9vdC5jcmwwSwYDVR0gBEQwQjBABgRVH
+       SAAMDgwNgYIKwYBBQUHAgEWKmh0dHA6Ly9jZXJ0aWZpY2F0ZXMuZ29kYWRkeS5j
+       b20vcmVwb3NpdG9yeTAOBgNVHQ8BAf8EBAMCAQYwDQYJKoZIhvcNAQEFBQADggE
+       BANKGwOy9+aG2Z+5mC6IGOgRQjhVyrEp0lVPLN8tESe8HkGsz2ZbwlFalEzAFPI
+       UyIXvJxwqoJKSQ3kbTJSMUA2fCENZvD117esyfxVgqwcSeIaha86ykRvOe5GPLL
+       5CkKSkB2XIsKd83ASe8T+5o0yGPwLPk9Qnt0hCqU7S+8MxZC9Y7lhyVJEnfzuz9
+       p0iRFEUOOjZv2kWzRaJBydTXRE4+uXR21aITVSzGh6O1mawGhId/dQb8vxRMDsx
+       uxN89txJx9OjxUUAiKEngHUuHqDTMBqLdElrRhjZkAzVvb3du6/KFUJheqwNTrZ
+       EjYx8WnM25sgVjOuH0aBsXBTWVU+4=",
+      "MIIE+zCCBGSgAwIBAgICAQ0wDQYJKoZIhvcNAQEFBQAwgbsxJDAiBgNVBAcTG1Z
+       hbGlDZXJ0IFZhbGlkYXRpb24gTmV0d29yazEXMBUGA1UEChMOVmFsaUNlcnQsIE
+       luYy4xNTAzBgNVBAsTLFZhbGlDZXJ0IENsYXNzIDIgUG9saWN5IFZhbGlkYXRpb
+       24gQXV0aG9yaXR5MSEwHwYDVQQDExhodHRwOi8vd3d3LnZhbGljZXJ0LmNvbS8x
+       IDAeBgkqhkiG9w0BCQEWEWluZm9AdmFsaWNlcnQuY29tMB4XDTA0MDYyOTE3MDY
+       yMFoXDTI0MDYyOTE3MDYyMFowYzELMAkGA1UEBhMCVVMxITAfBgNVBAoTGFRoZS
+       BHbyBEYWRkeSBHcm91cCwgSW5jLjExMC8GA1UECxMoR28gRGFkZHkgQ2xhc3MgM
+       iBDZXJ0aWZpY2F0aW9uIEF1dGhvcml0eTCCASAwDQYJKoZIhvcNAQEBBQADggEN
+       ADCCAQgCggEBAN6d1+pXGEmhW+vXX0iG6r7d/+TvZxz0ZWizV3GgXne77ZtJ6XC
+       APVYYYwhv2vLM0D9/AlQiVBDYsoHUwHU9S3/Hd8M+eKsaA7Ugay9qK7HFiH7Eux
+       6wwdhFJ2+qN1j3hybX2C32qRe3H3I2TqYXP2WYktsqbl2i/ojgC95/5Y0V4evLO
+       tXiEqITLdiOr18SPaAIBQi2XKVlOARFmR6jYGB0xUGlcmIbYsUfb18aQr4CUWWo
+       riMYavx4A6lNf4DD+qta/KFApMoZFv6yyO9ecw3ud72a9nmYvLEHZ6IVDd2gWMZ
+       Eewo+YihfukEHU1jPEX44dMX4/7VpkI+EdOqXG68CAQOjggHhMIIB3TAdBgNVHQ
+</pre><pre data-rfc7515-example="true" id="source-block-001145">       4EFgQU0sSw0pHUTBFxs2HLPaH+3ahq1OMwgdIGA1UdIwSByjCBx6GBwaSBvjCBu
+       zEkMCIGA1UEBxMbVmFsaUNlcnQgVmFsaWRhdGlvbiBOZXR3b3JrMRcwFQYDVQQK
+       Ew5WYWxpQ2VydCwgSW5jLjE1MDMGA1UECxMsVmFsaUNlcnQgQ2xhc3MgMiBQb2x
+       pY3kgVmFsaWRhdGlvbiBBdXRob3JpdHkxITAfBgNVBAMTGGh0dHA6Ly93d3cudm
+       FsaWNlcnQuY29tLzEgMB4GCSqGSIb3DQEJARYRaW5mb0B2YWxpY2VydC5jb22CA
+       QEwDwYDVR0TAQH/BAUwAwEB/zAzBggrBgEFBQcBAQQnMCUwIwYIKwYBBQUHMAGG
+       F2h0dHA6Ly9vY3NwLmdvZGFkZHkuY29tMEQGA1UdHwQ9MDswOaA3oDWGM2h0dHA
+       6Ly9jZXJ0aWZpY2F0ZXMuZ29kYWRkeS5jb20vcmVwb3NpdG9yeS9yb290LmNybD
+       BLBgNVHSAERDBCMEAGBFUdIAAwODA2BggrBgEFBQcCARYqaHR0cDovL2NlcnRpZ
+       mljYXRlcy5nb2RhZGR5LmNvbS9yZXBvc2l0b3J5MA4GA1UdDwEB/wQEAwIBBjAN
+       BgkqhkiG9w0BAQUFAAOBgQC1QPmnHfbq/qQaQlpE9xXUhUaJwL6e4+PrxeNYiY+
+       Sn1eocSxI0YGyeR+sBjUZsE4OWBsUs5iB0QQeyAfJg594RAoYC5jcdnplDQ1tgM
+       QLARzLrUc+cb53S8wGd9D0VmsfSxOaFIqII6hR8INMqzW/Rn453HWkrugp++85j
+       09VZw==",
+      "MIIC5zCCAlACAQEwDQYJKoZIhvcNAQEFBQAwgbsxJDAiBgNVBAcTG1ZhbGlDZXJ
+       0IFZhbGlkYXRpb24gTmV0d29yazEXMBUGA1UEChMOVmFsaUNlcnQsIEluYy4xNT
+       AzBgNVBAsTLFZhbGlDZXJ0IENsYXNzIDIgUG9saWN5IFZhbGlkYXRpb24gQXV0a
+       G9yaXR5MSEwHwYDVQQDExhodHRwOi8vd3d3LnZhbGljZXJ0LmNvbS8xIDAeBgkq
+       hkiG9w0BCQEWEWluZm9AdmFsaWNlcnQuY29tMB4XDTk5MDYyNjAwMTk1NFoXDTE
+       5MDYyNjAwMTk1NFowgbsxJDAiBgNVBAcTG1ZhbGlDZXJ0IFZhbGlkYXRpb24gTm
+       V0d29yazEXMBUGA1UEChMOVmFsaUNlcnQsIEluYy4xNTAzBgNVBAsTLFZhbGlDZ
+       XJ0IENsYXNzIDIgUG9saWN5IFZhbGlkYXRpb24gQXV0aG9yaXR5MSEwHwYDVQQD
+       ExhodHRwOi8vd3d3LnZhbGljZXJ0LmNvbS8xIDAeBgkqhkiG9w0BCQEWEWluZm9
+       AdmFsaWNlcnQuY29tMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDOOnHK5a
+       vIWZJV16vYdA757tn2VUdZZUcOBVXc65g2PFxTXdMwzzjsvUGJ7SVCCSRrCl6zf
+       N1SLUzm1NZ9WlmpZdRJEy0kTRxQb7XBhVQ7/nHk01xC+YDgkRoKWzk2Z/M/VXwb
+       P7RfZHM047QSv4dk+NoS/zcnwbNDu+97bi5p9wIDAQABMA0GCSqGSIb3DQEBBQU
+       AA4GBADt/UG9vUJSZSWI4OB9L+KXIPqeCgfYrx+jFzug6EILLGACOTb2oWH+heQ
+       C1u+mNr0HZDzTuIYEZoDJJKPTEjlbVUjP9UNV+mWwD5MlM/Mtsq2azSiGM5bUMM
+       j4QssxsodyamEwCW/POuZ6lcg5Ktz885hZo+L7tdEy8W9ViH0Pd"]
+</pre><h2 data-rfc7515-block="block-001149" data-rfc7515-segment="seg-000572" id="appendix-C"><span>부록 C. 패딩 없는 base64url 인코딩 구현 참고 사항</span></h2><p data-rfc7515-block="block-001151" data-rfc7515-segment="seg-000573">이 부록에서는 패딩을 사용하는 표준 base64 인코딩·디코딩 함수를 바탕으로 패딩 없는 base64url 인코딩·디코딩 함수를 구현하는 방법을 설명한다.</p><p data-rfc7515-block="block-001153" data-rfc7515-segment="seg-000574">구체적인 예로, 이 함수들을 구현한 C# 코드를 아래에 제시한다. 다른 언어에서도 비슷한 코드를 사용할 수 있다.</p><pre data-rfc7515-example="true" id="source-block-001155">     static string base64urlencode(byte [] arg)
+     {
+       string s = Convert.ToBase64String(arg); // Regular base64 encoder
+       s = s.Split('=')[0]; // Remove any trailing '='s
+       s = s.Replace('+', '-'); // 62nd char of encoding
+       s = s.Replace('/', '_'); // 63rd char of encoding
+       return s;
+     }
+</pre><pre data-rfc7515-example="true" id="source-block-001157">     static byte [] base64urldecode(string arg)
+     {
+       string s = arg;
+       s = s.Replace('-', '+'); // 62nd char of encoding
+       s = s.Replace('_', '/'); // 63rd char of encoding
+       switch (s.Length % 4) // Pad with trailing '='s
+       {
+         case 0: break; // No pad chars in this case
+         case 2: s += "=="; break; // Two pad chars
+         case 3: s += "="; break; // One pad char
+         default: throw new System.Exception(
+           "Illegal base64url string!");
+       }
+       return Convert.FromBase64String(s); // Standard base64 decoder
+     }
+</pre><p data-rfc7515-block="block-001159" data-rfc7515-segment="seg-000575">위 코드 예제에서 보듯이, 패딩 없이 base64url로 인코딩한 문자열을 패딩이 있는 형태로 바꾸기 위해 끝에 붙여야 할 패딩 문자 '='의 개수는 인코딩된 문자열의 길이만으로 결정된다. 구체적으로 길이를 4로 나눈 나머지가 0이면 패딩을 추가하지 않고, 2이면 '=' 두 개를, 3이면 '=' 한 개를 추가한다. 나머지가 1이면 입력 형식이 잘못된 것이다.</p><p data-rfc7515-block="block-001163" data-rfc7515-segment="seg-000576">인코딩 전후의 값이 어떻게 대응하는지 보여 주는 예를 아래에 제시한다. 아래의 옥텟 시퀀스를 인코딩하면 함께 제시된 문자열이 되고, 그 문자열을 디코딩하면 원래의 옥텟 시퀀스가 복원된다.</p><pre data-rfc7515-example="true" id="source-block-001165">   3 236 255 224 193
+   A-z_4ME
+</pre><h2 data-rfc7515-block="block-001167" data-rfc7515-segment="seg-000577" id="appendix-D"><span>부록 D. 키 선택 참고 사항</span></h2><p data-rfc7515-block="block-001169" data-rfc7515-segment="seg-000578">이 부록에서는 JWS의 Digital Signature나 MAC을 검증할 키 또는 JWE를 복호화할 키를 선택하는 데 사용할 수 있는 알고리즘을 설명한다. 하나의 알고리즘으로 한정하지 않는 이유는 상황에 따라 모든 출처에서 키를 가져오지는 않고, 키를 시도하는 순서가 달라질 수 있으며, 수집한 키를 모두 시도하지 않을 때도 있기 때문이다. 따라서 애플리케이션의 사용 맥락에 따라 서로 다른 알고리즘이 쓰인다.</p><p data-rfc7515-block="block-001171" data-rfc7515-segment="seg-000579">아래 단계는 설명을 위한 예시일 뿐이다. 개별 애플리케이션은 다른 알고리즘을 사용하거나 일부 단계의 순서를 바꿀 수 있으며, 실제로 그럴 가능성도 높다. 애플리케이션의 용도에 맞춰 키 선택 방식이 한두 가지로 정해질 수 있으므로, 개별 애플리케이션에는 사용할 키를 결정하는 훨씬 단순한 방법이 있는 경우가 많다. 이 부록은 키의 위치를 찾는 방법에 관한 6절의 규범적 내용을 보완한다.</p><p data-rfc7515-block="block-001173" data-rfc7515-segment="seg-000580">이 알고리즘에는 다음 단계가 포함된다. 단계의 순서는 자유로우며, 각 단계를 서로 분리해 수행할 필요도 없다. 예를 들어 모든 키를 수집한 다음 하나씩 시도할 필요 없이 키를 찾는 즉시 사용해 볼 수 있다.</p><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-001175" data-rfc7515-segment="seg-000581"><code>   1.</code> 사용할 수 있는 후보 키를 모은다. 키의 출처로는 다음이 있을 수 있다.</p><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-001177" data-rfc7515-segment="seg-000582"><code>       *</code> 사용 중인 애플리케이션 프로토콜이 제공하는 키.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-001179" data-rfc7515-segment="seg-000583"><code>       *</code> "jku"(JWK Set URL) Header Parameter가 가리키는 키.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-001181" data-rfc7515-segment="seg-000584"><code>       *</code> "jwk"(JSON Web Key) Header Parameter가 제공하는 키.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-001183" data-rfc7515-segment="seg-000585"><code>       *</code> "x5u"(X.509 URL) Header Parameter가 가리키는 키.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-001185" data-rfc7515-segment="seg-000586"><code>       *</code> "x5c"(X.509 인증서 체인) Header Parameter가 제공하는 키.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-001187" data-rfc7515-segment="seg-000587"><code>       *</code> 애플리케이션이 이용할 수 있는 그 밖의 적합한 키.</p></div></div></div></div><p data-rfc7515-block="block-001191" data-rfc7515-segment="seg-000588">여러 출처에서 키를 수집하고 시도하는 순서는 대체로 애플리케이션에 따라 다르다. 예를 들어 로컬 캐시처럼 한 부류에 속하는 위치에서 얻은 키를 모두 시도하고 나서야 다른 위치의 키를 수집하고 시도하는 경우가 많다.</p><div class="st-structured-list" role="list"><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-001193" data-rfc7515-segment="seg-000589"><code>   2.</code> 수집한 키를 필터링한다. 예를 들어 일부 애플리케이션은 "kid"(Key ID) 또는 "x5t"(X.509 인증서 SHA-1 thumbprint) 매개변수가 가리키는 키만 사용한다. 애플리케이션이 JWK의 "alg"(알고리즘), "use"(public key 용도) 또는 "key_ops"(키 연산) 매개변수를 사용한다면, 해당 매개변수 값이 적절하지 않은 키는 제외한다. 그 밖의 특정 멤버 값을 가진 키를 포함하거나 제외하도록 애플리케이션별로 필터링할 수도 있다. 필터링을 전혀 적용하지 않는 애플리케이션도 있다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-001195" data-rfc7515-segment="seg-000590"><code>   3.</code> 수집한 키의 순서를 정한다. 예를 들어 "kid"(Key ID) 또는 "x5t"(X.509 인증서 SHA-1 thumbprint) 매개변수가 가리키는 키는 두 값이 모두 없는 키보다 먼저 시도할 수 있다. 마찬가지로 특정 멤버 값을 가진 키를 다른 멤버 값을 가진 키보다 앞에 둘 수 있다. 순서를 별도로 정하지 않는 애플리케이션도 있다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-001197" data-rfc7515-segment="seg-000591"><code>   4.</code> 키를 신뢰할 수 있는지 판단한다. 애플리케이션의 신뢰 기준을 충족하지 않는 키로 생성한 서명은 받아들이지 않는다. 판단 기준에는 키의 출처, URL에서 가져온 키의 경우 TLS 인증서 검증에 성공했는지 여부, X.509 인증서에 포함된 키의 경우 해당 키를 뒷받침하는 인증서 체인이 유효한지 여부, 그리고 애플리케이션이 알고 있는 그 밖의 정보 등이 포함될 수 있다. 기준은 이 예에 한정되지 않는다.</p></div><div class="st-structured-item" role="listitem"><p data-rfc7515-block="block-001199" data-rfc7515-segment="seg-000592"><code>   5.</code> 수집한 키의 일부 또는 전부를 사용해 JWS의 서명이나 MAC을 검증하거나 JWE를 복호화해 본다. 이때 사용하는 키에는 필터링이나 순서 지정 중 하나 또는 둘 다 적용되었을 수 있다. 시도할 키의 수에 제한을 둘 수도 있다. 대개 검증이나 복호화에 성공하면 이 절차를 종료한다.</p></div></div><p data-rfc7515-block="block-001201" data-rfc7515-segment="seg-000593">일부 애플리케이션에서는 키를 신뢰할지 판단하기 전에 먼저 서명 또는 MAC을 검증하는 것이 합리적이다. 검증에 실패한 키에 대해서는 신뢰 여부를 판단할 필요가 없기 때문이다.</p><h2 data-rfc7515-block="block-001205" data-rfc7515-segment="seg-000594" id="appendix-E"><span>부록 E. "crit" Header Parameter의 거부 테스트 사례</span></h2><p data-rfc7515-block="block-001207" data-rfc7515-segment="seg-000595">규격을 준수하는 구현은 인식하지 못하거나 처리할 수 없는 필수 확장(critical extension)이 포함된 입력을 반드시 거부해야 한다. 아래 JWS는 구현이 인식하지 못하는 확장 Header Parameter 이름 "<code>http://example.invalid/
+   UNDEFINED</code>"을 사용하므로 모든 구현이 반드시 거부해야 한다. 이와 마찬가지로 "http://example.invalid/UNDEFINED" 값 대신 해당 구현이 인식하지 못하는 다른 Header Parameter 이름을 사용한 유사 입력도 반드시 거부해야 한다.</p><p data-rfc7515-block="block-001209" data-rfc7515-segment="seg-000596">이 JWS의 JWS Protected Header 값은 다음과 같다.</p><pre data-rfc7515-example="true" id="source-block-001211">     {"alg":"none",
+      "crit":["http://example.invalid/UNDEFINED"],
+      "http://example.invalid/UNDEFINED":true
+     }
+</pre><p data-rfc7515-block="block-001213" data-rfc7515-segment="seg-000597">반드시 거부해야 하는 전체 JWS는 다음과 같다. 줄바꿈은 표시용일 뿐이다.</p><pre data-rfc7515-example="true" id="source-block-001215">     eyJhbGciOiJub25lIiwNCiAiY3JpdCI6WyJodHRwOi8vZXhhbXBsZS5jb20vVU5ERU
+     ZJTkVEIl0sDQogImh0dHA6Ly9leGFtcGxlLmNvbS9VTkRFRklORUQiOnRydWUNCn0.
+     RkFJTA.
+</pre><h2 data-rfc7515-block="block-001217" data-rfc7515-segment="seg-000598" id="appendix-F"><span>부록 F. 분리된 콘텐츠</span></h2><p data-rfc7515-block="block-001219" data-rfc7515-segment="seg-000599">상황에 따라 JWS 자체에 포함되지 않은 콘텐츠의 무결성을 보호하는 것이 유용하다. 한 가지 방법은 콘텐츠의 표현을 JWS Payload로 삼아 평소와 같이 JWS를 만든 뒤, 그 JWS에서 JWS Payload 표현을 제거하고 원래 JWS 대신 이렇게 수정한 객체를 수신자에게 보내는 것이다. JWS Compact Serialization을 사용할 때는 두 번째 필드(BASE64URL(JWS Payload)를 담는 필드)의 값을 빈 문자열로 바꾼다. JWS JSON Serialization을 사용할 때는 "payload" 멤버를 삭제한다. 이 방법은 수신자가 JWS에 사용된 JWS Payload를 정확히 복원할 수 있음을 전제로 한다. 수신자는 수정된 객체에 JWS Payload 표현을 다시 넣어 JWS를 재구성한 다음, 그 JWS를 평소와 같이 사용한다. 애플리케이션은 표준 JWS 라이브러리의 입력과 출력을 수정해 이 방법을 사용할 수 있으므로, 라이브러리가 이 방식을 별도로 지원할 필요는 없다.</p><h2 data-rfc7515-block="block-001223" data-rfc7515-segment="seg-000600" id="acknowledgements"><span>감사의 말</span></h2><p data-rfc7515-block="block-001225" data-rfc7515-segment="seg-000601">Magic Signatures [MagicSignatures], JSON Simple Sign [JSS], Canvas Applications [CanvasApp]는 앞서 JSON 콘텐츠에 서명하는 방안을 탐구했으며, 세 작업 모두 이 문서에 영향을 주었다.</p><p data-rfc7515-block="block-001227" data-rfc7515-segment="seg-000602">JWS와 JWE 명세를 초기에 구현하고 피드백을 준 Axel Nennker에게 감사드린다.</p><p data-rfc7515-block="block-001229" data-rfc7515-segment="seg-000603">이 명세는 수십 명이 적극적으로 참여하고 헌신한 JOSE 작업 그룹의 성과다. 특히 다음 분들이 이 명세에 영향을 준 아이디어, 피드백, 문구를 제공했다.</p><p data-rfc7515-block="block-001231" data-rfc7515-segment="seg-000604">Dirk Balfanz, Richard Barnes, Brian Campbell, Alissa Cooper, Breno de Medeiros, Stephen Farrell, Yaron Y. Goland, Dick Hardt, Joe Hildebrand, Jeff Hodges, Russ Housley, Edmund Jay, Tero Kivinen, Ben Laurie, Ted Lemon, James Manger, Matt Miller, Kathleen Moriarty, Tony Nadalin, Hideki Nara, Axel Nennker, John Panzer, Ray Polk, Emmanuel Raviart, Eric Rescorla, Pete Resnick, Jim Schaad, Paul Tarjan, Hannes Tschofenig, Sean Turner.</p><p data-rfc7515-block="block-001233" data-rfc7515-segment="seg-000605">이 명세를 작성하는 동안 Jim Schaad와 Karen O'Donoghue가 JOSE 작업 그룹의 의장을 맡았으며, Sean Turner, Stephen Farrell, Kathleen Moriarty가 보안 영역 책임자(Security Area Director)를 맡았다.</p><h2 data-rfc7515-block="block-001235" data-rfc7515-segment="seg-000606" id="authors-addresses"><span>저자 연락처</span></h2><pre id="source-block-001237">   Michael B. Jones
+   Microsoft
+</pre><pre id="source-block-001239">   EMail: mbj@microsoft.com
+   URI:   http://self-issued.info/
+</pre><pre id="source-block-001241">   John Bradley
+   Ping Identity
+</pre><pre id="source-block-001243">   EMail: ve7jtb@ve7jtb.com
+   URI:   http://www.thread-safe.com/
+</pre><pre id="source-block-001245">   Nat Sakimura
+   Nomura Research Institute
+</pre><pre id="source-block-001247">   EMail: n-sakimura@nri.co.jp
+   URI:   http://nat.sakimura.org/
+</pre><details class="st-source-notes" id="rfc7515-source-notes"><summary>원문 인쇄 요소와 영문 고지</summary><p>아래는 원래 문서의 발행 정보, 인쇄용 목차·페이지 표기와 영문 고지다.</p><h2 data-rfc7515-block="block-000025" data-rfc7515-segment="seg-000134"><span>목차</span>
+</h2><pre id="source-block-000001">Internet Engineering Task Force (IETF)                          M. Jones
+Request for Comments: 7515                                     Microsoft
+Category: Standards Track                                     J. Bradley
+ISSN: 2070-1721                                            Ping Identity
+                                                             N. Sakimura
+                                                                     NRI
+                                                                May 2015
+</pre><pre id="source-block-000017">Jones, et al.                Standards Track                    [Page 1]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000027">   1. Introduction ....................................................4
+      1.1. Notational Conventions .....................................4
+   2. Terminology .....................................................5
+   3. JSON Web Signature (JWS) Overview ...............................7
+      3.1. JWS Compact Serialization Overview .........................7
+      3.2. JWS JSON Serialization Overview ............................8
+      3.3. Example JWS ................................................8
+   4. JOSE Header .....................................................9
+      4.1. Registered Header Parameter Names .........................10
+           4.1.1. "alg" (Algorithm) Header Parameter .................10
+           4.1.2. "jku" (JWK Set URL) Header Parameter ...............10
+           4.1.3. "jwk" (JSON Web Key) Header Parameter ..............11
+           4.1.4. "kid" (Key ID) Header Parameter ....................11
+           4.1.5. "x5u" (X.509 URL) Header Parameter .................11
+           4.1.6. "x5c" (X.509 Certificate Chain) Header Parameter ...11
+           4.1.7. "x5t" (X.509 Certificate SHA-1 Thumbprint)
+                  Header Parameter ...................................12
+           4.1.8. "x5t#S256" (X.509 Certificate SHA-256
+                  Thumbprint) Header Parameter .......................12
+           4.1.9. "typ" (Type) Header Parameter ......................12
+           4.1.10. "cty" (Content Type) Header Parameter .............13
+           4.1.11. "crit" (Critical) Header Parameter ................14
+      4.2. Public Header Parameter Names .............................14
+      4.3. Private Header Parameter Names ............................14
+   5. Producing and Consuming JWSs ...................................15
+      5.1. Message Signature or MAC Computation ......................15
+      5.2. Message Signature or MAC Validation .......................16
+      5.3. String Comparison Rules ...................................17
+   6. Key Identification .............................................18
+</pre><pre id="source-block-000029">Jones, et al.                Standards Track                    [Page 2]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000031">   7. Serializations .................................................19
+      7.1. JWS Compact Serialization .................................19
+      7.2. JWS JSON Serialization ....................................19
+           7.2.1. General JWS JSON Serialization Syntax ..............20
+           7.2.2. Flattened JWS JSON Serialization Syntax ............21
+   8. TLS Requirements ...............................................22
+   9. IANA Considerations ............................................22
+      9.1. JSON Web Signature and Encryption Header
+           Parameters Registry .......................................23
+           9.1.1. Registration Template ..............................23
+           9.1.2. Initial Registry Contents ..........................24
+      9.2. Media Type Registration ...................................26
+           9.2.1. Registry Contents ..................................26
+   10. Security Considerations .......................................27
+      10.1. Key Entropy and Random Values ............................27
+      10.2. Key Protection ...........................................28
+      10.3. Key Origin Authentication ................................28
+      10.4. Cryptographic Agility ....................................28
+      10.5. Differences between Digital Signatures and MACs ..........28
+      10.6. Algorithm Validation .....................................29
+      10.7. Algorithm Protection .....................................29
+      10.8. Chosen Plaintext Attacks .................................30
+      10.9. Timing Attacks ...........................................30
+      10.10. Replay Protection .......................................30
+      10.11. SHA-1 Certificate Thumbprints ...........................30
+      10.12. JSON Security Considerations ............................31
+      10.13. Unicode Comparison Security Considerations ..............31
+   11. References ....................................................32
+      11.1. Normative References .....................................32
+      11.2. Informative References ...................................34
+   Appendix A.  JWS Examples .........................................36
+     A.1.  Example JWS Using HMAC SHA-256 ............................36
+       A.1.1.  Encoding ..............................................36
+       A.1.2.  Validating ............................................38
+     A.2.  Example JWS Using RSASSA-PKCS1-v1_5 SHA-256 ...............38
+       A.2.1.  Encoding ..............................................38
+       A.2.2.  Validating ............................................42
+     A.3.  Example JWS Using ECDSA P-256 SHA-256 .....................42
+       A.3.1.  Encoding ..............................................42
+       A.3.2.  Validating ............................................44
+     A.4.  Example JWS Using ECDSA P-521 SHA-512 .....................45
+       A.4.1.  Encoding ..............................................45
+       A.4.2.  Validating ............................................47
+     A.5.  Example Unsecured JWS .....................................47
+     A.6.  Example JWS Using General JWS JSON Serialization ..........48
+       A.6.1.  JWS Per-Signature Protected Headers ...................48
+       A.6.2.  JWS Per-Signature Unprotected Headers .................49
+       A.6.3.  Complete JOSE Header Values ...........................49
+</pre><pre id="source-block-000033">Jones, et al.                Standards Track                    [Page 3]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000035">       A.6.4.  Complete JWS JSON Serialization Representation ........50
+     A.7.  Example JWS Using Flattened JWS JSON Serialization ........51
+   Appendix B.  "x5c" (X.509 Certificate Chain) Example ..............52
+   Appendix C.  Notes on Implementing base64url Encoding without
+                Padding ..............................................54
+   Appendix D.  Notes on Key Selection ...............................55
+   Appendix E.  Negative Test Case for "crit" Header Parameter .......57
+   Appendix F.  Detached Content .....................................57
+   Acknowledgements ..................................................58
+   Authors' Addresses ................................................58
+</pre><pre id="source-block-000053">Jones, et al.                Standards Track                    [Page 4]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000079">Jones, et al.                Standards Track                    [Page 5]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000095">Jones, et al.                Standards Track                    [Page 6]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000126">Jones, et al.                Standards Track                    [Page 7]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000155">Jones, et al.                Standards Track                    [Page 8]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000179">Jones, et al.                Standards Track                    [Page 9]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000201">Jones, et al.                Standards Track                   [Page 10]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000223">Jones, et al.                Standards Track                   [Page 11]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000243">Jones, et al.                Standards Track                   [Page 12]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000257">Jones, et al.                Standards Track                   [Page 13]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000277">Jones, et al.                Standards Track                   [Page 14]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000303">Jones, et al.                Standards Track                   [Page 15]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000319">Jones, et al.                Standards Track                   [Page 16]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000341">Jones, et al.                Standards Track                   [Page 17]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000359">Jones, et al.                Standards Track                   [Page 18]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000385">Jones, et al.                Standards Track                   [Page 19]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000409">Jones, et al.                Standards Track                   [Page 20]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000427">Jones, et al.                Standards Track                   [Page 21]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000449">Jones, et al.                Standards Track                   [Page 22]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000469">Jones, et al.                Standards Track                   [Page 23]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000503">Jones, et al.                Standards Track                   [Page 24]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000553">Jones, et al.                Standards Track                   [Page 25]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000582">Jones, et al.                Standards Track                   [Page 26]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000615">Jones, et al.                Standards Track                   [Page 27]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000641">Jones, et al.                Standards Track                   [Page 28]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000663">Jones, et al.                Standards Track                   [Page 29]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000687">Jones, et al.                Standards Track                   [Page 30]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000707">Jones, et al.                Standards Track                   [Page 31]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000729">Jones, et al.                Standards Track                   [Page 32]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000751">Jones, et al.                Standards Track                   [Page 33]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000775">Jones, et al.                Standards Track                   [Page 34]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000795">Jones, et al.                Standards Track                   [Page 35]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000799">Jones, et al.                Standards Track                   [Page 36]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000825">Jones, et al.                Standards Track                   [Page 37]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000847">Jones, et al.                Standards Track                   [Page 38]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000873">Jones, et al.                Standards Track                   [Page 39]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000897">Jones, et al.                Standards Track                   [Page 40]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000903">Jones, et al.                Standards Track                   [Page 41]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000913">Jones, et al.                Standards Track                   [Page 42]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000937">Jones, et al.                Standards Track                   [Page 43]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000961">Jones, et al.                Standards Track                   [Page 44]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-000981">Jones, et al.                Standards Track                   [Page 45]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-001017">Jones, et al.                Standards Track                   [Page 46]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-001031">Jones, et al.                Standards Track                   [Page 47]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-001059">Jones, et al.                Standards Track                   [Page 48]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-001089">Jones, et al.                Standards Track                   [Page 49]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-001115">Jones, et al.                Standards Track                   [Page 50]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-001123">Jones, et al.                Standards Track                   [Page 51]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-001135">Jones, et al.                Standards Track                   [Page 52]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-001143">Jones, et al.                Standards Track                   [Page 53]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-001147">Jones, et al.                Standards Track                   [Page 54]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-001161">Jones, et al.                Standards Track                   [Page 55]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-001189">Jones, et al.                Standards Track                   [Page 56]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-001203">Jones, et al.                Standards Track                   [Page 57]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-001221">Jones, et al.                Standards Track                   [Page 58]
+RFC 7515                JSON Web Signature (JWS)                May 2015
+</pre><pre id="source-block-001249">Jones, et al.                Standards Track                   [Page 59]
+</pre></details><details class="rfc7515-legend" id="rfc7515-legal"><summary>영문 저작권 고지와 코드 라이선스</summary><pre>   Copyright (c) 2015 IETF Trust and the persons identified as the
+   document authors.  All rights reserved.
+</pre><pre>   This document is subject to BCP 78 and the IETF Trust's Legal
+   Provisions Relating to IETF Documents
+   (http://trustee.ietf.org/license-info) in effect on the date of
+   publication of this document.  Please review these documents
+   carefully, as they describe your rights and restrictions with respect
+   to this document.  Code Components extracted from this document must
+   include Simplified BSD License text as described in Section 4.e of
+   the Trust Legal Provisions and are provided without warranty as
+   described in the Simplified BSD License.
+</pre><p>Copyright (c) 2015 IETF Trust and the persons identified as authors of the code. All rights reserved.</p><p>The RFC code components in this reading edition are distributed under the <a href="https://trustee.ietf.org/wp-content/uploads/Corrected-TLP-5.0-legal-provsions.pdf">Revised BSD License, section 4.c of the IETF Trust Legal Provisions</a>. The notice above uses the license name printed in the 2015 RFC.</p></details></article></main></body></html>

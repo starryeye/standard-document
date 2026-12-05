@@ -1,0 +1,23 @@
+.st-reader .rfc7515-notice {
+  border: 1px solid currentColor;
+  border-inline-start-width: .28rem;
+  border-radius: .3rem;
+  margin: 0 0 1.35rem;
+  padding: .7rem 1rem;
+}
+.st-reader .rfc7515-notice p:last-child { margin-bottom: 0; }
+.st-reader a { text-decoration: underline; text-underline-offset: .15em; }
+.st-reader .rfc7515-scroll-hint {
+  margin: 0 0 .24rem;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+.st-reader .rfc7515-scroll-hint[hidden] { display: none; }
+.st-reader pre[data-rfc7515-example]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.st-reader .rfc7515-legend { margin-top: .8rem; }
+.st-reader .rfc7515-registry-field { font-weight: 650; }
+.st-reader .rfc7515-toc-depth-1 { padding-inline-start: 1rem; }
+.st-reader .rfc7515-toc-depth-2 { padding-inline-start: 2rem; }

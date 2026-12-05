@@ -1,0 +1,86 @@
+{
+  "edition": "20261205",
+  "scope": "selected translation; one paragraph omitted, separate editorial defense summary; not a complete translation",
+  "source_url": "https://datatracker.ietf.org/doc/rfc7515/",
+  "source_html_sha256": "28868bf3238098cbef587c6adba467c3cd9294cfbd5b784aa6d97b726e92d9fe",
+  "article_sha256": "05326c6593ae8880d6c17235a0409278bce81b4ab57909c483d27b623aed1fdd",
+  "archive_html_sha256": "8ff3fb2137b2d598d78509e99a52dacbb4cc95af2a68d1c26ec7a892f66b7be6",
+  "blog_source_sha256": "04f5ffcb7991dbd5f81b89912fec5342f9f4a5c16fc48200221a007e04d3cc81",
+  "reader_css_sha256": "617034487c1c64485c9721129d01f22452efa0d8508778eeeb20c5b8cd4923d3",
+  "guide_css_sha256": "6d897a5378d8bdc0a6207fd3541a2243e76b7521da6d60e4138f6290bd0eb53c",
+  "guide_js_sha256": "45bc6c78089e934d479c8e24d27166a6497b6de2dd7c731d99e1856f062d4519",
+  "script_integrity": "sha256-RbxseAiek01HnI4k0nFmpkl7beLdfHMdmeGFbwYtRRk=",
+  "draft_positions": 483,
+  "translated": 482,
+  "omitted": "seg-000462",
+  "toc": 86,
+  "target_ledger_sha256": "bf585240264ce8d2efb8ae1c9b1b30f4509ceb7305650ea097e14e521513d516",
+  "source_literals_ledger_sha256": "c4d0aafcc29380b147425b1343ae8ebafeb92f42f7b31e5e5640e603164d66f2",
+  "source_literals": 182,
+  "review_report_sha256": "9581df1b56e0df1c3927b021633c26f137d7c4eaaeca82a47702c0ac32f3eddc",
+  "chromium": {
+    "source-1440": {
+      "font_size_px": 14,
+      "line_height_px": 21,
+      "paragraph_gap_px": 0,
+      "scrollable_blocks": 0,
+      "screen_tiles": 21
+    },
+    "source-768": {
+      "font_size_px": 14,
+      "line_height_px": 21,
+      "paragraph_gap_px": 0,
+      "scrollable_blocks": 0,
+      "screen_tiles": 21
+    },
+    "source-390": {
+      "font_size_px": 14,
+      "line_height_px": 21,
+      "paragraph_gap_px": 0,
+      "scrollable_blocks": 0,
+      "screen_tiles": 35
+    },
+    "archive-1440": {
+      "font_size_px": 18,
+      "line_height_px": 31.5,
+      "paragraph_gap_px": 18,
+      "scrollable_blocks": 0,
+      "screen_tiles": 21
+    },
+    "archive-768": {
+      "font_size_px": 18,
+      "line_height_px": 31.5,
+      "paragraph_gap_px": 18,
+      "scrollable_blocks": 0,
+      "screen_tiles": 21
+    },
+    "archive-390": {
+      "font_size_px": 16,
+      "line_height_px": 28,
+      "paragraph_gap_px": 16,
+      "scrollable_blocks": 55,
+      "screen_tiles": 25
+    },
+    "blog-1440": {
+      "font_size_px": 18,
+      "line_height_px": 31.5,
+      "paragraph_gap_px": 18,
+      "scrollable_blocks": 0,
+      "screen_tiles": 21
+    },
+    "blog-768": {
+      "font_size_px": 18,
+      "line_height_px": 31.5,
+      "paragraph_gap_px": 18,
+      "scrollable_blocks": 0,
+      "screen_tiles": 21
+    },
+    "blog-390": {
+      "font_size_px": 16,
+      "line_height_px": 28,
+      "paragraph_gap_px": 16,
+      "scrollable_blocks": 56,
+      "screen_tiles": 27
+    }
+  }
+}
