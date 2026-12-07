@@ -1,0 +1,29 @@
+.st-reader .jwa-notice {
+  border: 1px solid currentColor;
+  border-inline-start-width: .28rem;
+  border-radius: .3rem;
+  margin: .85rem 0 1.35rem;
+  padding: .65rem .9rem;
+}
+.st-reader .jwa-notice p { margin: 0; }
+.st-reader .jwa-continuation, .st-reader .jwa-scroll-hint {
+  margin: 0 0 .3rem;
+  font-size: .875rem;
+  line-height: 1.45;
+}
+.st-reader .jwa-continuation { font-weight: 600; }
+.st-reader .jwa-scroll-hint[hidden] { display: none; }
+.st-reader :is(.jwa-scroll-hint:not([hidden]),.jwa-continuation) + pre { margin-top: .25rem; }
+.st-reader pre[data-jwa-scroll]:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.st-reader .st-structured-item > div.jwa-step-detail {
+  margin: .5em 0 .2em 1em;
+  padding: .1em .15em .1em .65em;
+  border-inline-start: 2px solid currentColor;
+  text-indent: 0;
+}
+.st-reader .jwa-step-detail p { margin-bottom: .55em; }
+.st-reader .jwa-step-detail p:last-child { margin-bottom: 0; }
+.st-reader .jwa-step-lines { white-space: pre-line; }
+.st-reader .jwa-legal { margin-top: 1.1rem; }
+.st-reader .jwa-legal summary { cursor: pointer; margin-bottom: .65rem; }
+.st-reader .jwa-legal p { font-size: .9em; }

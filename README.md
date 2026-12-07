@@ -120,6 +120,12 @@ JWS 서명과 검증 규칙의 한국어 읽기판입니다. §10.11의 한 문�
 
 [블로그](https://starryeye.github.io/rfc/rfc7515/) · [독립 읽기판](https://starryeye.github.io/standard-document/rfc/rfc7515/) · [검수 기록](rfc/rfc7515/review-report.md) · [IETF 공식 원문](https://datatracker.ietf.org/doc/rfc7515/)
 
+### RFC 7518 — JSON Web Algorithms (JWA)
+
+JWS·JWE·JWK에서 사용하는 알고리즘과 식별자의 한국어 읽기판입니다. §8.5의 예시 한 문단은 싣지 않고 방어 요약을 따로 표시했습니다(완역 아님).
+
+[블로그](https://starryeye.github.io/rfc/rfc7518/) · [독립 읽기판](https://starryeye.github.io/standard-document/rfc/rfc7518/) · [검수 기록](rfc/rfc7518/review-report.md) · [IETF 공식 원문](https://datatracker.ietf.org/doc/rfc7518/)
+
 ### RFC 10017 — 브라우저 앱의 OAuth 2.0 방어 가이드
 
 BFF, 토큰 중개 백엔드, 브라우저 OAuth client와 토큰 방어 권고를 선별한 한국어 해설입니다.

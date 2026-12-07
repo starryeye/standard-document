@@ -1,0 +1,28 @@
+{
+  "edition": "20261207",
+  "status": "unofficial selected Korean translation; not a full translation",
+  "source_url": "https://datatracker.ietf.org/doc/rfc7518/",
+  "source_html_sha256": "788ee5b8f5eeff1bcf399ac21466b84ca3dde5bc632193abc5a874d1b8885c4f",
+  "original_reviewed_reader_sha256": "7afcd4edc386ad9897081360fb64538203254ad9c4422aed34c2eb4e003c5f9a",
+  "article_sha256": "5a65d87ca542e80da6ca4ac58dd1e326b3319e93655c7f7653494142cf072faa",
+  "archive_html_sha256": "67899566c25728d79a43417ffb8a306bfff34a5b35e9ffaabc29fcac026f0deb",
+  "blog_source_sha256": "7c3a25551e4a6baffbf634858ca201b1f5cfdd6a7af4ab75acfea45f1654f08e",
+  "reader_css_sha256": "617034487c1c64485c9721129d01f22452efa0d8508778eeeb20c5b8cd4923d3",
+  "guide_css_sha256": "bdcab3b4655e38e223886c7b758589e8757b07920e9db3cfb1aea9be509a1c03",
+  "guide_js_sha256": "bbb8479e167d56d10dd83501882925671524988164ee1367ec54f8a901df7359",
+  "script_integrity": "sha256-u7hHnhZ9VtEN2DUBiCklZxUkmIFk7hNn7FT4qQHfc1k=",
+  "mapped_leaf_count": 659,
+  "exact_literal_count": 242,
+  "toc_link_count": 118,
+  "definitions_count": 15,
+  "steps_count": 6,
+  "wording_changes": [
+    22,
+    34
+  ],
+  "scroll_candidates": 59,
+  "scope_exception": {
+    "section": "8.5",
+    "kind": "one example paragraph omitted; separate defensive summary"
+  }
+}
