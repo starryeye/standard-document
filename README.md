@@ -120,6 +120,12 @@ JWS 서명과 검증 규칙의 한국어 읽기판입니다. §10.11의 한 문�
 
 [블로그](https://starryeye.github.io/rfc/rfc7515/) · [독립 읽기판](https://starryeye.github.io/standard-document/rfc/rfc7515/) · [검수 기록](rfc/rfc7515/review-report.md) · [IETF 공식 원문](https://datatracker.ietf.org/doc/rfc7515/)
 
+### RFC 7516 — JSON Web Encryption (JWE)
+
+JWE 직렬화, 키 식별, 암호화·복호화 규칙을 다룬 한국어 읽기판입니다. §11.4의 구체적인 공격 예시 한 문장은 싣지 않고 별도 방어 요약을 표시했습니다(완역 아님).
+
+[블로그](https://starryeye.github.io/rfc/rfc7516/) · [독립 읽기판](https://starryeye.github.io/standard-document/rfc/rfc7516/) · [검수 기록](rfc/rfc7516/review-report.md) · [IETF 공식 원문](https://datatracker.ietf.org/doc/rfc7516/)
+
 ### RFC 7518 — JSON Web Algorithms (JWA)
 
 JWS·JWE·JWK에서 사용하는 알고리즘과 식별자의 한국어 읽기판입니다. §8.5의 예시 한 문단은 싣지 않고 방어 요약을 따로 표시했습니다(완역 아님).

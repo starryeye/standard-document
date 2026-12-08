@@ -1,0 +1,26 @@
+{
+  "edition": "20261209",
+  "status": "unofficial selected Korean translation; not a full translation",
+  "source_url": "https://datatracker.ietf.org/doc/rfc7516/",
+  "source_html_sha256": "d349322f00f522f804929fbcbe203a41e22fd015a4b0f14a1b9df7ab6fb46ca6",
+  "original_reviewed_reader_sha256": "7e05aef92ba8928f219c28cf88c236cef8ab94ded74e3d6b83b4a9b63913b5eb",
+  "article_sha256": "dcccd6e5d0b1fe79f08a1d8ae87d1537fe046c942fb336827f5dac6c7c1e6aa7",
+  "archive_html_sha256": "b040775faa985f9967a579d1bbb307a7a79139af23ff986cba5383d54cdf4f1b",
+  "blog_source_sha256": "f190047538afb3268f4547ee77a1d4b4822acb255362d560c922cb3b1f72059a",
+  "script_integrity": "sha256-6T/u/RPw/yM3EZHHfEm5QC1rrS1YCsxUf8QPqXqAR5E=",
+  "mapped_leaf_count": 567,
+  "exact_literal_count": 172,
+  "toc_link_count": 98,
+  "wording_changes": [
+    197,
+    213
+  ],
+  "scroll_candidates": 77,
+  "scope_exception": {
+    "section": "11.4",
+    "kind": "one attack-example sentence omitted; separate defensive summary"
+  },
+  "reader_css_sha256": "5f2bd0cdae018e6d314248f0d121045fbe24fe325a7ca25057494b3d64ab14ca",
+  "guide_css_sha256": "b252cb97822040f3cb2aeacd39bbd361e94db501e09c10643b05321b0ae14d96",
+  "guide_js_sha256": "e93feefd13f0ff23371191c77c49b9402d6bad2d580acc547fc40fa97a804791"
+}
