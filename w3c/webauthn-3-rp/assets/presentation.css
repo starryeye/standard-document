@@ -1,0 +1,14 @@
+/* Only loaded for the public WebAuthn Level 3 RP reading edition. */
+.st-reader #rp-edition-title { word-break: keep-all; }
+
+.st-reader p[role="note"] {
+  padding: .65em .85em;
+  border-inline-start: .2rem solid currentColor;
+  border-radius: .2rem;
+  background: rgba(127, 127, 127, .12);
+}
+
+/* §7.2 step 22: these are long conditions followed by explanations, not fields. */
+.st-reader #sctn-verifying-assertion + p + ol > li:nth-child(22) dl { display: block; }
+.st-reader #sctn-verifying-assertion + p + ol > li:nth-child(22) dl > dt { margin-block: .7em .2em; }
+.st-reader #sctn-verifying-assertion + p + ol > li:nth-child(22) dl > dd { margin-inline-start: 1em; }

@@ -1,5 +1,13 @@
 # 출처 및 저작권 고지
 
+## W3C WebAuthn Level 3 — §7 한국어 읽기판
+
+[Web Authentication: An API for accessing Public Key Credentials — Level 3](https://www.w3.org/TR/2026/REC-webauthn-3-20260825/), W3C Recommendation, 25 August 2026. Copyright © 2026 World Wide Web Consortium. [W3C Software and Document License](https://www.w3.org/copyright/software-license-2023/).
+
+이 읽기판은 §7을 발췌해 한국어로 번역하고 개발자 안내 및 가독성 편집을 추가한 비공식 파생 문서입니다. W3C의 공식 한국어판이 아니며 영문 원문이 기준입니다. 원문 저작권 고지와 라이선스 전문은 [읽기판의 출처 및 라이선스](w3c/webauthn-3-rp/index.html#rp-edition-notice)에서 펼쳐 볼 수 있습니다.
+
+## IETF RFC
+
 이 저장소는 IETF가 발행한 RFC의 비공식 AI 한국어 번역을 보관합니다. IETF의 공식 문서·공식 번역 또는 승인을 받은 배포판이 아닙니다. 내용 해석의 기준은 아래 공식 영문 원문입니다. 원문에 있는 저자 표시와 고지는 번역본에도 유지했으며, 영문 저작권 고지를 아래에 함께 싣습니다.
 
 IETF 문서의 권리와 조건은 해당 문서 발행일에 적용되는 [IETF Trust Legal Provisions](https://trustee.ietf.org/documents/trust-legal-provisions/)를 따릅니다. [IETF Trust FAQ](https://trustee.ietf.org/about/faq/)도 참고할 수 있습니다. 이 저장소는 원문 문서나 포함된 정적 자산에 새로운 라이선스를 부여하지 않습니다. 자산의 원래 URL과 해시는 각 문서의 `manifest.json`에 기록되어 있습니다.

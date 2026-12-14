@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "input_html_sha256": "3099a2db4e6208e2cf2c6c2fbcc9d6d7d2dcad8ec7dda805a550e9093dc21230",
+  "content_selector": "main",
+  "title": "WebAuthn Level 3: 웹서비스 개발자용 읽기판",
+  "removals": [],
+  "joins": [],
+  "heading_levels": {},
+  "list_items": [],
+  "presentation": {
+    "toc_selectors": [],
+    "metadata_selectors": [],
+    "title_selectors": [
+      "#rp-edition-title"
+    ],
+    "navigation": true
+  }
+}

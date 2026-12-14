@@ -1,0 +1,5 @@
+{
+  "render_input_sha256": "6c3b0639f0de5205121d72c90663a6f38558a651a7a0004735a55b75a9b590fd",
+  "verdict": "pass",
+  "evidence": "Fresh 1440, 768 and 390px reader captures inspected for the only visual difference in each viewport (the last tile, covering §7.2 updates and end matter). Each of the other 14 current tiles is byte-identical to the directly inspected prior exact-width tile; DOM comparison confirms the only changed text is step 24.3 and the licensed notice and TOC are unchanged. Separately inspected the same article in the styled public archive/blog and checked TOC target and opening the license at all widths. No overflow or clipped Korean; identifiers and ordered lists preserved."
+}

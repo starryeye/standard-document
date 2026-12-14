@@ -112,6 +112,14 @@ AI가 직접 번역하고, 전체 원문·번역 대조와 구조·화면 검토
 
 RFC 6749·6750의 설명은 2012년 발행본의 맥락을 유지합니다. 이후의 보안 권고는 RFC 9700을 함께 참고하세요. 비공식 번역이므로 해석에 차이가 있으면 IETF의 공식 영문 원문을 기준으로 합니다. IETF의 승인이나 보증을 의미하지 않습니다.
 
+## 웹서비스 개발자용 읽기판
+
+### WebAuthn Level 3 — §7 Relying Party 동작
+
+2026년 8월 25일 W3C Recommendation의 §7 전체를 옮긴 비공식 한국어판입니다. 등록·로그인 흐름과 보안·개인정보 요약을 따로 실었습니다. 명세 전체의 완역은 아닙니다.
+
+[블로그 전문](https://starryeye.github.io/w3c/webauthn-3-rp/) · [보관본](https://starryeye.github.io/standard-document/w3c/webauthn-3-rp/) · [원문 대조 검수](w3c/webauthn-3-rp/review-report.md) · [W3C 공식 원문](https://www.w3.org/TR/2026/REC-webauthn-3-20260825/#sctn-rp-operations)
+
 ## 방어 가이드 (발췌·해설, 완역 아님)
 
 ### RFC 7515 — JSON Web Signature (JWS)

@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-15",
+  "source_url": "https://www.w3.org/TR/2026/REC-webauthn-3-20260825/#sctn-rp-operations",
+  "public_url": "https://starryeye.github.io/standard-document/w3c/webauthn-3-rp/",
+  "blog_url": "https://starryeye.github.io/w3c/webauthn-3-rp/",
+  "public_html": {
+    "path": "index.html",
+    "sha256": "2db28b39c6b5c58dc76125368189e44b14d2b500dc0dd2c282d9e79821e25790"
+  },
+  "reviewed_html": {
+    "path": "reviewed.html",
+    "sha256": "3199f02f53d16cbd1cf4f72324cdc1c9e082cbf0793856b5d11266ee4de21de7",
+    "manifest": "native-manifest.json"
+  },
+  "article": {
+    "path": "article.html",
+    "sha256": "6755ac1b590405bee9826582f33a3f9c0a8014c8dcd7e12839cc0cf5b8844f81"
+  },
+  "presentation_css": {
+    "path": "assets/presentation.css",
+    "sha256": "762b1d89867365c36a00202c6fcc6a60236870968e3153693ba62f941165cfae"
+  },
+  "blog_post": {
+    "path": "_posts/Standards/2026-12-15-webauthn-3-rp.html",
+    "sha256": "23fbfa8cf756d74c733171e4003e5eb140c63f19bdd51e8d3d60ef06a31d98fb"
+  },
+  "changes": {
+    "revised_segment_ids": [
+      "seg-000137"
+    ],
+    "other_records_byte_identical": 138
+  },
+  "prepublication_browser_qa": {
+    "archive": {
+      "1440": {
+        "width": 1440,
+        "height": 13415,
+        "bodyOverflow": false,
+        "outside": 0,
+        "minFont": 18,
+        "notes": 10,
+        "marked": 10,
+        "definition": "block",
+        "nSteps": [
+          29,
+          25
+        ],
+        "legal": 2,
+        "css": true
+      },
+      "768": {
+        "width": 768,
+        "height": 13415,
+        "bodyOverflow": false,
+        "outside": 0,
+        "minFont": 18,
+        "notes": 10,
+        "marked": 10,
+        "definition": "block",
+        "nSteps": [
+          29,
+          25
+        ],
+        "legal": 2,
+        "css": true
+      },
+      "390": {
+        "width": 390,
+        "height": 19131,
+        "bodyOverflow": false,
+        "outside": 0,
+        "minFont": 16,
+        "notes": 10,
+        "marked": 10,
+        "definition": "block",
+        "nSteps": [
+          29,
+          25
+        ],
+        "legal": 2,
+        "css": true
+      }
+    },
+    "blog": {
+      "1440": {
+        "width": 1440,
+        "height": 14743,
+        "bodyOverflow": false,
+        "outside": 0,
+        "minFont": 18,
+        "notes": 10,
+        "marked": 10,
+        "definition": "block",
+        "nSteps": [
+          29,
+          25
+        ],
+        "legal": 2,
+        "css": true
+      },
+      "768": {
+        "width": 768,
+        "height": 15009,
+        "bodyOverflow": false,
+        "outside": 0,
+        "minFont": 18,
+        "notes": 10,
+        "marked": 10,
+        "definition": "block",
+        "nSteps": [
+          29,
+          25
+        ],
+        "legal": 2,
+        "css": true
+      },
+      "390": {
+        "width": 390,
+        "height": 21568,
+        "bodyOverflow": false,
+        "outside": 0,
+        "minFont": 16,
+        "notes": 10,
+        "marked": 10,
+        "definition": "block",
+        "nSteps": [
+          29,
+          25
+        ],
+        "legal": 2,
+        "css": true
+      }
+    }
+  },
+  "note": "The public skins load presentation.css. The reviewed article itself is unchanged in both public destinations. The native manifest binds reviewed.html, not the separately styled index.html."
+}

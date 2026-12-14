@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "format": "reviewed-reading-edition",
+  "tool": {
+    "name": "supertranslator",
+    "version": "0.12.3"
+  },
+  "source_url": "https://www.w3.org/TR/2026/REC-webauthn-3-20260825/",
+  "qa_status": "passed",
+  "input_html_sha256": "3099a2db4e6208e2cf2c6c2fbcc9d6d7d2dcad8ec7dda805a550e9093dc21230",
+  "input_manifest_sha256": "ff3db4afbf3509467a56c0392b635715bce2fceeae1dc59084f992fd8707ae85",
+  "reader_review_sha256": "7253278ee5343396857e27e5d170d8bc4b4de43eb99760804d31e802e0e32fff",
+  "html_sha256": "3199f02f53d16cbd1cf4f72324cdc1c9e082cbf0793856b5d11266ee4de21de7",
+  "article_sha256": "6755ac1b590405bee9826582f33a3f9c0a8014c8dcd7e12839cc0cf5b8844f81",
+  "stylesheet_sha256": "617034487c1c64485c9721129d01f22452efa0d8508778eeeb20c5b8cd4923d3",
+  "asset_sha256": {
+    "assets/reader.css": "617034487c1c64485c9721129d01f22452efa0d8508778eeeb20c5b8cd4923d3"
+  },
+  "transformations": {
+    "removals": [],
+    "joins": [],
+    "heading_levels": {},
+    "list_items": []
+  },
+  "text_edits": [],
+  "presentation": {
+    "toc_selectors": [],
+    "metadata_selectors": [],
+    "title_selectors": [
+      "#rp-edition-title"
+    ],
+    "navigation": true
+  },
+  "render_input_sha256": "6c3b0639f0de5205121d72c90663a6f38558a651a7a0004735a55b75a9b590fd",
+  "browser_qa_sha256": "7c5b3c2fa60f3202f3b4d05af8a638df64be848714c7a2d51728f93ac95cc939"
+}
