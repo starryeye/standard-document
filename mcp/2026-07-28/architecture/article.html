@@ -1,0 +1,100 @@
+<article class="st-reader" lang="ko"><header class="st-title-block"><h1 class="st-document-title" id="page-title">MCP 아키텍처</h1></header><details class="st-toc"><summary>목차</summary><nav aria-label="문서 목차"><ol><li><a href="#core-components">1. 핵심 구성 요소</a><ol><li><a href="#host">1.1 Host</a></li><li><a href="#clients">1.2 Client</a></li><li><a href="#servers">1.3 Server</a></li></ol></li><li><a href="#design-principles">2. 설계 원칙</a></li><li><a href="#capability-negotiation">3. Capability 협상</a></li><li><a href="#footnote-label">각주</a></li></ol></nav></details><div id="mcp-architecture">
+<header><p lang="ko">Model Context Protocol · 2026-07-28 명세 · 비공식 한국어 번역
+· <a href="https://modelcontextprotocol.io/specification/2026-07-28/architecture">공식 Architecture 원문</a></p></header>
+<div id="content"><div id="enable-section-numbers"></div>
+<p>Model Context Protocol(MCP)은 client-host-server 아키텍처를 따르며, 각 host는 여러 client 인스턴스를 실행할 수 있습니다. MCP는 stateless(무상태) 프로토콜입니다. 각 요청은 그 자체로 완결되며, 해당 요청의 프로토콜 버전과 capability(지원 기능)를 담습니다. 이 아키텍처를 통해 사용자는 보안 경계를 명확히 유지하고 관심사를 분리하면서 여러 애플리케이션에 걸쳐 AI 기능을 통합할 수 있습니다. MCP는 JSON-RPC를 기반으로 하며, client와 server 간 컨텍스트 교환에 초점을 맞춥니다.</p>
+<h2 aria-labelledby="_R_59deehld74t9_" id="core-components"><span id="_R_59deehld74t9_">1. 핵심 구성 요소</span></h2>
+<h3 aria-labelledby="_R_99deehld74t9_" id="host"><span id="_R_99deehld74t9_">1.1 Host</span></h3>
+<p>host 프로세스는 컨테이너이자 조정자 역할을 합니다.</p>
+<ul>
+<li>여러 client 인스턴스를 생성하고 관리합니다.</li>
+<li>client 연결의 권한과 수명 주기를 제어합니다.</li>
+<li>보안 정책과 동의 요건이 지켜지도록 합니다.</li>
+<li>사용자 인가 결정을 처리합니다.</li>
+<li>AI/LLM 통합을 조율합니다.</li>
+<li>여러 client의 컨텍스트를 취합하는 과정을 관리합니다.</li>
+</ul>
+<h3 aria-labelledby="_R_f9deehld74t9_" id="clients"><span id="_R_f9deehld74t9_">1.2 Client</span></h3>
+<p>host가 각 client를 생성하며, 각 client는 정확히 하나의 server와 통신합니다.</p>
+<ul>
+<li>정확히 하나의 server와 통신합니다.</li>
+<li>모든 요청에 프로토콜 버전과 capability를 첨부합니다.</li>
+<li>프로토콜 메시지를 양방향으로 전달합니다.</li>
+<li>구독과 알림을 관리합니다.</li>
+<li>server 간 보안 경계를 유지합니다.</li>
+</ul>
+<p>host 애플리케이션은 여러 client를 생성하고 관리하며, 각 client는 특정 server와 1:1 관계를 맺습니다.</p>
+<h3 aria-labelledby="_R_n9deehld74t9_" id="servers"><span id="_R_n9deehld74t9_">1.3 Server</span></h3>
+<p>server는 특정 용도에 특화된 컨텍스트와 capability를 제공합니다.</p>
+<ul>
+<li>MCP primitive(기본 기능 단위)를 통해 resources, tools, prompts를 노출합니다.</li>
+<li>각자 명확히 한정된 역할을 맡아 독립적으로 동작합니다.</li>
+<li>client에 입력(예: elicitation<sup><a aria-describedby="footnote-label" aria-label="각주 1" href="#user-content-fn-deprecated-input" id="user-content-fnref-deprecated-input">1</a></sup>)을 요청할 때는 응답에 <code>InputRequiredResult</code>를 포함합니다.</li>
+<li>보안 제약을 반드시 준수해야 합니다.</li>
+<li>로컬 프로세스 또는 원격 서비스일 수 있습니다.</li>
+</ul>
+<h2 aria-labelledby="_R_t9deehld74t9_" id="design-principles"><span id="_R_t9deehld74t9_">2. 설계 원칙</span></h2>
+<p>MCP의 아키텍처와 구현은 다음과 같은 핵심 설계 원칙을 바탕으로 합니다.</p>
+<ol>
+<li>
+<p><strong>server는 매우 쉽게 만들 수 있어야 합니다</strong></p>
+<ul>
+<li>host 애플리케이션이 복잡한 조율을 담당합니다.</li>
+<li>server는 범위가 명확한 특정 capability에 집중합니다.</li>
+<li>단순한 인터페이스로 구현 부담을 최소화합니다.</li>
+<li>역할을 명확히 분리하면 코드를 유지보수하기 쉬워집니다.</li>
+</ul>
+</li>
+<li>
+<p><strong>server는 서로 쉽게 조합할 수 있어야 합니다</strong></p>
+<ul>
+<li>각 server는 다른 server와 격리된 상태에서 특정 기능을 제공합니다.</li>
+<li>여러 server를 매끄럽게 조합할 수 있습니다.</li>
+<li>공통 프로토콜을 사용해 상호 운용할 수 있습니다.</li>
+<li>모듈식 설계로 확장성을 확보합니다.</li>
+</ul>
+</li>
+<li>
+<p><strong>server는 전체 대화를 읽거나 다른 server의 내부를 들여다볼 수 없어야 합니다</strong></p>
+<ul>
+<li>server는 필요한 맥락 정보만 받습니다.</li>
+<li>전체 대화 기록은 host에만 남습니다.</li>
+<li>각 server는 격리된 상태를 유지합니다.</li>
+<li>server 간 상호작용은 host가 제어합니다.</li>
+<li>host 프로세스는 보안 경계가 지켜지도록 강제합니다.</li>
+</ul>
+</li>
+<li>
+<p><strong>server와 client에 기능을 단계적으로 추가할 수 있습니다</strong></p>
+<ul>
+<li>핵심 프로토콜은 필수 기능만 최소한으로 제공합니다.</li>
+<li>필요에 따라 추가 capability를 협상할 수 있습니다.</li>
+<li>server와 client는 독립적으로 발전합니다.</li>
+<li>프로토콜은 향후 확장을 염두에 두고 설계되었습니다.</li>
+<li>하위 호환성을 유지합니다.</li>
+</ul>
+</li>
+</ol>
+<h2 aria-labelledby="_R_139deehld74t9_" id="capability-negotiation"><span id="_R_139deehld74t9_">3. Capability 협상</span></h2>
+<p>Model Context Protocol은 capability 기반 협상 방식을 사용하며, 이 방식에서 client와 server는 각자 지원하는 기능을 선언합니다. Client는 모든 요청의 <code>_meta.io.modelcontextprotocol/clientCapabilities</code>에 자신의 capability를 포함합니다. Server는 <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/discover"><code>server/discover</code></a> 요청에 응답해 자신의 capability를 알립니다. Client는 capability를 미리 파악하기 위해 다른 요청을 보내기 전에 이 메서드를 호출할 수 있습니다.</p>
+<ul>
+<li>Server는 tool 지원, resource 구독, prompt 템플릿 등의 capability를 선언합니다.</li>
+<li>Client는 elicitation(사용자 입력 요청) 처리 등의 capability를 선언합니다.</li>
+<li>양측은 상호작용 내내 선언된 capability를 준수해야 합니다.</li>
+<li>프로토콜 확장을 통해 추가 capability를 협상할 수 있습니다.</li>
+</ul>
+<p>각 capability에 따라 요청별로 특정 프로토콜 기능을 사용할 수 있게 됩니다. 예를 들면 다음과 같습니다.</p>
+<ul>
+<li>구현된 <a href="https://modelcontextprotocol.io/specification/2026-07-28/server">server 기능</a>은 해당 server의 capability에 명시해야 합니다.</li>
+<li>resource 업데이트 알림을 받으려면 알림을 받을 resource URI 목록을 지정해 <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/subscriptions"><code>subscriptions/listen</code></a> 스트림을 열어야 합니다.</li>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">Tool</a>을 호출하려면 server가 tool capability를 선언해야 합니다.</li>
+</ul>
+<p>이러한 capability 협상 덕분에 client와 server는 지원되는 기능을 명확히 파악할 수 있으며, 프로토콜의 확장성도 유지됩니다.</p>
+<section><h2 id="footnote-label">각주</h2>
+<ol>
+<li id="user-content-fn-deprecated-input">
+<p>Sampling 및 roots 요청도 <code>InputRequiredResult</code>를 통해 전달되지만, 두 요청 모두 프로토콜 버전 <code>2026-07-28</code>부터 사용 비권장으로 지정되었으며 새 구현에서는 사용하지 않을 것을 권고합니다. <a href="https://modelcontextprotocol.io/specification/2026-07-28/deprecated">사용 비권장 기능</a>을 참조하세요. <a aria-label="각주 참조 1로 돌아가기" href="#user-content-fnref-deprecated-input">↩</a></p>
+</li>
+</ol>
+</section></div>
+</div><footer class="st-attribution">비공식 AI 한국어 번역 · <a href="https://modelcontextprotocol.io/specification/2026-07-28/architecture">공식 원문</a><p class="st-upstream-notice">원문 저작권: Model Context Protocol a Series of LF Projects, LLC. · <a href="upstream-license.txt">원문 라이선스 사본</a> · 명세의 비공식 한국어 번역이며 문장 및 표시 형식을 변경했습니다.</p></footer></article>

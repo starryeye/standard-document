@@ -6,6 +6,12 @@
 
 ## 번역 문서
 
+### MCP 2026-07-28 — Architecture
+
+Architecture 본문과 각주의 비공식 한국어 번역입니다. MCP 명세 전체가 아니라 Architecture 한 페이지를 다룹니다.
+
+[블로그 전문](https://starryeye.github.io/mcp/2026-07-28/architecture/) · [독립 읽기판](https://starryeye.github.io/standard-document/mcp/2026-07-28/architecture/) · [교정 검수](mcp/2026-07-28/architecture/review-report.md) · [공식 원문](https://modelcontextprotocol.io/specification/2026-07-28/architecture)
+
 ### RFC 6749 — OAuth 2.0 Authorization Framework
 
 [블로그 전문](https://starryeye.github.io/rfc/rfc6749/) · [보관본](https://starryeye.github.io/standard-document/rfc/rfc6749/) · [검토 기록](rfc/rfc6749/controller-review.md) · [공식 원문](https://datatracker.ietf.org/doc/rfc6749/)

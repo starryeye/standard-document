@@ -1,0 +1,21 @@
+{
+  "scope": "Unofficial Korean translation of Architecture, including its footnote; site navigation excluded.",
+  "source_url": "https://modelcontextprotocol.io/specification/2026-07-28/architecture",
+  "public_url": "https://starryeye.github.io/standard-document/mcp/2026-07-28/architecture/",
+  "blog_url": "https://starryeye.github.io/mcp/2026-07-28/architecture/",
+  "source_version": "2026-07-28",
+  "baseline": {
+    "native_reader_version": "0.12.3",
+    "qa_status": "passed",
+    "native_html_sha256": "e9c3c65b825811435cd2108a86a2504e5b64085964c457d210f4103b858f0249",
+    "native_article_sha256": "611220aee7b4bc3bad24080c95ab4a0d8cbac44993f65559aadb60f568d2e1d9"
+  },
+  "public": {
+    "html_sha256": "00bc636ffea26d38ee6ddb1790df6c7f3bad2d7004bd0a37855f4e04bf73e9c4",
+    "article_sha256": "6b52d228191715e923f7f1f184e022245c7b72bd9cbac745aac36f0039985361",
+    "reader_css_sha256": "617034487c1c64485c9721129d01f22452efa0d8508778eeeb20c5b8cd4923d3",
+    "presentation_css_sha256": "4eec31e8b55c305fb26f0253f444b05698d34e915889f665054d016a235d0fdb",
+    "upstream_license_sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a"
+  },
+  "revision": "Two Korean expressions, section numbers and title, accessible footnote and keyboard navigation, one content landmark, mobile word wrapping, upstream-license attribution."
+}
