@@ -1,0 +1,310 @@
+<article class="st-reader" lang="ko"><header class="st-title-block"><h1 class="st-document-title" id="page-title">MCP Base Protocol — 개요</h1></header><details class="st-toc"><summary>목차</summary><nav aria-label="문서 목차"><ol><li><a href="#messages">1. 메시지</a><ol><li><a href="#requests">1.1 요청</a></li><li><a href="#responses">1.2 응답</a><ol><li><a href="#result-responses">1.2.1 결과 응답</a><ol><li><a href="#st-heading-0001">1.2.1.1 ResultType</a></li></ol></li><li><a href="#error-responses">1.2.2 오류 응답</a></li><li><a href="#error-codes">1.2.3 오류 코드</a></li></ol></li><li><a href="#notifications">1.3 알림</a></li><li><a href="#message-patterns">1.4 메시지 패턴</a></li></ol></li><li><a href="#statelessness">2. Statelessness(무상태성)</a></li><li><a href="#auth">3. 인증 및 인가</a></li><li><a href="#schema">4. 스키마</a></li><li><a href="#json-schema-usage">5. JSON Schema 사용법</a><ol><li><a href="#schema-dialect">5.1 스키마 dialect (방언)</a></li><li><a href="#example-usage">5.2 사용 예시</a><ol><li><a href="#default-dialect-2020-12-">5.2.1 기본 dialect (2020-12):</a></li><li><a href="#explicit-dialect-draft-07-">5.2.2 명시적 dialect (draft-07):</a></li></ol></li><li><a href="#implementation-requirements">5.3 구현 요구 사항</a></li><li><a href="#schema-validation">5.4 스키마 검증</a></li><li><a href="#%24ref-resolution">5.5 $ref 참조 해석</a></li><li><a href="#composition-keyword-resource-use">5.6 조합 키워드의 리소스 사용</a></li></ol></li><li><a href="#general-fields">6. 일반 필드</a><ol><li><a href="#_meta">6.1 _meta</a></li><li><a href="#icons">6.2 icons</a></li></ol></li></ol></nav></details><article id="mcp-overview">
+<header><p lang="ko">Model Context Protocol · 2026-07-28 명세 · Base Protocol · 비공식 한국어 번역
+· <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic">공식 Overview 원문</a></p></header><div id="content"><div id="enable-section-numbers"></div>
+<p>Model Context Protocol은 서로 연동하는 다음의 주요 구성 요소로 이루어집니다.</p>
+<ul>
+<li><strong>기본 프로토콜</strong>: 핵심 JSON-RPC 메시지 유형</li>
+<li><strong>버전 관리 및 호환성</strong>: 프로토콜 버전 협상, 확장 협상, 이전 프로토콜 개정판과의 상호 운용성</li>
+<li><strong>메시지 패턴</strong>: 요청 및 응답, Multi Round-Trip Requests(다중 왕복 요청)(MRTR), 구독 및 알림 등 핵심 프로토콜이 지원하는 메시지 교환 패턴</li>
+<li><strong>인가</strong>: HTTP 기반 전송을 위한 인증 및 인가 프레임워크</li>
+<li><strong>server 기능</strong>: server가 노출하는 resources, prompts, tools</li>
+<li><strong>client 기능</strong>: client가 제공하는 elicitation(사용자 입력 요청). Sampling과 root 디렉터리 목록은 <a href="https://modelcontextprotocol.io/specification/2026-07-28/deprecated">사용 비권장</a></li>
+<li><strong>유틸리티</strong>: 인수 자동 완성 및 페이지 나누기처럼 여러 영역에 걸쳐 쓰이는 기능. Logging은 <a href="https://modelcontextprotocol.io/specification/2026-07-28/deprecated">사용 비권장</a></li>
+</ul>
+<p>모든 구현은 기본 프로토콜, 버전 관리, 메시지 패턴을 지원해야 합니다(<strong>MUST</strong>). 나머지 구성 요소는 애플리케이션의 구체적인 필요에 따라 구현할 수 있습니다(<strong>MAY</strong>).</p>
+<p>이러한 프로토콜 계층은 역할을 명확히 나누면서도 client와 server 사이의 다양한 상호작용을 가능하게 합니다. 모듈식 설계 덕분에 각 구현은 필요한 기능만 지원할 수 있습니다.</p>
+<h2 aria-labelledby="_R_b9deehld74t9_" id="messages"><span id="_R_b9deehld74t9_">1. 메시지</span></h2>
+<p>MCP client와 server 사이의 모든 메시지에는 다음 필수 요건(<strong>MUST</strong>)이 적용됩니다. 메시지는 <a href="https://www.jsonrpc.org/specification">JSON-RPC 2.0</a> 명세를 따라야 합니다. 프로토콜은 다음과 같은 메시지 유형을 정의합니다.</p>
+<h3 aria-labelledby="_R_f9deehld74t9_" id="requests"><span id="_R_f9deehld74t9_">1.1 요청</span></h3>
+<p>client는 작업을 시작하기 위해 server에 <a href="https://modelcontextprotocol.io/specification/2026-07-28/schema#jsonrpcrequest">요청</a>을 보냅니다.</p>
+<pre tabindex="0"><code>{
+  jsonrpc: "2.0";
+  id: string | number;
+  method: string;
+  params?: {
+    [key: string]: unknown;
+  };
+}
+</code></pre>
+<ul>
+<li>요청에는 문자열 또는 정수 ID가 포함되어야 합니다(<strong>MUST</strong>).</li>
+<li>기본 JSON-RPC와 달리 다음 금지 요건(<strong>MUST NOT</strong>)이 적용됩니다. ID는 <code>null</code>일 수 없습니다.</li>
+<li>요청 ID는 발신자가 보냈지만 아직 응답을 받지 못한 다른 어떤 요청의 ID와도 같아서는 안 됩니다(<strong>MUST NOT</strong>).</li>
+</ul>
+<h3 aria-labelledby="_R_n9deehld74t9_" id="responses"><span id="_R_n9deehld74t9_">1.2 응답</span></h3>
+<p>응답은 요청에 대한 회신으로 전송되며, 작업의 결과 또는 오류를 담습니다.</p>
+<h4 aria-labelledby="_R_r9deehld74t9_" id="result-responses"><span id="_R_r9deehld74t9_">1.2.1 결과 응답</span></h4>
+<p>작업이 성공적으로 완료되면 <a href="https://modelcontextprotocol.io/specification/2026-07-28/schema#jsonrpcresultresponse">결과 응답</a>이 전송됩니다.</p>
+<pre tabindex="0"><code>{
+  jsonrpc: "2.0";
+  id: string | number;
+  result: {
+    resultType: string;
+    [key: string]: unknown;
+  };
+}
+</code></pre>
+<ul>
+<li>결과 응답에는 해당 요청과 동일한 ID가 포함되어야 합니다(<strong>MUST</strong>).</li>
+<li>결과 응답의 필수 요건(<strong>MUST</strong>): <code>result</code> 필드를 포함해야 합니다.</li>
+<li><code>result</code>는 어떠한 JSON 객체 구조든 따를 수 있습니다(<strong>MAY</strong>).</li>
+<li><code>result</code>의 필수 요건(<strong>MUST</strong>): 결과의 유형을 나타내는 <code>resultType</code> 필드를 포함해야 합니다.</li>
+</ul>
+<h5 id="st-heading-0001">1.2.1.1 ResultType</h5>
+<p>결과의 <code>resultType</code> 필드는 반환되는 결과의 유형을 나타냅니다. MCP는 다형적 결과 유형을 지원하므로 server는 요청의 처리 결과에 따라 서로 다른 구조를 반환할 수 있습니다. <code>resultType</code> 필드는 문자열이며, client는 이 값을 사용해 <code>result</code> 객체를 어떻게 파싱하고 처리할지 결정할 수 있습니다.</p>
+<ul>
+<li><code>resultType</code> 값이 <code>"complete"</code>이면 요청이 성공적으로 완료되었으며 결과에 최종 콘텐츠가 들어 있음을 뜻합니다.</li>
+<li><code>resultType</code> 값이 <code>"input_required"</code>이면 요청이 아직 완료되지 않았으며, 요청을 처리하려면 더 많은 정보가 필요함을 뜻합니다. 결과에는 필요한 추가 정보를 담은 <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr#inputrequiredresult"><code>InputRequiredResult</code></a> 객체가 들어 있습니다.</li>
+<li>확장에 허용되는 사항(<strong>MAY</strong>): <code>ResultType</code> 값을 추가할 수 있습니다. 지원되는 <code>ResultType</code> 값의 집합에는 다음 필수 요건(<strong>MUST</strong>)이 적용됩니다. 핵심 프로토콜에서 정의한 값의 집합을 바탕으로 구성하고, capability(지원 기능)를 통해 알린 지원 확장의 추가 값도 모두 포함해야 합니다.</li>
+<li>client가 인식하지 못하는 <code>resultType</code> 값은 모두 유효하지 않은 것으로 간주해야 합니다(<strong>MUST</strong>).</li>
+<li><code>resultType</code>을 포함하지 않는 이전 프로토콜 버전의 server와 하위 호환성을 유지하기 위해 client는 다음 필수 요건(<strong>MUST</strong>)을 따라야 합니다. <code>resultType</code>이 없는 경우 그 값을 <code>"complete"</code>로 처리해야 합니다.</li>
+</ul>
+<h4 aria-labelledby="_R_199deehld74t9_" id="error-responses"><span id="_R_199deehld74t9_">1.2.2 오류 응답</span></h4>
+<p>작업이 실패하거나 작업 중 오류가 발생하면 <a href="https://modelcontextprotocol.io/specification/2026-07-28/schema#jsonrpcerrorresponse">오류 응답</a>이 전송됩니다.</p>
+<pre tabindex="0"><code>{
+  jsonrpc: "2.0";
+  id?: string | number;
+  error: {
+    code: number;
+    message: string;
+    data?: unknown;
+  }
+}
+</code></pre>
+<ul>
+<li>오류 응답에는 해당 요청과 동일한 ID가 포함되어야 합니다(<strong>MUST</strong>). 단, 요청 형식이 잘못되어 ID를 읽을 수 없었던 오류 사례는 예외입니다.</li>
+<li>오류 응답의 필수 요건(<strong>MUST</strong>): <code>error</code> 필드를 포함하고, 그 안에 <code>code</code>와 <code>message</code>를 담아야 합니다.</li>
+<li>오류 코드는 정수여야 합니다(<strong>MUST</strong>).</li>
+<li>오류 응답에 허용되는 사항(<strong>MAY</strong>): <code>data</code> 멤버를 포함해 중첩된 오류 등 유형에 제한 없이 추가 정보를 담을 수 있습니다.</li>
+</ul>
+<h4 aria-labelledby="_R_1h9deehld74t9_" id="error-codes"><span id="_R_1h9deehld74t9_">1.2.3 오류 코드</span></h4>
+<p>MCP는 일반적인 프로토콜 실패에 표준 JSON-RPC 2.0 오류 코드(<code>-32700</code>, <code>-32600</code>~<code>-32603</code>)를 사용합니다.</p>
+<p>JSON-RPC 2.0은 구현에서 정의하는 server 오류를 위해 <code>-32000</code>~<code>-32099</code> 범위를 예약해 둡니다. MCP는 이 범위를 다음과 같이 나눕니다.</p>
+<ul>
+<li><strong><code>-32000</code>~<code>-32019</code> — 레거시.</strong> 이 하위 범위의 코드는 이 정책이 도입되기 전에 각 구현에서 할당한 것입니다. 이 하위 범위에는 새 코드를 할당해서는 안 되며(<strong>MUST NOT</strong>), 새 구현에서는 이 하위 범위의 코드를 아예 사용하지 않는 것이 권장됩니다(<strong>SHOULD NOT</strong>). <code>-32002</code>(아래 참조)를 제외하면, 수신자는 이 코드들에 특정한 의미가 있다고 가정해서는 안 됩니다(<strong>MUST NOT</strong>).</li>
+<li><strong><code>-32020</code>~<code>-32099</code> — MCP 명세에 예약됨.</strong> 이 하위 범위의 오류 코드는 MCP 명세에서만 정의하며 <a href="https://modelcontextprotocol.io/specification/2026-07-28/schema">스키마</a>에 기록합니다. 구현은 이 하위 범위에서 이 명세가 정의하지 않은 코드를 내보내서는 안 되며(<strong>MUST NOT</strong>), 정의된 코드는 명세에 규정된 의미로만 사용해야 합니다(<strong>MUST</strong>).</li>
+</ul>
+<p>MCP는 다음 오류 코드를 정의합니다.</p>
+<div role="presentation"><div aria-label="오류 코드 표" class="mcp-table-scroll" role="region" tabindex="0"><div role="presentation"><div><table><thead><tr><th>코드</th><th>이름</th></tr></thead><tbody><tr><td><code>-32020</code></td><td><a href="https://modelcontextprotocol.io/specification/2026-07-28/schema#headermismatcherror"><code>HeaderMismatch</code></a></td></tr><tr><td><code>-32021</code></td><td><a href="https://modelcontextprotocol.io/specification/2026-07-28/schema#missingrequiredclientcapabilityerror"><code>MissingRequiredClientCapability</code></a></td></tr><tr><td><code>-32022</code></td><td><a href="https://modelcontextprotocol.io/specification/2026-07-28/schema#unsupportedprotocolversionerror"><code>UnsupportedProtocolVersion</code></a></td></tr></tbody></table></div></div></div></div>
+<p>이전 프로토콜 버전에서 정의한 코드는 계속 예약되며 재사용되지 않습니다. 이 프로토콜 버전의 구현은 다음 코드를 내보내서는 안 됩니다(<strong>MUST NOT</strong>).</p>
+<ul>
+<li><code>-32002</code> — 리소스를 찾을 수 없음(2025-11-25 및 이전 버전, <code>-32602</code>로 대체됨). client에는 다음이 <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/resources#error-handling">권장됩니다(<strong>SHOULD</strong>). 이전 버전을 구현한 server에서 보내는 <code>-32002</code>를 계속 받아들입니다</a>.</li>
+<li><code>-32042</code> — URL elicitation 필요(2025-11-25 버전에만 해당).</li>
+</ul>
+<p>구현 내부에서만 발생하는 오류(예: SDK 내부에서 발생한 요청 시간 초과)에 대해서는 현재 이 명세가 코드를 할당하지 않습니다. 로컬 오류를 JSON-RPC 형태의 구조로 드러내는 구현은 해당 오류가 통신 상대에게서 받은 오류로 오인되지 않도록 하는 것이 좋습니다. 향후 명세에서는 일반적인 로컬 오류 상황에 대한 표준 코드를 예약된 하위 범위에 정의할 수도 있습니다.</p>
+<p>이 명세에서 정의하지 않은 목적의 새 오류 코드에 대한 권장 사항(<strong>SHOULD</strong>): JSON-RPC 예약 범위(<code>-32768</code>~<code>-32000</code>) 밖에 할당합니다. 나머지 정수 범위는 애플리케이션이 정의하는 오류에 사용할 수 있습니다.</p>
+<h3 aria-labelledby="_R_259deehld74t9_" id="notifications"><span id="_R_259deehld74t9_">1.3 알림</span></h3>
+<p><a href="https://modelcontextprotocol.io/specification/2026-07-28/schema#jsonrpcnotification">알림</a>은 client에서 server로 또는 그 반대로 보내는 단방향 메시지입니다. 수신자는 응답을 보내서는 안 됩니다(<strong>MUST NOT</strong>).</p>
+<pre tabindex="0"><code>{
+  jsonrpc: "2.0";
+  method: string;
+  params?: {
+    [key: string]: unknown;
+  };
+}
+</code></pre>
+<ul>
+<li>알림에는 ID가 포함되어서는 안 됩니다(<strong>MUST NOT</strong>).</li>
+</ul>
+<h3 aria-labelledby="_R_2d9deehld74t9_" id="message-patterns"><span id="_R_2d9deehld74t9_">1.4 메시지 패턴</span></h3>
+<p>Model Context Protocol(MCP)은 client와 server가 상호작용하는 방식을 규정하는 여러 <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns">메시지 패턴</a>을 지원합니다.</p>
+<ol>
+<li><strong><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns#request-and-response">요청 및 응답</a></strong>: client가 server에 요청을 보내면 server가 결과 또는 오류로 응답합니다.</li>
+<li><strong><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns#multi-round-trip-requests">Multi Round-Trip Requests (MRTR)</a></strong>: server가 요청을 완료하려면 client의 추가 입력이 필요합니다(예: elicitation).</li>
+<li><strong><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns#subscribe-and-notify">구독 및 알림</a></strong>: client는 server의 알림 스트림을 구독하고, server는 알림이 발생할 때마다 이를 전송합니다.</li>
+</ol>
+<h2 aria-labelledby="_R_2j9deehld74t9_" id="statelessness"><span id="_R_2j9deehld74t9_">2. Statelessness(무상태성)</span></h2>
+<p>Model Context Protocol(MCP)은 <strong>stateless(무상태) 프로토콜</strong>입니다. 요청을 처리하는 데 필요한 모든 정보가 요청 자체에 들어 있습니다. server는 각 요청을 독립적으로 처리합니다. 동일한 연결이나 스트림에서 받은 요청이라도 이전 요청으로부터 상태를 추론해서는 안 됩니다.</p>
+<p>구체적으로는 다음과 같습니다.</p>
+<ul>
+<li>server는 컨텍스트(예: capability, 프로토콜 버전, client의 식별 정보)를 파악할 때 같은 연결의 이전 요청에 의존해서는 안 됩니다(<strong>MUST NOT</strong>). 모든 요청은 자체 <a href="#_meta"><code>_meta</code></a> 필드에 이 메타데이터를 제공합니다.</li>
+<li>server는 여러 작업, 스레드 또는 대화에 연결된 요청을 처리할 수 있도록 준비하는 것이 좋습니다(<strong>SHOULD</strong>).</li>
+<li>server는 관련 작업을 수행할 때 client에 같은 연결이나 프로세스를 재사용하라고 요구하지 않는 것이 좋습니다(<strong>SHOULD NOT</strong>).</li>
+<li>client는 개별 작업, 스레드 또는 대화의 수명에 맞춰 stdio 프로세스의 수명을 정하지 않는 것이 좋습니다(<strong>SHOULD NOT</strong>).</li>
+<li>여러 요청에 걸쳐 유지해야 하는 상태(예: 장기 실행 작업, 애플리케이션 수준의 핸들)는 client가 요청마다 전달하는 명시적 식별자로 참조해야 합니다(<strong>MUST</strong>).</li>
+</ul>
+<div aria-label="참고" role="note"><div></div><div><p>따라서 STDIO 프로세스처럼 열려 있는 연결이 곧 대화나 세션을 의미하지는 않습니다. client는 같은 전송을 통해 서로 관련 없는 요청을 섞어 보낼 수 있으며, server는 연결이나 프로세스가 같다는 이유로 같은 대화나 세션이 이어진다고 판단해서는 안 됩니다.</p></div></div>
+<p><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/subscriptions"><code>subscriptions/listen</code></a>처럼 오래 유지되는 요청도 요청/응답 패턴을 따릅니다. 다만 응답이 열린 상태로 유지되는 알림 스트림일 뿐입니다. 해당 상태의 범위는 기반 연결이 아니라 요청 자체로 한정됩니다.</p>
+<div aria-label="안내" role="note"><div></div><div><p>요청별 처리 모델이 SDK 코드에 어떻게 반영되는지 단계별로 살펴보려면 <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture#example">아키텍처 가이드</a>를 참조하세요.</p></div></div>
+<h2 aria-labelledby="_R_319deehld74t9_" id="auth"><span id="_R_319deehld74t9_">3. 인증 및 인가</span></h2>
+<p>MCP는 HTTP에서 사용할 수 있는 <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">인가</a> 프레임워크를 제공합니다. HTTP 기반 전송을 사용하는 구현은 이 명세를 따르는 것이 좋습니다(<strong>SHOULD</strong>). 반면 STDIO 전송을 사용하는 구현은 이 명세를 따르지 않는 것이 좋으며(<strong>SHOULD NOT</strong>), 대신 실행 환경에서 자격 증명을 가져옵니다.</p>
+<p>그 밖에도 client와 server는 자체 인증 및 인가 방식을 협상할 수 있습니다(<strong>MAY</strong>).</p>
+<p>MCP의 인증·인가 메커니즘을 더 논의하거나 그 발전에 기여하고 싶다면 <a href="https://github.com/modelcontextprotocol/specification/discussions">GitHub Discussions</a>에 참여해 프로토콜의 미래를 함께 만들어 주세요!</p>
+<h2 aria-labelledby="_R_399deehld74t9_" id="schema"><span id="_R_399deehld74t9_">4. 스키마</span></h2>
+<p>프로토콜의 전체 명세는 <a href="https://github.com/modelcontextprotocol/specification/blob/main/schema/2026-07-28/schema.ts">TypeScript 스키마</a>로 정의됩니다. 이 스키마는 모든 프로토콜 메시지와 구조의 기준입니다.</p>
+<p><a href="https://github.com/modelcontextprotocol/specification/blob/main/schema/2026-07-28/schema.json">JSON Schema</a>도 제공됩니다. 여러 자동화 도구에서 사용할 수 있도록 기준이 되는 TypeScript 스키마에서 자동으로 생성됩니다.</p>
+<h2 aria-labelledby="_R_3f9deehld74t9_" id="json-schema-usage"><span id="_R_3f9deehld74t9_">5. JSON Schema 사용법</span></h2>
+<p>Model Context Protocol은 프로토콜 전반의 유효성 검증에 JSON Schema를 사용합니다. 이 절에서는 MCP 메시지에서 JSON Schema를 어떻게 사용해야 하는지 설명합니다.</p>
+<h3 aria-labelledby="_R_3j9deehld74t9_" id="schema-dialect"><span id="_R_3j9deehld74t9_">5.1 스키마 dialect</span>(방언)</h3>
+<p>MCP는 다음 규칙에 따라 JSON Schema를 지원합니다.</p>
+<ol>
+<li><strong>기본 dialect</strong>: 스키마에 <code>$schema</code> 필드가 없으면 <a href="https://json-schema.org/draft/2020-12/schema">JSON Schema 2020-12</a>를 기본값으로 사용합니다.</li>
+<li><strong>명시적 dialect</strong>: 스키마에 <code>$schema</code> 필드를 포함하여 다른 dialect를 지정할 수 있습니다(MAY).</li>
+<li><strong>지원하는 dialect</strong>: 구현은 적어도 2020-12를 지원해야 하며(MUST), 추가로 어떤 dialect를 지원하는지 문서화하는 것이 좋습니다(SHOULD).</li>
+<li><strong>권장 사항</strong>: 구현자는 JSON Schema 2020-12를 사용하는 것이 좋습니다(RECOMMENDED).</li>
+</ol>
+<h3 aria-labelledby="_R_3p9deehld74t9_" id="example-usage"><span id="_R_3p9deehld74t9_">5.2 사용 예시</span></h3>
+<h4 aria-labelledby="_R_3r9deehld74t9_" id="default-dialect-2020-12-"><span id="_R_3r9deehld74t9_">5.2.1 기본 dialect (2020-12):</span></h4>
+<pre tabindex="0"><code>{
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "age": { "type": "integer", "minimum": 0 }
+  },
+  "required": ["name"]
+}
+</code></pre>
+<h4 aria-labelledby="_R_3v9deehld74t9_" id="explicit-dialect-draft-07-"><span id="_R_3v9deehld74t9_">5.2.2 명시적 dialect (draft-07):</span></h4>
+<pre tabindex="0"><code>{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "age": { "type": "integer", "minimum": 0 }
+  },
+  "required": ["name"]
+}
+</code></pre>
+<h3 aria-labelledby="_R_439deehld74t9_" id="implementation-requirements"><span id="_R_439deehld74t9_">5.3 구현 요구 사항</span></h3>
+<ul>
+<li>client와 server의 필수 요건(<strong>MUST</strong>): <code>$schema</code> 필드가 명시되지 않은 스키마에 대해 JSON Schema 2020-12를 지원해야 합니다.</li>
+<li>client와 server는 선언된 dialect 또는 기본 dialect에 따라 스키마를 검증해야 합니다(<strong>MUST</strong>). 지원하지 않는 dialect는 지원되지 않음을 나타내는 적절한 오류를 반환하여 처리해야 합니다(<strong>MUST</strong>).</li>
+<li>client와 server는 지원하는 스키마 dialect를 문서화하는 것이 좋습니다(<strong>SHOULD</strong>).</li>
+</ul>
+<h3 aria-labelledby="_R_479deehld74t9_" id="schema-validation"><span id="_R_479deehld74t9_">5.4 스키마 검증</span></h3>
+<ul>
+<li>스키마는 선언된 dialect 또는 기본 dialect에 따라 유효해야 합니다(<strong>MUST</strong>).</li>
+</ul>
+<h3 aria-labelledby="_R_4b9deehld74t9_" id="$ref-resolution"><span id="_R_4b9deehld74t9_">5.5 <code>$ref</code> 참조 해석</span></h3>
+<p>JSON Schema 2020-12에서는 <code>$ref</code>가 절대 URI를 가리킬 수 있습니다. 다만 구현에는 다음과 같은 금지 사항(<strong>MUST NOT</strong>)이 적용됩니다. 네트워크 URI로 해석되는 <code>$ref</code> 값의 참조 대상을 자동으로 가져와서는 안 됩니다.</p>
+<p>구현은 명시적으로 활성화해야 작동하는 모드를 제공할 수 있습니다(<strong>MAY</strong>). 이 모드는 로컬이 아닌 <code>$ref</code>의 참조 대상을 가져오며, 기본적으로 비활성화해야 합니다(<strong>MUST</strong>). 또한 호스트 허용 목록을 적용하거나 최소한 루프백, 링크 로컬, 사설 네트워크 주소를 거부하고, 시간 초과와 크기 제한을 적용하며, 참조 대상을 가져온 URI를 기록하는 것이 좋습니다(<strong>SHOULD</strong>).</p>
+<p>외부 <code>$ref</code>의 참조를 해석하지 못해 검증에 실패한 스키마는 별도 표시 없이 입력을 허용하는 스키마로 처리하지 말고 거부하는 것이 좋습니다(<strong>SHOULD</strong>).</p>
+<h3 aria-labelledby="_R_4j9deehld74t9_" id="composition-keyword-resource-use"><span id="_R_4j9deehld74t9_">5.6 조합 키워드의 리소스 사용</span></h3>
+<p>조합 키워드(<code>anyOf</code>, <code>oneOf</code>, <code>allOf</code>, <code>if</code>/<code>then</code>/<code>else</code>)와 <code>$defs</code>를 사용하면 다양한 조건을 스키마에 표현할 수 있지만, 검증에 많은 리소스가 들 수 있습니다. 구현은 악성 스키마가 검증기에 대한 서비스 거부 공격의 수단이 되지 않도록 스키마의 최대 깊이, 하위 스키마의 총 개수 상한 또는 검증 한 건당 허용 시간 등 합리적인 제한을 적용하는 것이 좋습니다(<strong>SHOULD</strong>).</p>
+<h2 aria-labelledby="_R_4n9deehld74t9_" id="general-fields"><span id="_R_4n9deehld74t9_">6. 일반 필드</span></h2>
+<h3 aria-labelledby="_R_4p9deehld74t9_" id="_meta"><span id="_R_4p9deehld74t9_">6.1 <code>_meta</code></span></h3>
+<p>MCP는 client와 server가 상호작용에 추가 메타데이터를 첨부할 수 있도록 <code>_meta</code> 속성/매개변수를 사용합니다.</p>
+<p>아래에 명시된 일부 키 이름은 프로토콜 수준의 메타데이터용으로 MCP에 예약되어 있습니다. 구현은 이 키의 값에 관해 어떤 가정도 해서는 안 됩니다(<strong>MUST NOT</strong>).</p>
+<p><strong>키 이름 형식:</strong> 유효한 <code>_meta</code> 키 이름은 두 부분, 즉 선택 사항인 <strong>접두사</strong>와 <strong>이름</strong>으로 구성됩니다.</p>
+<p><strong>접두사:</strong></p>
+<ul>
+<li>접두사를 지정한다면 레이블을 점(<code>.</code>)으로 구분하고 끝에 슬래시(<code>/</code>)를 붙여야 합니다(MUST).
+<ul>
+<li>레이블은 알파벳으로 시작하고 알파벳 또는 숫자로 끝나야 합니다(MUST). 중간에는 알파벳, 숫자 또는 하이픈(<code>-</code>)을 사용할 수 있습니다.</li>
+<li>구현은 역순 DNS 표기법을 사용하는 것이 좋습니다(SHOULD, 예: <code>example.com/</code> 대신 <code>com.example/</code>).</li>
+</ul>
+</li>
+<li>두 번째 레이블이 <code>modelcontextprotocol</code> 또는 <code>mcp</code>인 접두사는 모두 MCP에서 사용하도록 <strong>예약되어 있습니다</strong>.
+<ul>
+<li>예를 들어 <code>io.modelcontextprotocol/</code>, <code>dev.mcp/</code>, <code>org.modelcontextprotocol.api/</code>, <code>com.mcp.tools/</code>은 모두 예약되어 있습니다.</li>
+<li>그러나 <code>com.example.mcp/</code>은 두 번째 레이블이 <code>example</code>이므로 예약되어 있지 않습니다.</li>
+</ul>
+</li>
+</ul>
+<p><strong>이름:</strong></p>
+<ul>
+<li>비어 있지 않은 이름은 반드시(MUST) 영숫자 문자(<code>[a-z0-9A-Z]</code>)로 시작하고 끝나야 합니다.</li>
+<li>첫 문자와 마지막 문자 사이에 넣을 수 있는 문자(MAY): 하이픈(<code>-</code>), 밑줄(<code>_</code>), 점(<code>.</code>), 영숫자.</li>
+</ul>
+<p><strong>예약된 키:</strong></p>
+<p>이 명세에서는 다음 <code>_meta</code> 키를 예약합니다.</p>
+<div role="presentation"><div aria-label="예약된 메타데이터 키 표" class="mcp-table-scroll mcp-table-wide" role="region" tabindex="0"><div role="presentation"><div><table><thead><tr><th>키</th><th>설명</th><th>정의 위치</th></tr></thead><tbody><tr><td><code>progressToken</code></td><td>해당 요청의 진행 상황 알림을 활성화</td><td><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/progress">진행 상황</a></td></tr><tr><td><code>io.modelcontextprotocol/protocolVersion</code></td><td>요청에 적용되는 프로토콜 버전</td><td>요청별 프로토콜 필드(아래 참조)</td></tr><tr><td><code>io.modelcontextprotocol/clientInfo</code></td><td>client 이름과 버전</td><td>요청별 프로토콜 필드(아래 참조)</td></tr><tr><td><code>io.modelcontextprotocol/clientCapabilities</code></td><td>요청과 관련된 client capability 목록</td><td>요청별 프로토콜 필드(아래 참조)</td></tr><tr><td><code>io.modelcontextprotocol/logLevel</code></td><td>server가 요청에 대해 출력할 로그의 최소 레벨</td><td><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/logging">Logging</a></td></tr><tr><td><code>io.modelcontextprotocol/serverInfo</code></td><td>server 이름과 버전</td><td>응답별 프로토콜 필드(아래 참조)</td></tr><tr><td><code>io.modelcontextprotocol/subscriptionId</code></td><td>알림을 해당 알림이 발생한 구독과 연결</td><td><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/subscriptions">구독</a></td></tr><tr><td><code>traceparent</code>, <code>tracestate</code>, <code>baggage</code></td><td>OpenTelemetry 추적 컨텍스트 전파</td><td>OpenTelemetry 추적 컨텍스트(아래 참조)</td></tr></tbody></table></div></div></div></div>
+<p>공식 <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning#extension-negotiation">확장</a>은 <code>_meta</code> 키를 <code>io.modelcontextprotocol/</code> 접두사 아래에 추가로 정의하며, 제3자 확장은 각 공급업체의 자체 접두사를 사용합니다. 두 경우 모두 키는 해당 확장의 문서에 명시됩니다.</p>
+<p><strong>요청별 프로토콜 필드:</strong></p>
+<p>client 요청은 다음 <code>io.modelcontextprotocol/*</code> 필드를 <code>_meta</code>에 담습니다. 필수로 표시된 필드는 모든 요청에 반드시 포함해야 합니다(<strong>MUST</strong>). server는 이 필드를 사용해 이전 연결 상태에 의존하지 않고 사용 중인 프로토콜 버전과 capability를 식별합니다. 버전 협상 규칙은 <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning">버전 관리 및 호환성</a>을 참조하세요.</p>
+<div role="presentation"><div aria-label="요청별 프로토콜 필드 표" class="mcp-table-scroll mcp-table-wide" role="region" tabindex="0"><div role="presentation"><div><table><thead><tr><th>키</th><th>타입</th><th>필수</th><th>설명</th></tr></thead><tbody><tr><td><code>io.modelcontextprotocol/protocolVersion</code></td><td><code>string</code></td><td>예</td><td>이 요청에 적용되는 프로토콜 버전(예: <code>"2026-07-28"</code>)</td></tr><tr><td><code>io.modelcontextprotocol/clientInfo</code></td><td><code>Implementation</code></td><td>아니요</td><td>client 이름과 버전</td></tr><tr><td><code>io.modelcontextprotocol/clientCapabilities</code></td><td><code>ClientCapabilities</code></td><td>예</td><td>이 요청과 관련된 client capability 목록</td></tr><tr><td><code>io.modelcontextprotocol/logLevel</code></td><td><code>LoggingLevel</code></td><td>아니요</td><td>server가 이 요청에 대해 출력할 로그의 최소 레벨</td></tr></tbody></table></div></div></div></div>
+<p>필수 필드가 하나라도 누락된 요청은 형식에 맞지 않습니다. server는 반드시(<strong>MUST</strong>) JSON-RPC 오류 코드 <code>-32602</code>(Invalid params)로 이 요청을 거부해야 합니다. HTTP에서는 응답 상태가 반드시(<strong>MUST</strong>) <code>400 Bad Request</code>이어야 합니다.</p>
+<p>client는 별도로 포함하지 않도록 구성된 경우가 아니면 모든 요청에 다음 필드를 포함하는 것이 권장됩니다(<strong>SHOULD</strong>): <code>io.modelcontextprotocol/clientInfo</code>.</p>
+<p>server는 client가 선언하지 않은 capability에 의존해서는 안 됩니다(<strong>MUST NOT</strong>). 요청을 처리하는 데 client가 <code>io.modelcontextprotocol/clientCapabilities</code>에 포함하지 않은 capability가 필요하다면, server는 반드시(<strong>MUST</strong>) <a href="https://modelcontextprotocol.io/specification/2026-07-28/schema#missingrequiredclientcapabilityerror"><code>MissingRequiredClientCapabilityError</code></a>(<code>-32021</code>)를 반환하고 그 오류의 <code>data.requiredCapabilities</code>에 누락된 capability를 나열해야 합니다. HTTP에서는 응답 상태가 반드시(<strong>MUST</strong>) <code>400 Bad Request</code>이어야 합니다.</p>
+<p><strong>응답별 프로토콜 필드:</strong></p>
+<p>server는 이전 연결 상태에 의존하지 않고 자신을 식별할 수 있도록, 별도로 포함하지 않게 구성된 경우가 아니라면 다음과 같이 하는 것이 권장됩니다(<strong>SHOULD</strong>). 아래 <code>io.modelcontextprotocol/*</code> 필드를 모든 결과의 <code>_meta</code>에 포함합니다.</p>
+<div role="presentation"><div aria-label="응답별 프로토콜 필드 표" class="mcp-table-scroll mcp-table-wide" role="region" tabindex="0"><div role="presentation"><div><table><thead><tr><th>키</th><th>타입</th><th>필수</th><th>설명</th></tr></thead><tbody><tr><td><code>io.modelcontextprotocol/serverInfo</code></td><td><code>Implementation</code></td><td>아니요</td><td>server 이름과 버전</td></tr></tbody></table></div></div></div></div>
+<div aria-label="참고" role="note"><div></div><div><p><code>io.modelcontextprotocol/clientInfo</code>와 <code>io.modelcontextprotocol/serverInfo</code>는 송신자가 직접 제공하는 정보로, 프로토콜이 검증하지 않습니다. 이 정보는 화면 표시, 로깅, 디버깅에 사용하기 위한 것입니다. 구현체는 이 정보를 이용해 client나 server의 동작을 바꾸지 않는 것이 권장되며(<strong>SHOULD NOT</strong>), 보안 결정을 내릴 때도 이 정보에 의존하지 않는 것이 권장됩니다(<strong>SHOULD NOT</strong>).</p></div></div>
+<p><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/subscriptions"><code>subscriptions/listen</code></a> 스트림으로 전달하는 알림의 경우, server는 반드시(<strong>MUST</strong>) <code>io.modelcontextprotocol/subscriptionId</code>를 <code>_meta</code>에 포함해야 합니다. 그래야 client가 알림을 해당 알림이 발생한 구독 요청과 연결할 수 있습니다.</p>
+<p><strong>OpenTelemetry 추적 컨텍스트:</strong></p>
+<p>위의 접두사 요건에 대한 예외로, <code>traceparent</code>, <code>tracestate</code>, <code>baggage</code> 키는 <a href="https://opentelemetry.io/">OpenTelemetry</a> 추적 컨텍스트 전파용으로 예약되어 있습니다. 이 키가 있으면 각 값은 반드시(MUST) 해당하는 <a href="https://www.w3.org/TR/trace-context/">W3C Trace Context</a> 또는 <a href="https://www.w3.org/TR/baggage/">W3C Baggage</a> 형식을 따라야 합니다.</p>
+<p>이 예외는 기존 구현체 및 <a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/mcp/">MCP용 OpenTelemetry 의미 규약</a>과의 호환성을 유지하기 위한 것입니다.</p>
+<p><code>_meta</code>의 추적 컨텍스트 예시(규범 아님):</p>
+<pre tabindex="0"><code>{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "get_weather",
+    "arguments": {
+      "location": "New York"
+    },
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientInfo": {
+        "name": "ExampleClient",
+        "version": "1.0.0"
+      },
+      "io.modelcontextprotocol/clientCapabilities": {},
+      "traceparent": "00-0af7651916cd43dd8448eb211c80319c-00f067aa0ba902b7-01"
+    }
+  }
+}
+</code></pre>
+<h3 aria-labelledby="_R_6h9deehld74t9_" id="icons"><span id="_R_6h9deehld74t9_">6.2 <code>icons</code></span></h3>
+<p><code>icons</code> 속성을 사용하면 server가 자신의 resource, tool, prompt, 구현체를 시각적으로 식별할 수 있는 요소를 표준 방식으로 제공할 수 있습니다. 아이콘은 시각적 맥락을 더하고 사용 가능한 기능을 쉽게 찾도록 해 사용자 인터페이스를 개선합니다.</p>
+<p>아이콘은 <code>Icon</code> 객체의 배열로 표현되며, 각 아이콘에는 다음 항목이 들어갑니다.</p>
+<ul>
+<li><code>src</code>: 아이콘 리소스를 가리키는 URI(필수). 다음 중 하나일 수 있습니다.
+<ul>
+<li>이미지 파일을 가리키는 HTTP/HTTPS URL</li>
+<li>base64로 인코딩된 이미지 데이터를 담은 데이터 URI</li>
+</ul>
+</li>
+<li><code>mimeType</code>: server가 타입을 제공하지 않았거나 일반적인 타입을 제공한 경우 지정할 수 있는 MIME 타입(선택)</li>
+<li><code>sizes</code>: 크기 지정값의 배열(선택). 예로는 <code>["48x48"]</code>, SVG처럼 크기를 조절할 수 있는 형식의 <code>["any"]</code>, 여러 크기를 지정하는 <code>["48x48", "96x96"]</code>이 있습니다.</li>
+<li><code>theme</code>: 아이콘 배경에 선호하는 테마(<code>light</code> 또는 <code>dark</code>, 선택)</li>
+</ul>
+<p><strong>필수 MIME 타입 지원:</strong></p>
+<p>아이콘 렌더링을 지원하는 client는 반드시(<strong>MUST</strong>) 최소한 다음 MIME 타입을 지원해야 합니다.</p>
+<ul>
+<li><code>image/png</code> - PNG 이미지(안전하며 호환성이 보편적임)</li>
+<li><code>image/jpeg</code>(및 <code>image/jpg</code>) - JPEG 이미지(안전하며 호환성이 보편적임)</li>
+</ul>
+<p>아이콘 렌더링을 지원하는 client는 다음 MIME 타입도 지원하는 것이 권장됩니다(<strong>SHOULD</strong>).</p>
+<ul>
+<li><code>image/svg+xml</code> - SVG 이미지(크기를 조절할 수 있지만 아래에 설명된 보안 조치가 필요함)</li>
+<li><code>image/webp</code> - WebP 이미지(현대적이고 효율적인 형식)</li>
+</ul>
+<p><strong>보안 고려 사항:</strong></p>
+<p>아이콘 메타데이터를 사용하는 쪽에서는 보안 침해를 막기 위해 아이콘을 처리할 때 반드시(<strong>MUST</strong>) 적절한 보안 조치를 취해야 합니다.</p>
+<ul>
+<li>아이콘 메타데이터와 아이콘 바이트를 신뢰할 수 없는 입력으로 취급하고, 네트워크, 개인정보 보호, 파싱과 관련된 위험에 대비합니다.</li>
+<li>아이콘 URI가 HTTPS 또는 <code>data:</code> URI인지 확인합니다. client는 반드시(<strong>MUST</strong>) <code>javascript:</code>, <code>file:</code>, <code>ftp:</code>, <code>ws:</code>, 로컬 앱 URI 스킴과 같이 안전하지 않은 스킴을 사용하거나 안전하지 않은 리디렉션을 사용하는 아이콘 URI를 거부해야 합니다.
+<ul>
+<li>스킴 변경과 다른 출처의 호스트로 향하는 리디렉션을 허용하지 않습니다.</li>
+</ul>
+</li>
+<li>이미지 파일이 지나치게 크거나, 가로·세로 치수가 너무 크거나, 프레임 수가 너무 많을 때(예: GIF) 발생할 수 있는 리소스 고갈 공격에 대비합니다.
+<ul>
+<li>아이콘을 사용하는 쪽에서는 이미지와 콘텐츠 크기에 제한을 둘 수 있습니다(<strong>MAY</strong>).</li>
+</ul>
+</li>
+<li>아이콘을 가져올 때는 자격 증명을 사용하지 않습니다. 쿠키, <code>Authorization</code> 헤더, client 자격 증명을 보내지 않습니다.</li>
+<li>아이콘 URI가 server와 같은 출처인지 확인합니다. 이렇게 하면 데이터나 추적 정보가 제3자에게 노출될 위험을 최소화할 수 있습니다.</li>
+<li>아이콘의 페이로드에 실행 가능한 콘텐츠가 들어 있을 수 있으므로(<strong>MAY</strong>), 아이콘을 가져오거나 렌더링할 때 주의합니다(예: <a href="https://www.w3.org/TR/SVG11/script.html">내장 JavaScript</a> 또는 <a href="https://www.w3.org/TR/SVG11/extend.html">확장 기능</a>이 있는 SVG).
+<ul>
+<li>아이콘을 사용하는 쪽에서는 렌더링 전에 특정 파일 유형을 차단하거나, 그 밖의 방법으로 아이콘 파일에서 위험 요소를 제거할 수 있습니다(<strong>MAY</strong>).</li>
+</ul>
+</li>
+<li>렌더링하기 전에 MIME 타입과 파일 내용을 검증합니다. MIME 타입 정보는 참고용으로만 취급합니다. 매직 바이트로 콘텐츠 유형을 판별하고, 유형이 일치하지 않거나 알 수 없는 경우 거부합니다.
+<ul>
+<li>엄격한 이미지 유형 허용 목록을 유지합니다.</li>
+</ul>
+</li>
+</ul>
+<p><strong>사용 방법:</strong></p>
+<p>아이콘은 다음 항목에 첨부할 수 있습니다.</p>
+<ul>
+<li><code>Implementation</code>: MCP server 또는 client 구현체를 시각적으로 식별하는 요소</li>
+<li><code>Tool</code>: tool의 기능을 시각적으로 나타내는 요소</li>
+<li><code>Prompt</code>: prompt 템플릿과 함께 표시할 아이콘</li>
+<li><code>Resource</code>: 서로 다른 resource 유형을 구분하는 시각적 표시</li>
+</ul>
+<p>다양한 표시 환경과 해상도를 지원하기 위해 여러 아이콘을 제공할 수 있습니다. client는 자신의 UI 요구 사항에 가장 적합한 아이콘을 선택하는 것이 좋습니다.</p></div>
+</article><footer class="st-attribution">비공식 AI 한국어 번역 · <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic">공식 원문</a><p class="mcp-upstream-notice">원문 저작권: Model Context Protocol a Series of LF Projects, LLC. · <a href="../architecture/upstream-license.txt">원문 라이선스 사본</a> · 명세의 비공식 한국어 번역이며 문장과 표시 형식을 변경했습니다.</p></footer></article>

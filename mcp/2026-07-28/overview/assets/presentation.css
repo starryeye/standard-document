@@ -1,0 +1,20 @@
+/* Scoped to the Overview chapter; the plugin stylesheet is not modified. */
+.st-reader#mcp-overview, .st-reader #mcp-overview { word-break: keep-all; overflow-wrap: anywhere; }
+.st-reader #mcp-overview code { word-break: normal; overflow-wrap: anywhere; }
+.st-reader #mcp-overview pre code { overflow-wrap: normal; }
+.st-reader #mcp-overview .header-link { display: none; }
+.st-reader #mcp-overview [role=note] { border-inline-start: .2rem solid #718bad; padding-inline-start: .9rem; }
+.st-reader #mcp-overview .mcp-table-scroll { max-width: 100%; overflow-x: auto; margin-block: 1rem; }
+.st-reader #mcp-overview .mcp-table-scroll table { display: table; width: 100%; margin: 0; max-width: none; }
+.st-reader #mcp-overview .mcp-table-scroll td:first-child code { white-space: nowrap; }
+.st-reader #mcp-overview .mcp-table-scroll th:nth-child(3) { white-space: nowrap; }
+.st-reader #mcp-overview .mcp-table-wide table { width: max(100%, 680px); table-layout: fixed; }
+.st-reader #mcp-overview .mcp-table-wide th:first-child { width: 390px; }
+.st-reader #mcp-overview .mcp-table-wide th:nth-child(2):nth-last-child(3) { width: 115px; }
+.st-reader #mcp-overview .mcp-table-wide th:nth-child(3):nth-last-child(2) { width: 58px; }
+.st-reader #mcp-overview .mcp-table-wide code { font-size: .85em; }
+.st-reader:has(#mcp-overview) .st-document-title,
+body:has(#mcp-overview) .page__title { word-break: keep-all; text-wrap: balance; }
+.st-reader #mcp-overview :is(pre, .mcp-table-scroll):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.st-reader.mcp-series-nav { padding-block: 1.1rem 0; }
+.st-reader .mcp-upstream-notice { margin-top: .55rem; word-break: keep-all; }
