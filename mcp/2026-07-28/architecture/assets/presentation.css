@@ -4,3 +4,10 @@
 .st-reader .st-upstream-notice { margin-top: .55rem; word-break: keep-all; overflow-wrap: anywhere; }
 /* The blog theme inserts redundant focusable permalinks after loading. */
 .st-reader #mcp-architecture .header-link { display: none; }
+
+.st-reader .st-source-diagram { margin: 1.2rem 0; }
+.st-reader .st-source-diagram img {
+  display: block; width: 100%; max-width: 100%; height: auto; background: #fff;
+}
+.st-reader .st-source-diagram figcaption { display: block; margin-top: .55rem; font-size: .9em; }
+.st-mcp-nav { max-width: 48rem; margin: 1.25rem auto 0; padding: 0 1rem; }

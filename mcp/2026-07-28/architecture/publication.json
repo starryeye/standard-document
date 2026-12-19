@@ -11,11 +11,26 @@
     "native_article_sha256": "611220aee7b4bc3bad24080c95ab4a0d8cbac44993f65559aadb60f568d2e1d9"
   },
   "public": {
-    "html_sha256": "00bc636ffea26d38ee6ddb1790df6c7f3bad2d7004bd0a37855f4e04bf73e9c4",
-    "article_sha256": "6b52d228191715e923f7f1f184e022245c7b72bd9cbac745aac36f0039985361",
+    "html_sha256": "677dd468b90569aa8c0d0048912bc20465213ed6c3f6d8e7eaffba71420dcc74",
+    "article_sha256": "73bccfeb18ed505cdbc66ab92c48fefebe83c8015431c1ac0d116bde4ec07959",
     "reader_css_sha256": "617034487c1c64485c9721129d01f22452efa0d8508778eeeb20c5b8cd4923d3",
-    "presentation_css_sha256": "4eec31e8b55c305fb26f0253f444b05698d34e915889f665054d016a235d0fdb",
-    "upstream_license_sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a"
+    "presentation_css_sha256": "3cc68880a0c928efedd0597c39d2810052d5d9386809e9340c5e847945c223ed",
+    "upstream_license_sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a",
+    "diagram_sha256": {
+      "assets/mcp-architecture-composition.png": "5d353559aaf131142a2858291f07dd7174861145eb251c37eedbed0485a1d68b",
+      "assets/mcp-architecture-capability-sequence.png": "36b52ff63d850e7f7abf46da1587446fc83588278393193e5c0b10131413f206"
+    }
   },
-  "revision": "Two Korean expressions, section numbers and title, accessible footnote and keyboard navigation, one content landmark, mobile word wrapping, upstream-license attribution."
+  "revision": "Two Korean expressions, section numbers and title, accessible footnote and keyboard navigation, one content landmark, mobile word wrapping, upstream-license attribution.",
+  "diagram_restoration": {
+    "source_url": "https://modelcontextprotocol.io/specification/2026-07-28/architecture",
+    "rendered_source_html_sha256": "c34e0ff1ad4079226c57abd12ab984c5db6d170d1656761b2cd1bc4a667f8a9b",
+    "previous_public_article_sha256": "6b52d228191715e923f7f1f184e022245c7b72bd9cbac745aac36f0039985361",
+    "insertions": [
+      "core-components",
+      "capability-negotiation"
+    ],
+    "scope": "Restore two official browser-rendered diagrams in their original locations; Korean captions and alt text added; translated article bytes otherwise unchanged. Restore archive chapter navigation.",
+    "blog_jekyll_page_sha256": "54744ea5029be0fd1bf1f70330f315a52e7942a516e5749804b88c396b2a7f08"
+  }
 }
