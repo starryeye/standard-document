@@ -4,10 +4,52 @@
   "source_url": "https://datatracker.ietf.org/doc/html/rfc10017",
   "source_capture_sha256": "0625795f0857a2223ee679be3e55fde2a428ac48dfff2f85476695e84cc14182",
   "previous_guide_sha256": "fb10290989e7195efb09cb1e5dd8acd91719e2808e26d3bb308bbe7fae3c188f",
-  "published_archive_html_sha256": "58e102694e60173202c82c6c33c488592acd107f714f88d76457052b15aeddea",
-  "published_article_sha256": "3bf4d8915eb6b837ce98364a6785290445a1cae827f9d3a60a243d09c1dd5e84",
-  "blog_style_sha256": "990f1581e714509814c60c639c4ee09112d5eaf572e4c9dd9dab75d3846096d6",
+  "published_archive_html_sha256": "daca243b5242212c70b659806f71e8d3a77c84f4690f33799be192e33a255910",
+  "published_article_sha256": "32e87464985c2f35a04662193ccfa967ca562a2b726e86d23a1ee9b7ff81facd",
+  "blog_style_sha256": "eea3b12714fe342f3e91f97d32563ee264b0b121f40f84190252a84b89bffd12",
   "archive_url": "https://starryeye.github.io/standard-document/rfc/rfc10017-defense/",
   "blog_url": "https://starryeye.github.io/rfc/rfc10017-defense/",
-  "review": "review-report.md"
+  "review": "review-report.md",
+  "diagram_restoration": {
+    "official_html_url": "https://www.rfc-editor.org/rfc/rfc10017.html",
+    "official_html_sha256": "7b76b05de17a1f5dea258b7b07b7cd83c823dbb8fb10e43071b128fce8ef2bbb",
+    "previous_published_archive_html_sha256": "58e102694e60173202c82c6c33c488592acd107f714f88d76457052b15aeddea",
+    "previous_published_article_sha256": "3bf4d8915eb6b837ce98364a6785290445a1cae827f9d3a60a243d09c1dd5e84",
+    "review": "diagram-restoration-review.md",
+    "blog_source_sha256": "618ef3f229b53f20d3bf629802e784895fc68520ae7e79e27cf499814079d943",
+    "figures": [
+      {
+        "source": "https://www.rfc-editor.org/rfc/rfc10017.html#figure-1",
+        "section": "sessions",
+        "archive_asset": "assets/rfc10017-figure-1.svg",
+        "sha256": "2ca997f4a65a387612e6b435022618301345b1c39f0e37ee9e88e4bb11571d07",
+        "width": 576,
+        "height": 448
+      },
+      {
+        "source": "https://www.rfc-editor.org/rfc/rfc10017.html#figure-2",
+        "section": "sessions",
+        "archive_asset": "assets/rfc10017-figure-2.svg",
+        "sha256": "061baa6955113f4415a43b0ad66ace779832fa0477626d9bd34d73fc3dffe2ce",
+        "width": 576,
+        "height": 448
+      },
+      {
+        "source": "https://www.rfc-editor.org/rfc/rfc10017.html#figure-3",
+        "section": "browser-client",
+        "archive_asset": "assets/rfc10017-figure-3.svg",
+        "sha256": "36ec6ee7b1b03d967884942c61948946fe597c807110565206ed64713c4e06b3",
+        "width": 520,
+        "height": 336
+      },
+      {
+        "source": "https://www.rfc-editor.org/rfc/rfc10017.html#figure-4",
+        "section": "storage",
+        "archive_asset": "assets/rfc10017-figure-4.svg",
+        "sha256": "ed0fa4f9777facecbf8343487af92769756d599c8e057a51774f3ea35119a2e0",
+        "width": 568,
+        "height": 432
+      }
+    ]
+  }
 }

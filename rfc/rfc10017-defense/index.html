@@ -34,6 +34,12 @@ body.rfc10017-standalone{margin:0;background:#fafbfd}
 .rfc10017-guide footer{margin-top:2rem;padding-top:.6rem;border-top:1px solid var(--line)}
 @media(max-width:600px){.rfc10017-guide{font-size:16px;padding:1.4rem 1rem 2rem}.rfc10017-guide :is(th,td){padding:.42em}.rfc10017-guide thead th:first-child{width:28%}.rfc10017-guide thead th:last-child{width:22%}.rfc10017-guide .tag{font-size:.85em}}
 @media print{.rfc10017-guide{--ink:#111;max-width:none;padding:0;font-size:11pt}.rfc10017-guide nav{display:none}.rfc10017-guide :is(h2,h3){break-after:avoid}.rfc10017-guide tr{break-inside:avoid}}
+
+.rfc10017-guide .rfc10017-figure{margin:1.25rem 0;display:block}
+.rfc10017-guide .rfc10017-figure-image{display:block;width:fit-content;max-width:100%}
+.rfc10017-guide .rfc10017-figure img{display:block;width:auto;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:.4rem;box-sizing:border-box}
+.rfc10017-guide .rfc10017-figure figcaption,.rfc10017-guide .rfc10017-figure-note{margin:.5rem 0 0;font-size:.9em;color:var(--muted)}
+.rfc10017-guide .rfc10017-figure figcaption a{display:inline-block;white-space:nowrap}
 </style>
 </head>
 <body class="rfc10017-standalone">
@@ -71,6 +77,14 @@ body.rfc10017-standalone{margin:0;background:#fafbfd}
 <section id="sessions">
 <h2>2. 백엔드가 있으면 토큰과 세션을 분리한다</h2>
 <p>BFF와 토큰 중개 백엔드는 <strong>confidential client</strong>로 동작하고 Authorization Code grant를 사용해야 한다(<strong>MUST</strong>). BFF의 목표는 세션을 없애는 것이 아니라 브라우저 코드가 OAuth 토큰을 직접 다룰 필요를 없애는 것이다.</p>
+<figure class="rfc10017-figure" id="rfc10017-figure-1">
+<a class="rfc10017-figure-image" href="assets/rfc10017-figure-1.svg" aria-label="BFF 패턴 원본 크기로 보기"><img src="assets/rfc10017-figure-1.svg" width="576" height="448" alt="브라우저, BFF, authorization server, resource server 사이의 로그인·API 호출 흐름. BFF가 토큰을 관리하고 API를 호출합니다."></a>
+<figcaption>그림 1. BFF 패턴 · <a href="assets/rfc10017-figure-1.svg">원본 크기로 보기</a> · <a href="https://www.rfc-editor.org/rfc/rfc10017.html#figure-1">RFC 원문 그림 1</a></figcaption>
+</figure>
+<figure class="rfc10017-figure" id="rfc10017-figure-2">
+<a class="rfc10017-figure-image" href="assets/rfc10017-figure-2.svg" aria-label="토큰 중개 백엔드 패턴 원본 크기로 보기"><img src="assets/rfc10017-figure-2.svg" width="576" height="448" alt="토큰 중개 백엔드에서 발급받은 access token을 브라우저가 받아 resource server의 API를 직접 호출하는 흐름."></a>
+<figcaption>그림 2. 토큰 중개 백엔드 패턴 · <a href="assets/rfc10017-figure-2.svg">원본 크기로 보기</a> · <a href="https://www.rfc-editor.org/rfc/rfc10017.html#figure-2">RFC 원문 그림 2</a></figcaption>
+</figure>
 <ul>
 <li>BFF 세션 쿠키에 <code>Secure</code>와 <code>HttpOnly</code>를 설정한다(<strong>MUST</strong>). <code>SameSite=Strict</code>와 <code>Path=/</code>는 권고(<strong>SHOULD</strong>), <code>Domain</code> 지정은 비권고(<strong>SHOULD NOT</strong>)다.</li>
 <li>서버 측 세션의 쿠키는 세션 ID만 담는다. access token을 담는 client-side 세션이라면 쿠키 내용의 암호화가 권고된다(<strong>SHOULD</strong>). RFC는 쿠키 이름에 HTTP로 설정됨을 나타내는 접두사 사용도 권고한다(<strong>SHOULD</strong>).</li>
@@ -82,6 +96,10 @@ body.rfc10017-standalone{margin:0;background:#fafbfd}
 
 <section id="browser-client">
 <h2>3. 브라우저가 OAuth client라면</h2>
+<figure class="rfc10017-figure" id="rfc10017-figure-3">
+<a class="rfc10017-figure-image" href="assets/rfc10017-figure-3.svg" aria-label="브라우저 OAuth 2.0 client 패턴 원본 크기로 보기"><img src="assets/rfc10017-figure-3.svg" width="520" height="336" alt="별도 중개 백엔드 없이 브라우저의 OAuth client가 authorization server 및 resource server와 통신하는 흐름."></a>
+<figcaption>그림 3. 브라우저 OAuth 2.0 client 패턴 · <a href="assets/rfc10017-figure-3.svg">원본 크기로 보기</a> · <a href="https://www.rfc-editor.org/rfc/rfc10017.html#figure-3">RFC 원문 그림 3</a></figcaption>
+</figure>
 <dl>
 <dt>Authorization Code + PKCE</dt>
 <dd>브라우저 public client는 access token을 받을 때 PKCE를 구현해야 하고, authorization server도 이를 지원하고 강제해야 한다(<strong>MUST</strong>). 앱이 배포하는 JavaScript 안의 공유 문자열은 secret으로 신뢰할 수 없다.</dd>
@@ -105,6 +123,11 @@ body.rfc10017-standalone{margin:0;background:#fafbfd}
 <dt><code>localStorage</code>, <code>sessionStorage</code>, <code>IndexedDB</code></dt>
 <dd>수명과 탭 간 공유 범위는 다르지만, 이 저장소를 택하는 것만으로 같은 origin의 악성 스크립트에 대한 격리가 생기지는 않는다. 저장 데이터의 디스크 암호화도 가정하지 않는다.</dd>
 </dl>
+<figure class="rfc10017-figure" id="rfc10017-figure-4">
+<p class="rfc10017-figure-note">비교를 위한 원본 도식입니다. RFC 10017은 이 패턴을 새 구현에 권장하지 않습니다.</p>
+<a class="rfc10017-figure-image" href="assets/rfc10017-figure-4.svg" aria-label="Service Worker 패턴 — RFC 비권고 원본 크기로 보기"><img src="assets/rfc10017-figure-4.svg" width="568" height="432" alt="브라우저 앱, Service Worker, authorization server, resource server 간 흐름. 원문이 검토하지만 권장하지 않는 패턴입니다."></a>
+<figcaption>그림 4. Service Worker 패턴 — RFC 비권고 · <a href="assets/rfc10017-figure-4.svg">원본 크기로 보기</a> · <a href="https://www.rfc-editor.org/rfc/rfc10017.html#figure-4">RFC 원문 그림 4</a></figcaption>
+</figure>
 <p class="sources">근거: <a href="https://datatracker.ietf.org/doc/html/rfc10017#section-8">RFC 10017 §8</a>, <a href="https://html.spec.whatwg.org/multipage/webstorage.html">WHATWG Web Storage</a>.</p>
 </section>
 

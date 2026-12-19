@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" height="432" width="568" viewBox="0 0 568 432" class="diagram" text-anchor="middle" font-family="monospace" font-size="13px" stroke-linecap="round">
+                <path d="M 16,64 L 16,368" fill="none" stroke="black"></path>
+                <path d="M 120,64 L 120,368" fill="none" stroke="black"></path>
+                <path d="M 224,64 L 224,368" fill="none" stroke="black"></path>
+                <path d="M 392,64 L 392,120" fill="none" stroke="black"></path>
+                <path d="M 392,168 L 392,216" fill="none" stroke="black"></path>
+                <path d="M 392,248 L 392,368" fill="none" stroke="black"></path>
+                <path d="M 512,64 L 512,368" fill="none" stroke="black"></path>
+                <path d="M 24,96 L 112,96" fill="none" stroke="black"></path>
+                <path d="M 128,112 L 216,112" fill="none" stroke="black"></path>
+                <path d="M 232,128 L 504,128" fill="none" stroke="black"></path>
+                <path d="M 232,224 L 504,224" fill="none" stroke="black"></path>
+                <path d="M 128,304 L 216,304" fill="none" stroke="black"></path>
+                <path d="M 232,352 L 384,352" fill="none" stroke="black"></path>
+                <polygon class="arrowhead" points="512,224 500,218.4 500,229.6" fill="black" transform="rotate(0,504,224)"></polygon>
+                <polygon class="arrowhead" points="512,128 500,122.4 500,133.6" fill="black" transform="rotate(0,504,128)"></polygon>
+                <polygon class="arrowhead" points="392,352 380,346.4 380,357.6" fill="black" transform="rotate(0,384,352)"></polygon>
+                <polygon class="arrowhead" points="224,304 212,298.4 212,309.6" fill="black" transform="rotate(0,216,304)"></polygon>
+                <polygon class="arrowhead" points="224,112 212,106.4 212,117.6" fill="black" transform="rotate(0,216,112)"></polygon>
+                <polygon class="arrowhead" points="120,96 108,90.4 108,101.6" fill="black" transform="rotate(0,112,96)"></polygon>
+                <g class="text">
+                  <text x="224" y="36">Service</text>
+                  <text x="388" y="36">Resource</text>
+                  <text x="512" y="36">Authorization</text>
+                  <text x="20" y="52">User</text>
+                  <text x="128" y="52">Application</text>
+                  <text x="220" y="52">Worker</text>
+                  <text x="388" y="52">Server</text>
+                  <text x="508" y="52">Server</text>
+                  <text x="68" y="84">browse</text>
+                  <text x="460" y="116">/authorize</text>
+                  <text x="276" y="148">redirect</text>
+                  <text x="324" y="148">w/</text>
+                  <text x="392" y="148">authorization</text>
+                  <text x="468" y="148">code</text>
+                  <text x="232" y="164">&lt;</text>
+                  <text x="248" y="164">-</text>
+                  <text x="264" y="164">-</text>
+                  <text x="280" y="164">-</text>
+                  <text x="296" y="164">-</text>
+                  <text x="312" y="164">-</text>
+                  <text x="328" y="164">-</text>
+                  <text x="344" y="164">-</text>
+                  <text x="360" y="164">-</text>
+                  <text x="376" y="164">-</text>
+                  <text x="392" y="164">-</text>
+                  <text x="408" y="164">-</text>
+                  <text x="424" y="164">-</text>
+                  <text x="440" y="164">-</text>
+                  <text x="456" y="164">-</text>
+                  <text x="472" y="164">-</text>
+                  <text x="488" y="164">-</text>
+                  <text x="504" y="164">-</text>
+                  <text x="280" y="196">token</text>
+                  <text x="336" y="196">request</text>
+                  <text x="268" y="212">w/</text>
+                  <text x="300" y="212">auth</text>
+                  <text x="340" y="212">code</text>
+                  <text x="476" y="212">/token</text>
+                  <text x="232" y="244">&lt;</text>
+                  <text x="248" y="244">-</text>
+                  <text x="264" y="244">-</text>
+                  <text x="280" y="244">-</text>
+                  <text x="296" y="244">-</text>
+                  <text x="312" y="244">-</text>
+                  <text x="328" y="244">-</text>
+                  <text x="344" y="244">-</text>
+                  <text x="360" y="244">-</text>
+                  <text x="376" y="244">-</text>
+                  <text x="392" y="244">-</text>
+                  <text x="408" y="244">-</text>
+                  <text x="424" y="244">-</text>
+                  <text x="440" y="244">-</text>
+                  <text x="456" y="244">-</text>
+                  <text x="472" y="244">-</text>
+                  <text x="488" y="244">-</text>
+                  <text x="504" y="244">-</text>
+                  <text x="172" y="276">resource</text>
+                  <text x="168" y="292">request</text>
+                  <text x="276" y="324">resource</text>
+                  <text x="344" y="324">request</text>
+                  <text x="252" y="340">w/</text>
+                  <text x="292" y="340">access</text>
+                  <text x="344" y="340">token</text>
+                  <text x="20" y="388">User</text>
+                  <text x="128" y="388">Application</text>
+                  <text x="224" y="388">Service</text>
+                  <text x="388" y="388">Resource</text>
+                  <text x="512" y="388">Authorization</text>
+                  <text x="220" y="404">Worker</text>
+                  <text x="388" y="404">Server</text>
+                  <text x="508" y="404">Server</text>
+                </g>
+              </svg>
