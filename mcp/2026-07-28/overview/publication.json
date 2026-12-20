@@ -5,10 +5,10 @@
   "blog_url": "https://starryeye.github.io/mcp/2026-07-28/overview/",
   "native_html_sha256": "1c59646ef468ed2f1edc3c9fc06329c8b67041eac8b750808ccf578403a0f0a7",
   "native_article_sha256": "9aaf98b6bbd31166d9690da8257e9b6d1daa6794bfb39c8ac2fd13e09ca66c0d",
-  "html_sha256": "cc63eb573fc6c52fd6eace5ee185e9456151faf6f533875a1b58a74e1cd01d6b",
-  "article_sha256": "1779604e4b4bcaf1866286c8e7bd1a7ec1eb204e2078a252c466874c13c67316",
+  "html_sha256": "41826d52878d1fd974797b10fb966b350dcfe575b6fe9f39aa2155f76d262940",
+  "article_sha256": "6fbcea8b6ef7edc8ec4956b957c4998a2251add9d10d6eb6f7d84b1771bade3a",
   "reader_css_sha256": "617034487c1c64485c9721129d01f22452efa0d8508778eeeb20c5b8cd4923d3",
-  "presentation_css_sha256": "9beeae7d99ca8fa574e3a36344491cf769692b46f200e5ef174aa8164ca6dc3a",
+  "presentation_css_sha256": "479a1386c1af8751c1474996cc43dcdfc146cc4f8c61fedbc948664e74b17c3e",
   "code_sha256": [
     "b11faaa233c835c01840f3ab9cc50632d1e0cf633e15727b1f90d2fab09466d8",
     "45b94db8951e95058dcdb85abc0ab4d30850e02985d965157fa0486c2dd91ed1",
@@ -42,5 +42,16 @@
     "#general-fields",
     "#_meta",
     "#icons"
-  ]
+  ],
+  "table_scroll_hint": {
+    "previous_article_sha256": "1779604e4b4bcaf1866286c8e7bd1a7ec1eb204e2078a252c466874c13c67316",
+    "previous_html_sha256": "cc63eb573fc6c52fd6eace5ee185e9456151faf6f533875a1b58a74e1cd01d6b",
+    "previous_presentation_css_sha256": "9beeae7d99ca8fa574e3a36344491cf769692b46f200e5ef174aa8164ca6dc3a",
+    "changed_regions": [
+      "예약된 메타데이터 키 표",
+      "요청별 프로토콜 필드 표",
+      "응답별 프로토콜 필드 표"
+    ],
+    "scope": "Publication-only mobile affordance. Original Korean article bytes, four tables, links, and code are otherwise unchanged."
+  }
 }

@@ -18,3 +18,14 @@ body:has(#mcp-overview) .page__title { word-break: keep-all; text-wrap: balance;
 .st-reader #mcp-overview :is(pre, .mcp-table-scroll):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .st-reader.mcp-series-nav { padding-block: 1.1rem 0; }
 .st-reader .mcp-upstream-notice { margin-top: .55rem; word-break: keep-all; }
+
+.st-reader #mcp-overview .mcp-table-frame { container: mcp-overview-table / inline-size; }
+.st-reader #mcp-overview .mcp-table-scroll-hint { display: none; }
+@container mcp-overview-table (width < 680px) {
+  .st-reader #mcp-overview .mcp-table-scroll-hint {
+    display: block;
+    font-size: .875em;
+    margin: 1rem 0 .35rem;
+  }
+  .st-reader #mcp-overview .mcp-table-frame .mcp-table-wide { margin-block-start: 0; }
+}
