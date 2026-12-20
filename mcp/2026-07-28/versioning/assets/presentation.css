@@ -1,0 +1,12 @@
+
+.st-reader #mcp-versioning { word-break: keep-all; overflow-wrap: anywhere; }
+.st-reader #mcp-versioning :not(pre)>code { word-break: normal; overflow-wrap: anywhere; }
+.st-reader #mcp-versioning table { display: table; width: 100%; table-layout: fixed; }
+.st-reader #mcp-versioning :is(th,td) { overflow-wrap: anywhere; }
+.st-reader #mcp-versioning :is(th,td):nth-child(-n+2) { width: 23%; padding-inline: .5em; overflow-wrap: normal; }
+.st-reader #mcp-versioning .mcp-versioning-diagram { display: block; margin: 1.25rem 0; }
+.st-reader #mcp-versioning .mcp-versioning-diagram img { display: block; width: 100%; max-width: 100%; height: auto; background: #fff; }
+.st-reader #mcp-versioning .mcp-versioning-diagram figcaption { display: block; font-size: .9em; margin-top: .5rem; }
+.st-reader #mcp-versioning .mcp-versioning-diagram figcaption a { white-space: nowrap; }
+.st-reader.mcp-series-nav { padding-block: 1.1rem 0; }
+.st-reader .mcp-upstream-notice { margin-top: .55rem; }

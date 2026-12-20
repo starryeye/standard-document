@@ -5,7 +5,7 @@
   "blog_url": "https://starryeye.github.io/mcp/2026-07-28/overview/",
   "native_html_sha256": "1c59646ef468ed2f1edc3c9fc06329c8b67041eac8b750808ccf578403a0f0a7",
   "native_article_sha256": "9aaf98b6bbd31166d9690da8257e9b6d1daa6794bfb39c8ac2fd13e09ca66c0d",
-  "html_sha256": "41826d52878d1fd974797b10fb966b350dcfe575b6fe9f39aa2155f76d262940",
+  "html_sha256": "d9d2f41689315067ca8e99710e2c87e2a5648ba3376af985b0bfc879c34649e7",
   "article_sha256": "6fbcea8b6ef7edc8ec4956b957c4998a2251add9d10d6eb6f7d84b1771bade3a",
   "reader_css_sha256": "617034487c1c64485c9721129d01f22452efa0d8508778eeeb20c5b8cd4923d3",
   "presentation_css_sha256": "479a1386c1af8751c1474996cc43dcdfc146cc4f8c61fedbc948664e74b17c3e",
@@ -53,5 +53,10 @@
       "응답별 프로토콜 필드 표"
     ],
     "scope": "Publication-only mobile affordance. Original Korean article bytes, four tables, links, and code are otherwise unchanged."
+  },
+  "series_navigation": {
+    "previous_html_sha256": "41826d52878d1fd974797b10fb966b350dcfe575b6fe9f39aa2155f76d262940",
+    "next": "../versioning/",
+    "article_unchanged": true
   }
 }
