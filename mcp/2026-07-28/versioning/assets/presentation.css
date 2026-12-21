@@ -10,3 +10,50 @@
 .st-reader #mcp-versioning .mcp-versioning-diagram figcaption a { white-space: nowrap; }
 .st-reader.mcp-series-nav { padding-block: 1.1rem 0; }
 .st-reader .mcp-upstream-notice { margin-top: .55rem; }
+
+.st-reader #mcp-versioning .mcp-versioning-code {
+  container: mcp-versioning-code / inline-size;
+  font: 14px ui-monospace, SFMono-Regular, Consolas, monospace;
+  margin-block: 1.25em;
+}
+.st-reader #mcp-versioning .mcp-versioning-code-hint {
+  display: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  margin: 0 0 .25rem;
+  font-size: .875rem;
+}
+/* Longest source code lines (ASCII monospace columns) plus 1em padding
+   and 1px border on each side, matching the existing code block. */
+@container mcp-versioning-code (width < calc(48ch + 2em + 2px)) {
+  .st-reader #mcp-versioning .mcp-versioning-code-hint[data-columns="48"] { display: block; }
+}
+@container mcp-versioning-code (width < calc(52ch + 2em + 2px)) {
+  .st-reader #mcp-versioning .mcp-versioning-code-hint[data-columns="52"] { display: block; }
+}
+@container mcp-versioning-code (width < calc(41ch + 2em + 2px)) {
+  .st-reader #mcp-versioning .mcp-versioning-code-hint[data-columns="41"] { display: block; }
+}
+.st-reader #mcp-versioning .mcp-versioning-code pre {
+  margin-block: 0;
+  padding-inline: 1em;
+  border-inline-width: 1px;
+  font-family: inherit;
+  font-size: inherit;
+}
+.st-reader #mcp-versioning pre:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.st-reader #mcp-versioning #compatibility-matrix ~ [role="presentation"]:has(table) {
+  margin-block-end: .875rem;
+}
+@media (max-width: 480px) {
+  .st-reader #mcp-versioning table { font-size: .875rem; }
+  .st-reader #mcp-versioning :is(th,td):nth-child(-n+2) {
+    width: 4rem;
+    padding-inline: .25rem;
+    white-space: nowrap;
+  }
+  .st-reader #mcp-versioning :is(th,td):last-child { width: auto; padding-inline: .45rem; }
+}
